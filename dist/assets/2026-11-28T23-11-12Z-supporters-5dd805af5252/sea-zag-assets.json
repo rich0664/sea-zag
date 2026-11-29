@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "assetVersion": "2026-11-28T23-11-12Z-supporters-5dd805af5252",
+  "whaleVersion": "1",
+  "meshVersion": "4",
+  "map": {
+    "kind": "supporters",
+    "id": 246,
+    "stamp": "2026-11-28T23-11-12Z",
+    "w": 2147,
+    "h": 2392,
+    "ox": 0,
+    "oy": 0,
+    "rasterSha256": "0110bdfc1bdfb5afc9cfe6a02f313b75467d4af1ce55b832587e91553db0665e"
+  },
+  "pipelineStamp": "5dd805af5252",
+  "distMax": 600,
+  "alongScale": 1.01,
+  "heightLo": 0.2334,
+  "heightHi": 1.0,
+  "auxScale": 2,
+  "flowCell": 16,
+  "speedCell": 4,
+  "pad": 20,
+  "bakeW": 2187,
+  "bakeH": 2432
+}
