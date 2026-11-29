@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         sea-zag
 // @namespace    sea-zag
-// @version      0.7.0-pre.81
+// @version      0.7.0-pre.82
 // @description  Draws a bathymetric sea between the zig-zag.fm archipelagos: depth = distance from land, terrain = layered noise, rendered tile-aligned behind the map.
 // @match        https://www.zig-zag.fm/*
 // @grant        none
@@ -11,7 +11,7 @@
 // ==/UserScript==
 
 (() => {
-const seaConsts = {"version":"0.7.0-pre.81","assetVersion":"2026-11-17a","whaleVersion":"2","assetBase":"https://raw.githubusercontent.com/rich0664/sea-zag/pre-release/dist","map":{"id":64,"stamp":"2026-11-01T22-21-31Z","w":7749,"h":5254},"pipelineStamp":"f20d70a25152","distMax":600,"alongScale":1.03,"heightLo":0.1606,"heightHi":1,"auxScale":2,"soilScale":4,"palette":{"stops":[0.001,0.03,0.07,0.12,0.2,0.32,0.46,0.66,1],"cols":[[74,126,156],[58,104,134],[45,86,116],[35,70,98],[28,57,82],[22,46,67],[17,36,53],[12,25,37],[7,13,18]]},"coast":{"levels":5,"strength":0.15,"r":138,"g":199,"b":234},"flowCell":16,"speedCell":4,"pad":0,"backingCap":2560,"baseline":{"shore":16,"shelf":26,"flow":3.7,"wave":2.5,"spec":0.035,"specPow":14.5,"specMode":2,"specSize":0.76,"specInvert":0.02,"specFloor":0.3,"grain":0.04,"foam":0.25,"deep":0.6,"swell":0.008,"adir":254,"aspeed":1.42,"ascale":0.156,"bdir":45,"bspeed":1.16,"bscale":0.046,"par":0.78,"pom":5,"dslow":0.91,"win":0.58,"wout":0.82,"cycle":7,"warp":2.1,"wbias":1,"deflect":1,"deflectReach":50},"curves":{"pc":[0,0.187,0.339,0.578,1],"sc":[0,0.057,0.274,0.492,0.926],"wc":[0,0.187,0.426,0.594,1]},"presets":{"default":{"label":"default","dayNight":true,"S":{"tileBright":42,"surfStrength":118,"chopAmp":112,"crossAmp":122,"swellAmp":0,"macroAmp":29,"bandLimit":0,"swellDir":251,"macroAlign":0,"choppy":1,"painterly":75,"ridgeMix":100,"macroZoom":1.15,"surfMinPx":12,"chopScale":9.5,"crossScale":10,"swellScale":212,"macroScale":30,"warp":10,"wbias":1,"dslow":0.86,"grain":0.015,"adir":254,"bdir":45,"waveSpd":100,"flowSpd":100,"depthGamma":0.65,"depthContrast":1.8,"waterClarity":1.27,"bedVis":100,"kR":2.9,"kG":2.2,"kB":1.8,"soilMix":0,"soilLumLock":100,"soilDark":150,"soilSat":46,"murkGain":67,"murkAbsorb":129,"murkScatter":40,"murkDepthFade":0,"reliefFade":1.8,"deepVeil":13,"veilStart":0.52,"coastStrength":0.135,"coastLevels":14,"hue":7,"sat":95,"bright":135,"hour":88.29160000007323,"sunAzOff":-7,"sunMaxEl":85,"sunAz":191,"sunEl":41,"relief":31,"biolum":31,"shadowStr":49,"shadowLen":200,"shadowH":80,"shadowSoft":9,"shadowMaxEl":10,"shadowStretch":3.5,"whaleDepth":-1,"whaleSpeed":100,"whaleRadius":75,"specGain":29,"specOpacity":50,"roughTight":0.08,"roughBroad":0.33,"viewTilt":1.2,"peakBias":55,"specTilt":0.64,"specCut":14,"specDrift":0,"specStretch":1,"specSpread":1.5,"specRadius":0.98,"skyGain":69,"skyOpacity":49,"fresnelF0":0.075,"fresnelPow":2,"clouds":52,"skyNormal":15,"skyCel":11,"skyDir":0,"sunBloom":150,"shore":15.6,"shelf":65,"wave":1.95,"foam":0.39,"win":0.58,"wout":0.82,"fetchW":0,"shoalG":43,"flow":3.7,"cycle":7,"deflect":1,"deflectReach":50,"par":0.608,"pom":6,"spec":0.035,"specPow":14.5,"specSize":0.76,"specInvert":0.02,"specFloor":0.3,"murkCol":"#40776e"},"TOG":{"snap":1,"flowMode":1,"clamp":0,"pirate":0,"tiles":1,"specMode":2,"soilRes":"1x","timeMode":"custom","debugMode":0,"pomFloor":1,"surfMode":1,"skyOn":1,"specModel":0,"surfPattern":4,"macroZoomMode":1,"hemi":"S","whaleOn":1,"whalePause":0,"texelFbo":1,"specGizmo":0,"skyBlend":0,"specBlend":0},"defines":{"HAS_PARALLAX":1,"HAS_WARP":1,"NOISE_LAYERS":2,"FLOW_LOD":1,"HAS_LIGHTING":1,"HAS_SHADOWS":1,"SHADOW_STEPS":14,"HAS_SOIL":0,"HAS_MURK":1,"HAS_SKY_MATCAP":1,"HAS_GGX":2,"HAS_SURF_OCT":4,"HAS_SHOAL_BREAKERS":1,"HAS_BIOLUM":1,"HAS_WHALE":1,"USE_NOISE_LUT":0,"USE_HALF_SHADOW":1,"USE_POM_FAST":1},"KF":{"dawn":{"key":"#f52314","amb":"#e1a166","skyZ":"#415f90","skyH":"#ff5447","skyD":"#1c2a48","lightI":1,"skyI":1,"specI":1},"day":{"key":"#ffffff","amb":"#6e8ba8","skyZ":"#2d649e","skyH":"#9ec6e0","skyD":"#4c7ba3","lightI":1.15,"skyI":1,"specI":1.2},"dusk":{"key":"#ff8438","amb":"#666c9c","skyZ":"#341a5b","skyH":"#d35c3c","skyD":"#161e37","lightI":1,"skyI":1.3,"specI":3},"night":{"key":"#b8d3ff","amb":"#243452","skyZ":"#08111f","skyH":"#1b2d47","skyD":"#060c18","lightI":0.6,"skyI":0.55,"specI":2.4}},"curves":{"pc":[0,0.187,0.339,0.578,1],"sc":[0,0.057,0.274,0.492,0.926],"wc":[0,0.187,0.426,0.594,1]}},"classic":{"label":"classic","dayNight":false,"S":{"tileBright":42,"surfStrength":100,"chopAmp":100,"crossAmp":100,"swellAmp":0,"macroAmp":0,"bandLimit":60,"swellDir":250,"macroAlign":0,"choppy":2.5,"painterly":0,"ridgeMix":0,"macroZoom":0.95,"surfMinPx":0,"chopScale":8,"crossScale":22,"swellScale":55,"macroScale":110,"warp":2.1,"wbias":1,"dslow":0.91,"grain":0.04,"adir":254,"bdir":45,"waveSpd":100,"flowSpd":100,"depthGamma":1,"depthContrast":1,"waterClarity":1,"bedVis":0,"kR":0,"kG":0,"kB":0,"soilMix":0,"soilLumLock":100,"soilDark":100,"soilSat":100,"murkGain":0,"murkAbsorb":65,"murkScatter":55,"murkDepthFade":1,"reliefFade":1.8,"deepVeil":0,"veilStart":0.25,"coastStrength":0,"coastLevels":5,"hue":0,"sat":100,"bright":110,"hour":52,"sunAzOff":0,"sunMaxEl":58,"sunAz":245,"sunEl":22,"relief":0,"biolum":0,"shadowStr":0,"shadowLen":80,"shadowH":28,"shadowSoft":6,"shadowMaxEl":28,"shadowStretch":1.35,"whaleDepth":-1,"whaleSpeed":100,"whaleRadius":75,"specGain":0,"specOpacity":100,"roughTight":0.09,"roughBroad":0.38,"viewTilt":0.45,"peakBias":0,"specTilt":0,"specCut":25,"specDrift":0,"specStretch":1,"specSpread":1,"specRadius":1.5,"skyGain":0,"skyOpacity":0,"fresnelF0":0.02,"fresnelPow":4,"clouds":0,"skyNormal":100,"skyCel":0,"skyDir":0,"sunBloom":0,"shore":16,"shelf":26,"wave":2.5,"foam":0.25,"win":0.58,"wout":0.82,"fetchW":0,"shoalG":0,"flow":3.7,"cycle":7,"deflect":1,"deflectReach":50,"par":0.78,"pom":5,"spec":0.035,"specPow":14.5,"specSize":0.76,"specInvert":0.02,"specFloor":0.3,"murkCol":"#5f8791"},"TOG":{"snap":1,"flowMode":1,"clamp":0,"pirate":0,"tiles":1,"specMode":2,"soilRes":"off","timeMode":"off","debugMode":0,"pomFloor":1,"surfMode":0,"skyOn":0,"specModel":1,"surfPattern":0,"macroZoomMode":1,"hemi":"S","whaleOn":1,"whalePause":0,"texelFbo":1,"specGizmo":0,"skyBlend":0,"specBlend":0},"defines":{"HAS_PARALLAX":1,"HAS_WARP":1,"NOISE_LAYERS":2,"FLOW_LOD":1,"HAS_LIGHTING":0,"HAS_SHADOWS":0,"SHADOW_STEPS":14,"HAS_SOIL":0,"HAS_MURK":0,"HAS_SKY_MATCAP":0,"HAS_GGX":0,"HAS_SURF_OCT":1,"HAS_SHOAL_BREAKERS":0,"HAS_BIOLUM":0,"HAS_WHALE":1,"USE_NOISE_LUT":0,"USE_HALF_SHADOW":0,"USE_POM_FAST":0},"KF":{"dawn":{"key":"#f52314","amb":"#e1a166","skyZ":"#415f90","skyH":"#ff5447","skyD":"#1c2a48","lightI":1,"skyI":1,"specI":1},"day":{"key":"#ffffff","amb":"#6e8ba8","skyZ":"#2d649e","skyH":"#9ec6e0","skyD":"#4c7ba3","lightI":1.15,"skyI":1,"specI":1.2},"dusk":{"key":"#ff8438","amb":"#666c9c","skyZ":"#341a5b","skyH":"#d35c3c","skyD":"#161e37","lightI":1,"skyI":1.3,"specI":3},"night":{"key":"#b8d3ff","amb":"#243452","skyZ":"#08111f","skyH":"#1b2d47","skyD":"#060c18","lightI":0.6,"skyI":0.55,"specI":2.4}},"curves":{"pc":[0,0.187,0.339,0.578,1],"sc":[0,0.057,0.274,0.492,0.926],"wc":[0,0.187,0.426,0.594,1]}}},"meshVersion":"4"};
+const seaConsts = {"version":"0.7.0-pre.82","assetVersion":"2026-11-17a","whaleVersion":"2","assetBase":"https://raw.githubusercontent.com/rich0664/sea-zag/pre-release/dist","map":{"id":64,"stamp":"2026-11-01T22-21-31Z","w":7749,"h":5254},"pipelineStamp":"ff44d7477525","distMax":600,"alongScale":1.03,"heightLo":0.1606,"heightHi":1,"auxScale":2,"soilScale":4,"palette":{"stops":[0.001,0.03,0.07,0.12,0.2,0.32,0.46,0.66,1],"cols":[[74,126,156],[58,104,134],[45,86,116],[35,70,98],[28,57,82],[22,46,67],[17,36,53],[12,25,37],[7,13,18]]},"coast":{"levels":5,"strength":0.15,"r":138,"g":199,"b":234},"flowCell":16,"speedCell":4,"pad":0,"backingCap":2560,"baseline":{"shore":16,"shelf":26,"flow":3.7,"wave":2.5,"spec":0.035,"specPow":14.5,"specMode":2,"specSize":0.76,"specInvert":0.02,"specFloor":0.3,"grain":0.04,"foam":0.25,"deep":0.6,"swell":0.008,"adir":254,"aspeed":1.42,"ascale":0.156,"bdir":45,"bspeed":1.16,"bscale":0.046,"par":0.78,"pom":5,"dslow":0.91,"win":0.58,"wout":0.82,"cycle":7,"warp":2.1,"wbias":1,"deflect":1,"deflectReach":50},"curves":{"pc":[0,0.187,0.339,0.578,1],"sc":[0,0.057,0.274,0.492,0.926],"wc":[0,0.187,0.426,0.594,1]},"presets":{"default":{"label":"default","dayNight":true,"S":{"tileBright":42,"surfStrength":118,"chopAmp":112,"crossAmp":122,"swellAmp":0,"macroAmp":29,"bandLimit":0,"swellDir":251,"macroAlign":0,"choppy":1,"painterly":75,"ridgeMix":100,"macroZoom":1.15,"surfMinPx":12,"chopScale":9.5,"crossScale":10,"swellScale":212,"macroScale":30,"warp":10,"wbias":1,"dslow":0.86,"grain":0.015,"adir":254,"bdir":45,"waveSpd":100,"flowSpd":100,"depthGamma":0.65,"depthContrast":1.8,"waterClarity":1.27,"bedVis":100,"kR":2.9,"kG":2.2,"kB":1.8,"soilMix":0,"soilLumLock":100,"soilDark":150,"soilSat":46,"murkGain":67,"murkAbsorb":129,"murkScatter":40,"murkDepthFade":0,"reliefFade":1.8,"deepVeil":13,"veilStart":0.52,"coastStrength":0.135,"coastLevels":14,"hue":7,"sat":95,"bright":135,"hour":88.29160000007323,"sunAzOff":-7,"sunMaxEl":85,"sunAz":191,"sunEl":41,"relief":31,"biolum":31,"shadowStr":49,"shadowLen":200,"shadowH":80,"shadowSoft":9,"shadowMaxEl":10,"shadowStretch":3.5,"whaleDepth":-1,"whaleSpeed":100,"whaleRadius":75,"specGain":29,"specOpacity":50,"roughTight":0.08,"roughBroad":0.33,"viewTilt":1.2,"peakBias":55,"specTilt":0.64,"specCut":14,"specDrift":0,"specStretch":1,"specSpread":1.5,"specRadius":0.98,"skyGain":69,"skyOpacity":49,"fresnelF0":0.075,"fresnelPow":2,"clouds":52,"skyNormal":15,"skyCel":11,"skyDir":0,"sunBloom":150,"shore":15.6,"shelf":65,"wave":1.95,"foam":0.39,"win":0.58,"wout":0.82,"fetchW":0,"shoalG":43,"flow":3.7,"cycle":7,"deflect":1,"deflectReach":50,"par":0.608,"pom":6,"spec":0.035,"specPow":14.5,"specSize":0.76,"specInvert":0.02,"specFloor":0.3,"murkCol":"#40776e"},"TOG":{"snap":1,"flowMode":1,"clamp":0,"pirate":0,"tiles":1,"specMode":2,"soilRes":"1x","timeMode":"custom","debugMode":0,"pomFloor":1,"surfMode":1,"skyOn":1,"specModel":0,"surfPattern":4,"macroZoomMode":1,"hemi":"S","whaleOn":1,"whalePause":0,"texelFbo":1,"specGizmo":0,"skyBlend":0,"specBlend":0},"defines":{"HAS_PARALLAX":1,"HAS_WARP":1,"NOISE_LAYERS":2,"FLOW_LOD":1,"HAS_LIGHTING":1,"HAS_SHADOWS":1,"SHADOW_STEPS":14,"HAS_SOIL":0,"HAS_MURK":1,"HAS_SKY_MATCAP":1,"HAS_GGX":2,"HAS_SURF_OCT":4,"HAS_SHOAL_BREAKERS":1,"HAS_BIOLUM":1,"HAS_WHALE":1,"USE_NOISE_LUT":0,"USE_HALF_SHADOW":1,"USE_POM_FAST":1},"KF":{"dawn":{"key":"#f52314","amb":"#e1a166","skyZ":"#415f90","skyH":"#ff5447","skyD":"#1c2a48","lightI":1,"skyI":1,"specI":1},"day":{"key":"#ffffff","amb":"#6e8ba8","skyZ":"#2d649e","skyH":"#9ec6e0","skyD":"#4c7ba3","lightI":1.15,"skyI":1,"specI":1.2},"dusk":{"key":"#ff8438","amb":"#666c9c","skyZ":"#341a5b","skyH":"#d35c3c","skyD":"#161e37","lightI":1,"skyI":1.3,"specI":3},"night":{"key":"#b8d3ff","amb":"#243452","skyZ":"#08111f","skyH":"#1b2d47","skyD":"#060c18","lightI":0.6,"skyI":0.55,"specI":2.4}},"curves":{"pc":[0,0.187,0.339,0.578,1],"sc":[0,0.057,0.274,0.492,0.926],"wc":[0,0.187,0.426,0.594,1]}},"classic":{"label":"classic","dayNight":false,"S":{"tileBright":42,"surfStrength":100,"chopAmp":100,"crossAmp":100,"swellAmp":0,"macroAmp":0,"bandLimit":60,"swellDir":250,"macroAlign":0,"choppy":2.5,"painterly":0,"ridgeMix":0,"macroZoom":0.95,"surfMinPx":0,"chopScale":8,"crossScale":22,"swellScale":55,"macroScale":110,"warp":2.1,"wbias":1,"dslow":0.91,"grain":0.04,"adir":254,"bdir":45,"waveSpd":100,"flowSpd":100,"depthGamma":1,"depthContrast":1,"waterClarity":1,"bedVis":0,"kR":0,"kG":0,"kB":0,"soilMix":0,"soilLumLock":100,"soilDark":100,"soilSat":100,"murkGain":0,"murkAbsorb":65,"murkScatter":55,"murkDepthFade":1,"reliefFade":1.8,"deepVeil":0,"veilStart":0.25,"coastStrength":0,"coastLevels":5,"hue":0,"sat":100,"bright":110,"hour":52,"sunAzOff":0,"sunMaxEl":58,"sunAz":245,"sunEl":22,"relief":0,"biolum":0,"shadowStr":0,"shadowLen":80,"shadowH":28,"shadowSoft":6,"shadowMaxEl":28,"shadowStretch":1.35,"whaleDepth":-1,"whaleSpeed":100,"whaleRadius":75,"specGain":0,"specOpacity":100,"roughTight":0.09,"roughBroad":0.38,"viewTilt":0.45,"peakBias":0,"specTilt":0,"specCut":25,"specDrift":0,"specStretch":1,"specSpread":1,"specRadius":1.5,"skyGain":0,"skyOpacity":0,"fresnelF0":0.02,"fresnelPow":4,"clouds":0,"skyNormal":100,"skyCel":0,"skyDir":0,"sunBloom":0,"shore":16,"shelf":26,"wave":2.5,"foam":0.25,"win":0.58,"wout":0.82,"fetchW":0,"shoalG":0,"flow":3.7,"cycle":7,"deflect":1,"deflectReach":50,"par":0.78,"pom":5,"spec":0.035,"specPow":14.5,"specSize":0.76,"specInvert":0.02,"specFloor":0.3,"murkCol":"#5f8791"},"TOG":{"snap":1,"flowMode":1,"clamp":0,"pirate":0,"tiles":1,"specMode":2,"soilRes":"off","timeMode":"off","debugMode":0,"pomFloor":1,"surfMode":0,"skyOn":0,"specModel":1,"surfPattern":0,"macroZoomMode":1,"hemi":"S","whaleOn":1,"whalePause":0,"texelFbo":1,"specGizmo":0,"skyBlend":0,"specBlend":0},"defines":{"HAS_PARALLAX":1,"HAS_WARP":1,"NOISE_LAYERS":2,"FLOW_LOD":1,"HAS_LIGHTING":0,"HAS_SHADOWS":0,"SHADOW_STEPS":14,"HAS_SOIL":0,"HAS_MURK":0,"HAS_SKY_MATCAP":0,"HAS_GGX":0,"HAS_SURF_OCT":1,"HAS_SHOAL_BREAKERS":0,"HAS_BIOLUM":0,"HAS_WHALE":1,"USE_NOISE_LUT":0,"USE_HALF_SHADOW":0,"USE_POM_FAST":0},"KF":{"dawn":{"key":"#f52314","amb":"#e1a166","skyZ":"#415f90","skyH":"#ff5447","skyD":"#1c2a48","lightI":1,"skyI":1,"specI":1},"day":{"key":"#ffffff","amb":"#6e8ba8","skyZ":"#2d649e","skyH":"#9ec6e0","skyD":"#4c7ba3","lightI":1.15,"skyI":1,"specI":1.2},"dusk":{"key":"#ff8438","amb":"#666c9c","skyZ":"#341a5b","skyH":"#d35c3c","skyD":"#161e37","lightI":1,"skyI":1.3,"specI":3},"night":{"key":"#b8d3ff","amb":"#243452","skyZ":"#08111f","skyH":"#1b2d47","skyD":"#060c18","lightI":0.6,"skyI":0.55,"specI":2.4}},"curves":{"pc":[0,0.187,0.339,0.578,1],"sc":[0,0.057,0.274,0.492,0.926],"wc":[0,0.187,0.426,0.594,1]}}},"meshVersion":"4"};
 
 /* ---- sea-core.js ---- */
 const MODE_IDS = ['baseline', 'medium', 'low', 'extra-low', 'static'];
@@ -279,6 +279,119 @@ function vramBytes(sizes) {
     bytes += Number(s[0]) * Number(s[1]) * perTexel;
   }
   return bytes;
+}
+
+
+
+
+const BENCH_MODES = ['baseline', 'medium', 'low', 'extra-low'];
+const BENCH_RES_SCALES = [1, 0.75, 0.5];
+
+const benchRound = (v, digits = 1) =>
+  (isFinite(v) ? Number(Number(v).toFixed(digits)) : null);
+
+
+
+function benchPercentile(sorted, p) {
+  if (!sorted.length) return null;
+  const i = Math.min(sorted.length - 1,
+    Math.max(0, Math.ceil((p / 100) * sorted.length) - 1));
+  return sorted[i];
+}
+
+
+
+const BENCH_DROP_MS = 25;
+const BENCH_NOMINAL_MS = 16.6667;
+
+
+
+
+
+function summarizeBenchSamples(dtMsList, gpuMsList) {
+  const dt = (Array.isArray(dtMsList) ? dtMsList : [])
+    .map(Number).filter(v => isFinite(v) && v >= 0);
+  const gpu = (Array.isArray(gpuMsList) ? gpuMsList : [])
+    .map(Number).filter(v => isFinite(v) && v > 0);
+  const out = {
+    frames: dt.length,
+    fps: 0, p50Ms: 0, p95Ms: 0, p99Ms: 0, dropped: 0,
+    gpuMsAvg: null, gpuMsP95: null, maxGpuFps: null, gpuUtil60Pct: null,
+  };
+  if (!dt.length) return out;
+  const mean = dt.reduce((a, b) => a + b, 0) / dt.length;
+  const sorted = [...dt].sort((a, b) => a - b);
+  out.fps = benchRound(mean > 0 ? 1000 / mean : 0);
+  out.p50Ms = benchRound(benchPercentile(sorted, 50), 2);
+  out.p95Ms = benchRound(benchPercentile(sorted, 95), 2);
+  out.p99Ms = benchRound(benchPercentile(sorted, 99), 2);
+  out.dropped = dt.filter(v => v > BENCH_DROP_MS).length;
+  if (gpu.length) {
+    const gMean = gpu.reduce((a, b) => a + b, 0) / gpu.length;
+    out.gpuMsAvg = benchRound(gMean, 2);
+    out.gpuMsP95 = benchRound(benchPercentile([...gpu].sort((a, b) => a - b), 95), 2);
+    out.maxGpuFps = benchRound(gMean > 0 ? 1000 / gMean : 0);
+    out.gpuUtil60Pct = benchRound((gMean / BENCH_NOMINAL_MS) * 100);
+  }
+  return out;
+}
+
+
+
+
+
+const BENCH_MIP_FACTOR = 1.33;
+
+function benchBytes(list) {
+  const descs = Array.isArray(list) ? list : Object.values(list || {});
+  let bytes = 0;
+  for (const d of descs) {
+    if (!d) continue;
+    const w = Number(d.w);
+    const h = Number(d.h);
+    const bpp = Number(d.bpp);
+    if (!(w > 0 && h > 0 && bpp > 0)) continue;
+    bytes += w * h * bpp * (d.mips ? BENCH_MIP_FACTOR : 1);
+  }
+  return bytes;
+}
+
+function estimateVramBytes(textures, targets) {
+  const t = benchBytes(textures);
+  const f = benchBytes(targets);
+  return {
+    texturesMB: benchRound(t / 1e6),
+    targetsMB: benchRound(f / 1e6),
+    totalMB: benchRound((t + f) / 1e6),
+  };
+}
+
+
+
+
+function buildBenchReport(meta, cells) {
+  const m = meta || {};
+  const num = v => (v === null || v === undefined || v === '' ? null : (
+    isFinite(Number(v)) ? Number(v) : null));
+  return {
+    schema: 1,
+    timestamp: m.timestamp || new Date().toISOString(),
+    version: m.version ?? null,
+    assetVersion: m.assetVersion ?? null,
+    mapKind: m.mapKind ?? null,
+    preset: m.preset ?? null,
+    timeMode: m.timeMode ?? null,
+    gpu: m.gpu ?? null,
+    viewportCss: Array.isArray(m.viewportCss)
+      ? [num(m.viewportCss[0]) || 0, num(m.viewportCss[1]) || 0]
+      : null,
+    dpr: num(m.dpr),
+    zoomCss: num(m.zoomCss),
+    cpuCores: num(m.cpuCores),
+    deviceMemoryGB: num(m.deviceMemoryGB),
+    gpuTimerSupported: !!m.gpuTimerSupported,
+    results: Array.isArray(cells) ? cells : [],
+  };
 }
 
 
@@ -1674,7 +1787,7 @@ uniform float uSurfMode;        // 1 = unified N_surf, 0 = classic scalar grain 
 uniform float uSurfStrength;    // overall normal/slope strength
 uniform float uChopAmp;         // octave 0: capillary chop
 uniform float uCrossAmp;        // octave 1: wind cross-sea
-uniform float uSwellAmp;        // octave 2: exp-sine swell trains
+uniform float uSwellAmp;        // octave 2: rolling directional-noise swell
 uniform float uMacroAmp;        // octave 3: current-aligned lanes
 uniform float uBandLimit;       // 0 = no zoom band-pass, 1 = full band-pass
 uniform float uSwellDir;        // prevailing swell direction, degrees
@@ -1978,10 +2091,15 @@ vec3 surfPatRot(vec2 q, float choppy, int pat) {
 // to fixed world coordinates (zero zoom-sliding/swimming). Equal-power
 // weights prevent a contrast dip midway between octaves, and zoomed-in
 // frames (lod == 0) evaluate a single octave with zero extra cost.
+// effZoom is the coarse render-pixel grid: uZoomCss anchors the scale on a
+// 1x/2x HiDPI screen at 100%, but at 75% or 50% render resolution uZoom is
+// smaller, so min() scales the noise up slightly more to stay above
+// uSurfMinPx render pixels instead of aliasing on the coarser grid.
 vec3 surfPatMip(vec2 p1, vec2 p2, float w1, float w2, float amp,
                 float baseL, float choppy, int pat, bool rot) {
+  float effZoom = max(min(uZoomCss, uZoom), 0.02);
   float lod = uSurfMinPx > 0.5
-    ? max(0.0, log2(uSurfMinPx / max(baseL * max(uZoomCss, 0.02), 0.01)))
+    ? max(0.0, log2(uSurfMinPx / max(baseL * effZoom, 0.01)))
     : 0.0;
   float lod0 = floor(lod);
   float f = smoothstep(0.10, 0.90, fract(lod));
@@ -2014,13 +2132,52 @@ float bandW(float lambdaTiles, float zoomCss, float pxMin, float pxMax) {
   return lo * hi;
 }
 
-// Sharp-crested ocean swell with exact analytic slope (zero noise calls).
-// phi is wobbled by the cross-sea height so crests break organically.
-vec3 expWave(vec2 p, vec2 dir, float k, float speed, float time, float sharp, float wobble) {
-  float phi = dot(p, dir) * k - time * speed + wobble;
-  float e = exp(sharp * (sin(phi) - 1.0));     // [exp(-2*sharp), 1.0]
-  float dphi = sharp * cos(phi) * e;
-  return vec3(e * 2.0 - 1.0, dir * dphi);      // (signed height, normalized slope)
+// Swell is directional noise, not a sine train: the sample grid is stretched
+// ANISO times wider across the travel direction than along it, so the crests
+// arrive as long rolling bands instead of a regular diamond lattice. Pattern 4
+// keeps a soft ridge mix for cresty swells; everything else is plain simplex.
+vec3 swellPat(vec2 q, int pat) {
+  if (pat == 4) return hybridD(q, 1.0, 0.25);
+  return snoiseD(q);
+}
+
+// One world-locked swell scale: both flow phases are projected into the swell
+// frame and sampled through swellPat, then the anisotropic gradient is rotated
+// back into world XY so every crest keeps a real slope and reflection.
+vec3 swellNoise(vec2 p1, vec2 p2, float w1, float w2, float amp,
+                vec2 dir, vec2 perp, float s, float time, float wobble, int pat) {
+  const float ANISO = 3.5;
+  vec2 q1 = vec2((dot(p1, dir) - time * 3.8 + wobble) / s, dot(p1, perp) / (s * ANISO));
+  vec2 q2 = vec2((dot(p2, dir) - time * 3.8 + wobble) / s, dot(p2, perp) / (s * ANISO));
+  vec3 d = (swellPat(q1, pat) * w1 + swellPat(q2, pat) * w2) * amp;
+  vec2 gWorld = dir * d.y + perp * (d.z / ANISO);
+  return vec3(d.x, gWorld);
+}
+
+// Same discrete power-of-2 mip-crossfade as surfPatMip, with the coarse-grid
+// effZoom: equal-power weights keep the swell's contrast steady while its
+// features stay at or above uSurfMinPx render pixels.
+vec3 swellNoiseMip(vec2 p1, vec2 p2, float w1, float w2, float amp,
+                   vec2 dir, float baseL, float time, float wobble, int pat) {
+  vec2 perp = vec2(-dir.y, dir.x);
+  float effZoom = max(min(uZoomCss, uZoom), 0.02);
+  float lod = uSurfMinPx > 0.5
+    ? max(0.0, log2(uSurfMinPx / max(baseL * effZoom, 0.01)))
+    : 0.0;
+  float lod0 = floor(lod);
+  float f = smoothstep(0.10, 0.90, fract(lod));
+  float s0 = baseL * exp2(lod0);
+  vec3 a = vec3(0.0);
+  if (f < 0.999) {
+    a = swellNoise(p1, p2, w1, w2, amp, dir, perp, s0, time, wobble, pat);
+  }
+  if (f <= 0.001) return a;
+  float s1 = s0 * 2.0;
+  vec3 b = swellNoise(p1, p2, w1, w2, amp, dir, perp, s1, time, wobble, pat);
+  if (f >= 0.999) return b;
+  float wa = 1.0 - f;
+  float wb = f;
+  return (a * wa + b * wb) * inversesqrt(wa * wa + wb * wb);
 }
 
 // Painterly quantisation: push mid-tones into flat paint dabs with soft
@@ -2164,8 +2321,8 @@ void main() {
   // A lake has no through-flow: let its ripples lap in place.
   travel *= mix(1.0, 0.25, isLake);
   // Surface noise is evaluated on the texel-snapped p: every primitive and
-  // expWave carry a continuous derivative, so each map tile becomes one crisp
-  // facet with a real slope and reflection, never a sub-pixel blur.
+  // the swell carry a continuous derivative, so each map tile becomes one
+  // crisp facet with a real slope and reflection, never a sub-pixel blur.
   vec2 s1 = p - flow * (travel * ph1);
   vec2 s2 = p - flow * (travel * ph2);
   vec2 scrollA = uDirA * (uFlowTime * uSpeedA);
@@ -2188,7 +2345,9 @@ void main() {
     float chopL = max(uChopScale, 1.0);
     // Mip-crossfade already anti-aliases sub-pixel octaves, so bandW must not
     // fade out the same octaves a second time.
-    float surfPxTiles = uSurfMinPx > 0.5 ? uSurfMinPx / max(uZoomCss, 0.02) : 0.0;
+    // Octave sizes follow the coarse render-pixel grid (see surfPatMip).
+    float effZoom = max(min(uZoomCss, uZoom), 0.02);
+    float surfPxTiles = uSurfMinPx > 0.5 ? uSurfMinPx / effZoom : 0.0;
     float bw0 = mix(1.0, bandW(max(chopL, surfPxTiles), uZoomCss, 3.0, 12000.0), uBandLimit);
     float fullW = uChopAmp;
     float activeW = uChopAmp * bw0;
@@ -2210,22 +2369,29 @@ void main() {
     surfH += d1.x * 0.55 * uCrossAmp * bw1;
 #endif
 #if HAS_SURF_OCT > 2
-    // Octave 2 — directional exp-sine swell trains, both phases advected by
-    // the same flow map as chop and cross-sea so the swell bends with them.
+    // Octave 2 — rolling swell: anisotropic directional noise stretched along
+    // the crests, both phases advected by the same flow map as chop and
+    // cross-sea so the swell bends with them. Gated on uSwellAmp so a calm
+    // preset (swellAmp == 0) pays nothing for it.
     float swellL = max(uSwellScale, 4.0);
     float bw2 = mix(1.0, bandW(swellL, uZoomCss, 4.0, 420.0), uBandLimit);
     fullW += uSwellAmp;
     activeW += uSwellAmp * bw2;
-    float sa = radians(uSwellDir);
-    vec2 sd = vec2(cos(sa), sin(sa));
-    vec2 sd2 = normalize(vec2(-sd.y * 0.85 + sd.x * 0.35, sd.x * 0.85 + sd.y * 0.35));
-    vec3 sw1 = (expWave(s1, sd, 6.2832 / swellL, 0.45, uWaveTime, 1.15, crossH * 1.6) * w1
-              + expWave(s2, sd, 6.2832 / swellL, 0.45, uWaveTime, 1.15, crossH * 1.6) * w2) * amp;
-    vec3 sw2 = (expWave(s1, sd2, 6.2832 / (swellL * 0.63), 0.30, uWaveTime * 1.08, 1.0, crossH * 1.2) * w1
-              + expWave(s2, sd2, 6.2832 / (swellL * 0.63), 0.30, uWaveTime * 1.08, 1.0, crossH * 1.2) * w2) * amp;
-    swellH = sw1.x * 0.6 + sw2.x * 0.4;
-    surfGrad += (sw1.yz * 0.55 + sw2.yz * 0.35) * (0.15 * uSwellAmp * bw2);
-    surfH += swellH * 0.9 * uSwellAmp * bw2;
+    if (uSwellAmp > 0.001) {
+      float sa = radians(uSwellDir);
+      vec2 sd = vec2(cos(sa), sin(sa));
+      // Secondary group ~24 deg off the primary, shorter and drifting a little
+      // slower, so the field never reads as one regular train.
+      vec2 sd2 = normalize(vec2(sd.x * 0.91 - sd.y * 0.41, sd.x * 0.41 + sd.y * 0.91));
+      vec3 sw1 = swellNoiseMip(s1, s2, w1, w2, amp, sd, swellL,
+                               uWaveTime, crossH * 1.6, pat);
+      vec3 sw2 = swellNoiseMip(s1, s2, w1, w2, amp, sd2, swellL * 0.68,
+                               uWaveTime * 0.85, crossH * 1.2, pat);
+      vec3 swell = sw1 * 0.65 + sw2 * 0.35;
+      swellH = swell.x;
+      surfGrad += swell.yz * (0.14 * uSwellAmp * bw2);
+      surfH += swellH * 0.85 * uSwellAmp * bw2;
+    }
 
     // Octave 3 — current-aligned macro lanes. Two-phase flow advection plus a
     // local 2-tap tangent average: the average is a short local step in noise
@@ -2257,7 +2423,7 @@ void main() {
       // Discrete 2x mip-crossfade for the macro lanes: same contract as
       // surfPatMip, fixed world coordinates and an equal-power octave blend.
       float mLod = uSurfMinPx > 0.5
-        ? max(0.0, log2(uSurfMinPx / max(macroL * max(uZoomCss, 0.02), 0.01)))
+        ? max(0.0, log2(uSurfMinPx / max(macroL * effZoom, 0.01)))
         : 0.0;
       float mLod0 = floor(mLod);
       float mf = smoothstep(0.10, 0.90, fract(mLod));
@@ -2622,10 +2788,14 @@ void main() {
   float rim = clamp(1.0 - d / rimW, 0.0, 1.0) * wet;
   col = max(col, mix(col, uCoastCol, uCoastStrength * rim));
 
-  // User hue/saturation apply to the water column ONLY (before foam, reflection, glint, night, whale!)
+  // User hue/saturation/brightness apply strictly to the water body colour
+  // (and the dry land edge), BEFORE shore waves, foam, grain, whale, sky
+  // reflection and sun/moon specular: those are not the water's albedo, so a
+  // dimmer sea never dims its foam, its whale or its glint.
   float cLum = dot(col, vec3(0.2126, 0.7152, 0.0722));
   col = mix(vec3(cLum), col, uSat);
   col = hueRotate(col, uHue);
+  col *= uBrightness;
 
   // ---- 3C: Shore waves (GATED on d - skips 24 vnoise calls in open ocean!) ----
   float shore = 0.0;
@@ -3014,9 +3184,6 @@ void main() {
   }
 #endif
 
-  col *= uBrightness;
-
-
   // ---- intro: depth-ordered reveal + loading grain (production) -----------
   // The sea content is clipped in by depth: quantise to the depth texel's
   // 8-bit code, then a hard step, so the reveal is a contour rather than a
@@ -3168,6 +3335,7 @@ void main() {
 /* ---- sea-ui.js ---- */
 const SEA_UI_BTN_ID = 'zz-sea-btn';
 const SEA_UI_MENU_ID = 'zz-sea-menu';
+const SEA_UI_BENCH_ID = 'zz-sea-bench-modal';
 const SEA_UI_WRAP_ID = 'zz-sea-hud';
 const SEA_UI_GAP = 8;             
 const SEA_UI_RIGHT = 12;          
@@ -3321,6 +3489,14 @@ function seaUiCss() {
     '}',
     '#zz-sea-menu fieldset { min-width: 0; }',
     '#zz-sea-menu #zz-sea-github:hover { opacity: 1; }',
+    
+    '#zz-sea-bench-modal[hidden], #zz-sea-bench-modal [hidden] {',
+    '  display: none !important;',
+    '}',
+    '#zz-sea-bench-table th { text-align: left; font-weight: 600; opacity: .55;',
+    '  padding: 0 6px 2px 0; white-space: nowrap; }',
+    '#zz-sea-bench-table td { padding: 0 6px 1px 0; white-space: nowrap; }',
+    '#zz-sea-bench-modal button:hover { opacity: 1; }',
   ].join('\n');
 }
 
@@ -3404,7 +3580,7 @@ function mountSeaUi(opts) {
     const live = document.querySelector('button[aria-label^="Notifications"]');
     if (!live) return;
     
-    for (const id of [SEA_UI_WRAP_ID, SEA_UI_MENU_ID]) {
+    for (const id of [SEA_UI_WRAP_ID, SEA_UI_MENU_ID, SEA_UI_BENCH_ID]) {
       const stale = document.getElementById(id);
       if (stale) stale.remove();
     }
@@ -3918,13 +4094,327 @@ function mountSeaUi(opts) {
     
     
     
+    const BENCH_COPIED_MS = 1200;
+
+    const benchBtn = document.createElement('button');
+    benchBtn.type = 'button';
+    benchBtn.id = 'zz-sea-bench';
+    benchBtn.textContent = 'benchmark';
+    benchBtn.title = 'measure all 12 quality and resolution cells';
+    benchBtn.style.cssText = 'display:block;margin:0 0 6px;padding:2px 6px;' +
+      'background:#121a21;border:2px solid #3a4a55;border-radius:0;' +
+      'color:inherit;font:inherit;font-family:inherit;font-size:10px;cursor:pointer';
+
+    const benchSmallBtn = (id, text, title) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.id = id;
+      btn.textContent = text;
+      btn.title = title || text;
+      btn.style.cssText = 'margin:0;padding:2px 6px;background:#121a21;' +
+        'border:2px solid #3a4a55;border-radius:0;color:inherit;font:inherit;' +
+        'font-family:inherit;font-size:10px;cursor:pointer';
+      return btn;
+    };
+
+    const benchModal = seaUiEl('div', [
+      'position:fixed', 'inset:0', 'display:flex', 'align-items:center',
+      'justify-content:center', 'background:rgba(4,8,11,.72)',
+      'pointer-events:auto', 'z-index:30', 'padding:12px',
+    ].join(';'));
+    benchModal.id = SEA_UI_BENCH_ID;
+    benchModal.hidden = true;
+    benchModal.setAttribute('role', 'dialog');
+    benchModal.setAttribute('aria-modal', 'true');
+    benchModal.setAttribute('aria-label', 'sea benchmark');
+    applyFont(benchModal);
+
+    const benchBox = seaUiEl('div', [
+      'position:relative', 'width:min(560px,100%)', 'box-sizing:border-box',
+      'max-height:calc(100vh - 24px)', 'overflow-y:auto', 'background:#0a1016',
+      'border:2px solid ' + SEA_UI_RULE, 'padding:14px 14px 12px',
+    ].join(';'));
+    const benchHead = seaUiEl('div',
+      'display:flex;align-items:center;gap:8px;margin:0 0 8px');
+    const benchTitle = seaUiEl('div',
+      'flex:1;font-size:10px;letter-spacing:.08em;text-transform:uppercase;opacity:.55');
+    benchTitle.textContent = 'benchmark';
+    const benchClose = seaUiEl('button', 'margin:0;padding:0 4px;' +
+      'background:transparent;border:0;border-radius:0;color:inherit;' +
+      'font:inherit;font-family:inherit;font-size:14px;line-height:1;' +
+      'cursor:pointer;opacity:.7');
+    benchClose.type = 'button';
+    benchClose.id = 'zz-sea-bench-close';
+    benchClose.textContent = '×';
+    benchClose.title = 'close';
+    benchClose.setAttribute('aria-label', 'close benchmark');
+    benchHead.append(benchTitle, benchClose);
+
+    const benchProgress = seaUiEl('div',
+      'font-size:11px;line-height:1.4;margin:0 0 6px;opacity:.8');
+    benchProgress.id = 'zz-sea-bench-progress';
+    const benchBar = seaUiEl('div',
+      `height:4px;background:${SEA_UI_RULE};margin:0 0 8px`);
+    const benchFill = seaUiEl('div',
+      `height:100%;width:0%;background:${SEA_UI_INK}`);
+    benchBar.append(benchFill);
+    const benchCancel = benchSmallBtn('zz-sea-bench-cancel', 'cancel',
+      'stop the benchmark and put the sea back');
+    benchCancel.style.margin = '0 0 8px';
+
+    const benchSummary = seaUiEl('div', 'font-size:11px;line-height:1.4;' +
+      'margin:0 0 8px;opacity:.8;overflow-wrap:anywhere');
+    benchSummary.id = 'zz-sea-bench-summary';
+
+    const benchTable = document.createElement('table');
+    benchTable.id = 'zz-sea-bench-table';
+    benchTable.style.cssText = 'width:100%;border-collapse:collapse;' +
+      'font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;' +
+      'font-size:10px;line-height:1.6;margin:0 0 10px';
+
+    const benchActions = seaUiEl('div',
+      'display:flex;flex-wrap:wrap;gap:6px;margin:0');
+    const benchCopy = benchSmallBtn('zz-sea-bench-copy', 'copy JSON',
+      'copy the report to the clipboard');
+    const benchDownload = benchSmallBtn('zz-sea-bench-download', 'download JSON',
+      'download the report as a .json file');
+    const benchAgain = benchSmallBtn('zz-sea-bench-again', 'run again');
+    const benchFooterClose = benchSmallBtn('zz-sea-bench-close-2', 'close');
+    benchActions.append(benchCopy, benchDownload, benchAgain, benchFooterClose);
+
+    benchBox.append(benchHead, benchProgress, benchBar, benchCancel,
+      benchSummary, benchTable, benchActions);
+    benchModal.append(benchBox);
+    document.body.append(benchModal);
+
+    let benchRun = null;           
+    let benchResult = null;        
+    let benchCopied = 0;
+
+    function paintBenchRunning(index, total) {
+      benchProgress.hidden = false;
+      benchProgress.textContent = `Running ${index} / ${total}…`;
+      benchBar.hidden = false;
+      benchFill.style.width = `${total ? (index / total) * 100 : 0}%`;
+      benchCancel.hidden = false;
+      benchCancel.disabled = false;
+      benchSummary.hidden = true;
+      benchTable.hidden = true;
+      benchActions.hidden = true;
+      benchProgress.title = '';
+    }
+
+    function paintBenchProgress(p) {
+      if (!p || benchProgress.hidden) return;
+      const label = SEA_UI_MODE_LABELS[p.mode] || p.mode;
+      const res = SEA_UI_RES_LABELS[p.resScale] || String(p.resScale);
+      benchProgress.textContent =
+        `Running ${Number(p.index) + 1} / ${p.total} — ${label} @ ${res}…`;
+      benchFill.style.width = `${p.total ? ((Number(p.index) + 1) / p.total) * 100 : 0}%`;
+    }
+
+    function benchCellRow(r) {
+      const tr = document.createElement('tr');
+      const values = [
+        SEA_UI_MODE_LABELS[r.mode] || r.mode,
+        SEA_UI_RES_LABELS[r.resScale] || String(r.resScale),
+        `${Number(r.fps).toFixed(1)} fps`,
+        r.maxGpuFps === null || r.maxGpuFps === undefined ? '—' :
+          `${Number(r.maxGpuFps).toFixed(1)}`,
+        r.gpuUtil60Pct === null || r.gpuUtil60Pct === undefined ? '—' :
+          `${Number(r.gpuUtil60Pct).toFixed(1)}%`,
+        r.vram && r.vram.totalMB !== undefined ? `${Number(r.vram.totalMB).toFixed(1)} MB` : '—',
+      ];
+      for (const v of values) {
+        const td = document.createElement('td');
+        td.textContent = v;
+        tr.append(td);
+      }
+      return tr;
+    }
+
+    function paintBenchReport(report) {
+      benchResult = report;
+      benchProgress.hidden = true;
+      benchBar.hidden = true;
+      benchCancel.hidden = true;
+      const gpu = report && report.gpu ? report.gpu.renderer || report.gpu.vendor : '';
+      const view = report && Array.isArray(report.viewportCss)
+        ? `${report.viewportCss[0]}×${report.viewportCss[1]}` : '';
+      const dpr = report && report.dpr ? ` @ ${report.dpr}x` : '';
+      const timer = report && report.gpuTimerSupported ? 'GPU timer queries' : 'no GPU timer queries';
+      benchSummary.textContent = [
+        gpu || 'WebGL2', view ? view + dpr : '', report && report.preset,
+        report && report.timeMode, timer,
+      ].filter(Boolean).join(' · ');
+      benchSummary.title = report && report.timestamp ? String(report.timestamp) : '';
+      benchSummary.hidden = false;
+
+      const rows = report && Array.isArray(report.results) ? report.results : [];
+      const head = document.createElement('thead');
+      const hr = document.createElement('tr');
+      for (const h of ['quality', 'res', 'fps', 'max gpu fps', 'gpu % @60', 'vram']) {
+        const th = document.createElement('th');
+        th.textContent = h;
+        hr.append(th);
+      }
+      head.append(hr);
+      const body = document.createElement('tbody');
+      for (const r of rows) body.append(benchCellRow(r));
+      if (benchTable.replaceChildren) {
+        benchTable.replaceChildren(head, body);
+      } else {
+        benchTable.children = [];
+        benchTable.append(head, body);
+      }
+      benchTable.hidden = false;
+      benchActions.hidden = false;
+      benchCopy.hidden = false;
+      benchDownload.hidden = false;
+      benchAgain.textContent = 'run again';
+    }
+
+    function paintBenchMessage(text) {
+      benchProgress.hidden = false;
+      benchProgress.textContent = text;
+      benchProgress.title = text;
+      benchBar.hidden = true;
+      benchCancel.hidden = true;
+      benchSummary.hidden = true;
+      benchTable.hidden = true;
+      benchActions.hidden = false;
+      benchCopy.hidden = !benchResult;
+      benchDownload.hidden = !benchResult;
+    }
+
+    function closeBench() {
+      const run = benchRun;
+      benchRun = null;
+      if (run && run.abort) run.abort();
+      benchModal.hidden = true;
+    }
+
+    function openBench() {
+      benchModal.hidden = false;
+      benchCancel.hidden = false;
+      benchCancel.disabled = false;
+      benchFill.style.width = '0%';
+      paintBenchRunning(1, BENCH_MODES.length * BENCH_RES_SCALES.length);
+    }
+
+    function startBench() {
+      if (benchRun || !opts.runBenchmark) return;
+      benchResult = null;          
+      const ctrl = typeof AbortController === 'function' ? new AbortController() : null;
+      const token = benchRun = ctrl || {};
+      openBench();
+      const fail = err => {
+        if (benchRun !== token) return;
+        const cancelled = err && err.name === 'AbortError';
+        paintBenchMessage(cancelled
+          ? 'cancelled — the sea is back'
+          : `benchmark failed: ${err && err.message ? err.message : err}`);
+      };
+      let pending;
+      try {
+        pending = opts.runBenchmark({
+          signal: ctrl ? ctrl.signal : undefined,
+          onProgress: paintBenchProgress,
+        });
+      } catch (err) {
+        fail(err);
+        benchRun = null;
+        return;
+      }
+      Promise.resolve(pending)
+        .then(report => { if (benchRun === token) paintBenchReport(report); })
+        .catch(fail)
+        .finally(() => { if (benchRun === token) benchRun = null; });
+    }
+
+    function benchJson() {
+      return JSON.stringify(benchResult, null, 2);
+    }
+
+    function legacyCopy(text) {
+      try {
+        const area = document.createElement('textarea');
+        area.value = text;
+        area.style.cssText = 'position:fixed;top:-1000px;left:-1000px';
+        document.body.append(area);
+        area.select();
+        const ok = typeof document.execCommand === 'function' &&
+          document.execCommand('copy');
+        area.remove();
+        return !!ok;
+      } catch { return false; }
+    }
+
+    function copyBench() {
+      if (!benchResult) return;
+      const text = benchJson();
+      const done = ok => {
+        if (!ok) return;
+        benchCopy.textContent = 'copied';
+        if (benchCopied) clearTimeout(benchCopied);
+        benchCopied = setTimeout(() => {
+          benchCopied = 0;
+          benchCopy.textContent = 'copy JSON';
+        }, BENCH_COPIED_MS);
+      };
+      try {
+        if (typeof navigator !== 'undefined' && navigator.clipboard &&
+            navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(() => done(true),
+            () => done(legacyCopy(text)));
+          return;
+        }
+      } catch {}
+      done(legacyCopy(text));
+    }
+
+    function downloadBench() {
+      if (!benchResult) return;
+      try {
+        const blob = new Blob([benchJson()], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `sea-zag-bench-${benchResult.version || 'report'}.json`;
+        document.body.append(a);
+        a.click();
+        a.remove();
+        URL.revokeObjectURL(url);
+      } catch {}
+    }
+
+    benchBtn.addEventListener('click', () => startBench());
+    benchClose.addEventListener('click', closeBench);
+    benchFooterClose.addEventListener('click', closeBench);
+    benchCancel.addEventListener('click', () => {
+      if (!benchRun) return;
+      benchCancel.disabled = true;
+      benchProgress.textContent = 'cancelling…';
+      if (benchRun.abort) benchRun.abort();
+    });
+    benchCopy.addEventListener('click', copyBench);
+    benchDownload.addEventListener('click', downloadBench);
+    benchAgain.addEventListener('click', () => {
+      benchResult = null;
+      startBench();
+    });
+
+    
+    
+    
+    
     
     menu.append(
       onRow, quality, resolution, fpsRow, cap, hiddenRow, perfResetBtn, divider(),
       style, time, styleResetBtn, divider(),
       opacity.el, brightness.el, hue.el, sat.el, colourResetBtn,
       motion, divider(),
-      updateLine, dates, diagnostics, divider(), repo,
+      updateLine, dates, diagnostics, divider(), benchBtn, repo,
     );
 
     const css = document.createElement('style');
@@ -3963,6 +4453,8 @@ function mountSeaUi(opts) {
       if (!s) return;
       onBox.checked = !!s.on;
       const shaderOff = s.canUseShader === false;
+      benchBtn.hidden = shaderOff;
+      benchBtn.disabled = shaderOff;
       for (const input of radios) {
         input.checked = input.value === s.mode;
         if (input.value !== 'static') input.disabled = shaderOff;
@@ -4246,6 +4738,10 @@ function mountSeaUi(opts) {
     };
 
     const onKeyDown = e => {
+      if (!benchModal.hidden && e.key === 'Escape') {
+        closeBench();
+        return;
+      }
       if (open && e.key === 'Escape') {
         setOpen(false);
         button.focus();
@@ -4271,6 +4767,9 @@ function mountSeaUi(opts) {
 
     function destroy() {
       stopStats();
+      if (benchCopied) clearTimeout(benchCopied);
+      if (benchRun && benchRun.abort) benchRun.abort();
+      benchModal.remove();
       if (waveRaf) cancelAnimationFrame(waveRaf);
       rowObserver.disconnect();
       window.removeEventListener('scroll', onResize, true);
@@ -6911,14 +7410,28 @@ function mountSeaUi(opts) {
     if (!gl) { canvas.remove(); throw new Error('webgl2 unavailable'); }
 
     
+    
+    
     rendererName = '';
     frameMs.length = 0;
     frameGaps.length = 0;
     lastFrameAt = 0;
+    const gpu = { vendor: null, renderer: null };
     try {
       const info = gl.getExtension('WEBGL_debug_renderer_info');
-      if (info) rendererName = String(gl.getParameter(info.UNMASKED_RENDERER_WEBGL) || '');
+      if (info) {
+        gpu.vendor = String(gl.getParameter(info.UNMASKED_VENDOR_WEBGL) || '') || null;
+        gpu.renderer = String(gl.getParameter(info.UNMASKED_RENDERER_WEBGL) || '') || null;
+        rendererName = gpu.renderer || '';
+      }
     } catch { rendererName = ''; }
+    if (!gpu.renderer) {
+      try { gpu.renderer = String(gl.getParameter(gl.RENDERER) || '') || null; } catch {}
+    }
+    
+    
+    let timerExt = null;
+    try { timerExt = gl.getExtension('EXT_disjoint_timer_query_webgl2'); } catch {}
 
     const settings0 = currentSettings();
     let first;
@@ -6964,6 +7477,7 @@ function mountSeaUi(opts) {
       size: { palette: [256, 1], sky: [SKY_N, SKY_N] },
       raf: 0, timer: 0, ready: false, css: '', lost: false, first: false,
       onLost: null, onRestored: null,
+      gpu, timerExt,
       epoch, kind,
     };
     glc = c;
@@ -7977,6 +8491,221 @@ function mountSeaUi(opts) {
   
   
   
+  
+  
+  const BENCH_WARMUP_FRAMES = 12;
+  const BENCH_MEASURED_FRAMES = 32;
+  const BENCH_HARVEST_FRAMES = 8;
+
+  
+  
+  const BENCH_TEX_BPP = {
+    colour: 4, height: 1, dist: 1, aux: 3, flow: 3, speed: 3, normal: 3, soil: 4,
+  };
+
+  
+  function benchTextureDescs(c) {
+    const out = [];
+    if (!c || !c.size) return out;
+    for (const [key, bpp] of Object.entries(BENCH_TEX_BPP)) {
+      const s = c.size[key];
+      if (s) out.push({ w: s[0], h: s[1], bpp });
+    }
+    if (c.size.palette) out.push({ w: c.size.palette[0], h: c.size.palette[1], bpp: 3 });
+    if (c.size.sky) out.push({ w: c.size.sky[0], h: c.size.sky[1], bpp: 4 });
+    
+    out.push({ w: 128, h: 1, bpp: 4 }, { w: 128, h: 1, bpp: 4 }, { w: 128, h: 1, bpp: 4 });
+    return out;
+  }
+
+  function benchTargetDescs(c) {
+    const out = [];
+    if (!c) return out;
+    const canvas = c.canvas;
+    if (canvas && canvas.width > 0 && canvas.height > 0) {
+      out.push({ w: canvas.width, h: canvas.height, bpp: 4 });
+    }
+    const shadow = c.targets && c.targets.shadow;
+    if (shadow) {
+      
+      out.push({ w: shadow.w, h: shadow.h,
+        bpp: shadow.format === c.gl.RGBA8 ? 4 : 1 });
+    }
+    const texel = c.targets && c.targets.texel;
+    if (texel) out.push({ w: texel.w, h: texel.h, bpp: 4 });
+    return out;
+  }
+
+  function benchAbortError() {
+    const err = new Error('benchmark cancelled');
+    err.name = 'AbortError';
+    return err;
+  }
+
+  const benchFrame = () => new Promise(resolve => requestAnimationFrame(resolve));
+
+  
+  
+  function benchDraw(ctx, pending) {
+    const gl = ctx.gl;
+    const ext = ctx.timerExt;
+    let q = null;
+    if (ext) {
+      try {
+        q = gl.createQuery();
+        gl.beginQuery(ext.TIME_ELAPSED_EXT, q);
+      } catch {
+        if (q) { try { gl.deleteQuery(q); } catch {} }
+        q = null;
+      }
+    }
+    try {
+      drawGL(performance.now() / 1000);
+    } finally {
+      if (q) {
+        try { gl.endQuery(ext.TIME_ELAPSED_EXT); pending.push(q); } catch {}
+      }
+    }
+  }
+
+  
+  
+  
+  function benchHarvest(ctx, pending, samples) {
+    const gl = ctx.gl;
+    const ext = ctx.timerExt;
+    if (!ext || !pending.length) return;
+    let disjoint = false;
+    try { disjoint = !!gl.getParameter(ext.GPU_DISJOINT_EXT); } catch {}
+    for (let i = pending.length - 1; i >= 0; i--) {
+      const q = pending[i];
+      let ready = false;
+      try { ready = !!gl.getQueryParameter(q, gl.QUERY_RESULT_AVAILABLE); } catch {}
+      if (!disjoint && !ready) continue;
+      if (!disjoint && ready) {
+        try {
+          const ms = gl.getQueryParameter(q, gl.QUERY_RESULT) / 1e6;
+          if (isFinite(ms) && ms > 0) samples.push(ms);
+        } catch {}
+      }
+      try { gl.deleteQuery(q); } catch {}
+      pending.splice(i, 1);
+    }
+  }
+
+  
+  
+  async function runBenchmark({ onProgress, signal } = {}) {
+    const ctx = glc;
+    if (!state.glReady || !ctx || !ctx.ready || ctx.lost || !mapGateOpen) {
+      throw new Error('benchmark needs the WebGL2 sea running');
+    }
+    const saved = {
+      mode: state.mode, resScale: state.resScale, fps30: state.fps30,
+      frameCap: state.frameCap, staticWhenHidden: state.staticWhenHidden,
+    };
+    const deck = deckCanvas();
+    const cssW = (deck && deck.clientWidth) || window.innerWidth || 0;
+    const cssH = (deck && deck.clientHeight) || window.innerHeight || 0;
+    const vs = deck && viewState(deck);
+    const total = BENCH_MODES.length * BENCH_RES_SCALES.length;
+    const cells = [];
+    const pending = [];
+    let index = 0;
+
+    stopGL();
+    state.fps30 = false;
+    state.frameCap = 0;
+    try {
+      for (const mode of BENCH_MODES) {
+        for (const resScale of BENCH_RES_SCALES) {
+          if (signal && signal.aborted) throw benchAbortError();
+          state.mode = mode;
+          state.resScale = resScale;
+          state.sig = '';
+          if (onProgress) {
+            onProgress({ index, total, mode, resScale, cell: { mode, resScale } });
+          }
+          
+          
+          for (let i = 0; i < BENCH_WARMUP_FRAMES; i++) {
+            if (signal && signal.aborted) throw benchAbortError();
+            await benchFrame();
+            drawGL(performance.now() / 1000);
+          }
+          const dts = [];
+          const gpuSamples = [];
+          let last = performance.now();
+          for (let i = 0; i < BENCH_MEASURED_FRAMES; i++) {
+            if (signal && signal.aborted) throw benchAbortError();
+            await benchFrame();
+            const start = performance.now();
+            dts.push(start - last);
+            last = start;
+            benchDraw(ctx, pending);
+            benchHarvest(ctx, pending, gpuSamples);
+          }
+          
+          
+          for (let i = 0; i < BENCH_HARVEST_FRAMES && pending.length; i++) {
+            await benchFrame();
+            benchHarvest(ctx, pending, gpuSamples);
+          }
+          for (const q of pending) { try { ctx.gl.deleteQuery(q); } catch {} }
+          pending.length = 0;
+
+          const summary = summarizeBenchSamples(dts, gpuSamples);
+          const vram = estimateVramBytes(
+            benchTextureDescs(ctx), benchTargetDescs(ctx));
+          const cell = { mode, resScale, ...summary, vram };
+          cells.push(cell);
+          if (onProgress) {
+            onProgress({ index, total, mode, resScale, cell });
+          }
+          index++;
+        }
+      }
+    } finally {
+      for (const q of pending) { try { ctx.gl.deleteQuery(q); } catch {} }
+      pending.length = 0;
+      state.mode = saved.mode;
+      state.resScale = saved.resScale;
+      state.fps30 = saved.fps30;
+      state.frameCap = saved.frameCap;
+      state.staticWhenHidden = saved.staticWhenHidden;
+      state.sig = '';
+      nextAt = 0;
+      
+      try {
+        if (glc === ctx && ctx.ready && !ctx.lost && state.mode !== 'static') {
+          drawGL(performance.now() / 1000);
+        }
+      } catch (e) { fallbackToStatic(e); }
+      startGL();
+      refreshUi();
+    }
+
+    return buildBenchReport({
+      timestamp: new Date().toISOString(),
+      version: seaConsts.version,
+      assetVersion: seaConsts.assetVersion,
+      mapKind: activeMapKind,
+      preset: state.preset,
+      timeMode: state.timeMode,
+      gpu: ctx.gpu,
+      viewportCss: [cssW, cssH],
+      dpr: window.devicePixelRatio || 1,
+      zoomCss: vs ? 2 ** vs.zoom : null,
+      cpuCores: (typeof navigator !== 'undefined' && navigator.hardwareConcurrency) || null,
+      deviceMemoryGB: (typeof navigator !== 'undefined' && navigator.deviceMemory) || null,
+      gpuTimerSupported: !!ctx.timerExt,
+    }, cells);
+  }
+
+  
+
+  
+  
   function bench() {
     const mode = state.mode;
     try {
@@ -8376,6 +9105,7 @@ function mountSeaUi(opts) {
   state.stats = stats;
   state.intro = setIntro;
   state.bench = bench;
+  state.runBenchmark = runBenchmark;
   state.retry = retry;
   state.setFps30 = setFps30;
   state.setAdaptiveFps = setAdaptiveFps;
@@ -8623,6 +9353,7 @@ function mountSeaUi(opts) {
 
   seaUi = mountSeaUi({
     getState: uiState, onChange: applyChange, getStats: stats, bench,
+    runBenchmark,
     getEnabled: () => currentMapKind() !== null,
   });
 
