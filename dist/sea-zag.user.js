@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         sea-zag
 // @namespace    sea-zag
-// @version      0.7.0-pre.83
+// @version      0.7.0-pre.84
 // @description  Draws a bathymetric sea between the zig-zag.fm archipelagos: depth = distance from land, terrain = layered noise, rendered tile-aligned behind the map.
 // @match        https://www.zig-zag.fm/*
 // @grant        none
@@ -11,7 +11,7 @@
 // ==/UserScript==
 
 (() => {
-const seaConsts = {"version":"0.7.0-pre.83","assetVersion":"2026-11-17a","whaleVersion":"2","assetBase":"https://raw.githubusercontent.com/rich0664/sea-zag/pre-release/dist","map":{"id":64,"stamp":"2026-11-01T22-21-31Z","w":7749,"h":5254},"pipelineStamp":"ff44d7477525","distMax":600,"alongScale":1.03,"heightLo":0.1606,"heightHi":1,"auxScale":2,"soilScale":4,"palette":{"stops":[0.001,0.03,0.07,0.12,0.2,0.32,0.46,0.66,1],"cols":[[74,126,156],[58,104,134],[45,86,116],[35,70,98],[28,57,82],[22,46,67],[17,36,53],[12,25,37],[7,13,18]]},"coast":{"levels":5,"strength":0.15,"r":138,"g":199,"b":234},"flowCell":16,"speedCell":4,"pad":0,"backingCap":2560,"baseline":{"shore":16,"shelf":26,"flow":3.7,"wave":2.5,"spec":0.035,"specPow":14.5,"specMode":2,"specSize":0.76,"specInvert":0.02,"specFloor":0.3,"grain":0.04,"foam":0.25,"deep":0.6,"swell":0.008,"adir":254,"aspeed":1.42,"ascale":0.156,"bdir":45,"bspeed":1.16,"bscale":0.046,"par":0.78,"pom":5,"dslow":0.91,"win":0.58,"wout":0.82,"cycle":7,"warp":2.1,"wbias":1,"deflect":1,"deflectReach":50},"curves":{"pc":[0,0.187,0.339,0.578,1],"sc":[0,0.057,0.274,0.492,0.926],"wc":[0,0.187,0.426,0.594,1]},"presets":{"default":{"label":"default","dayNight":true,"S":{"tileBright":42,"surfStrength":118,"chopAmp":112,"crossAmp":122,"swellAmp":0,"macroAmp":29,"bandLimit":0,"swellDir":251,"macroAlign":0,"choppy":1,"painterly":75,"ridgeMix":100,"macroZoom":1.15,"surfMinPx":12,"chopScale":9.5,"crossScale":10,"swellScale":212,"macroScale":30,"warp":10,"wbias":1,"dslow":0.86,"grain":0.015,"adir":254,"bdir":45,"waveSpd":100,"flowSpd":100,"depthGamma":0.65,"depthContrast":1.8,"waterClarity":1.27,"bedVis":100,"kR":2.9,"kG":2.2,"kB":1.8,"soilMix":0,"soilLumLock":100,"soilDark":150,"soilSat":46,"murkGain":67,"murkAbsorb":129,"murkScatter":40,"murkDepthFade":0,"reliefFade":1.8,"deepVeil":13,"veilStart":0.52,"coastStrength":0.135,"coastLevels":14,"hue":7,"sat":95,"bright":135,"hour":88.29160000007323,"sunAzOff":-7,"sunMaxEl":85,"sunAz":191,"sunEl":41,"relief":31,"biolum":31,"shadowStr":49,"shadowLen":200,"shadowH":80,"shadowSoft":9,"shadowMaxEl":10,"shadowStretch":3.5,"whaleDepth":-1,"whaleSpeed":100,"whaleRadius":75,"specGain":29,"specOpacity":50,"roughTight":0.08,"roughBroad":0.33,"viewTilt":1.2,"peakBias":55,"specTilt":0.64,"specCut":14,"specDrift":0,"specStretch":1,"specSpread":1.5,"specRadius":0.98,"skyGain":69,"skyOpacity":49,"fresnelF0":0.075,"fresnelPow":2,"clouds":52,"skyNormal":15,"skyCel":11,"skyDir":0,"sunBloom":150,"shore":15.6,"shelf":65,"wave":1.95,"foam":0.39,"win":0.58,"wout":0.82,"fetchW":0,"shoalG":43,"flow":3.7,"cycle":7,"deflect":1,"deflectReach":50,"par":0.608,"pom":6,"spec":0.035,"specPow":14.5,"specSize":0.76,"specInvert":0.02,"specFloor":0.3,"murkCol":"#40776e"},"TOG":{"snap":1,"flowMode":1,"clamp":0,"pirate":0,"tiles":1,"specMode":2,"soilRes":"1x","timeMode":"custom","debugMode":0,"pomFloor":1,"surfMode":1,"skyOn":1,"specModel":0,"surfPattern":4,"macroZoomMode":1,"hemi":"S","whaleOn":1,"whalePause":0,"texelFbo":1,"specGizmo":0,"skyBlend":0,"specBlend":0},"defines":{"HAS_PARALLAX":1,"HAS_WARP":1,"NOISE_LAYERS":2,"FLOW_LOD":1,"HAS_LIGHTING":1,"HAS_SHADOWS":1,"SHADOW_STEPS":14,"HAS_SOIL":0,"HAS_MURK":1,"HAS_SKY_MATCAP":1,"HAS_GGX":2,"HAS_SURF_OCT":4,"HAS_SHOAL_BREAKERS":1,"HAS_BIOLUM":1,"HAS_WHALE":1,"USE_NOISE_LUT":0,"USE_HALF_SHADOW":1,"USE_POM_FAST":1},"KF":{"dawn":{"key":"#f52314","amb":"#e1a166","skyZ":"#415f90","skyH":"#ff5447","skyD":"#1c2a48","lightI":1,"skyI":1,"specI":1},"day":{"key":"#ffffff","amb":"#6e8ba8","skyZ":"#2d649e","skyH":"#9ec6e0","skyD":"#4c7ba3","lightI":1.15,"skyI":1,"specI":1.2},"dusk":{"key":"#ff8438","amb":"#666c9c","skyZ":"#341a5b","skyH":"#d35c3c","skyD":"#161e37","lightI":1,"skyI":1.3,"specI":3},"night":{"key":"#b8d3ff","amb":"#243452","skyZ":"#08111f","skyH":"#1b2d47","skyD":"#060c18","lightI":0.6,"skyI":0.55,"specI":2.4}},"curves":{"pc":[0,0.187,0.339,0.578,1],"sc":[0,0.057,0.274,0.492,0.926],"wc":[0,0.187,0.426,0.594,1]}},"classic":{"label":"classic","dayNight":false,"S":{"tileBright":42,"surfStrength":100,"chopAmp":100,"crossAmp":100,"swellAmp":0,"macroAmp":0,"bandLimit":60,"swellDir":250,"macroAlign":0,"choppy":2.5,"painterly":0,"ridgeMix":0,"macroZoom":0.95,"surfMinPx":0,"chopScale":8,"crossScale":22,"swellScale":55,"macroScale":110,"warp":2.1,"wbias":1,"dslow":0.91,"grain":0.04,"adir":254,"bdir":45,"waveSpd":100,"flowSpd":100,"depthGamma":1,"depthContrast":1,"waterClarity":1,"bedVis":0,"kR":0,"kG":0,"kB":0,"soilMix":0,"soilLumLock":100,"soilDark":100,"soilSat":100,"murkGain":0,"murkAbsorb":65,"murkScatter":55,"murkDepthFade":1,"reliefFade":1.8,"deepVeil":0,"veilStart":0.25,"coastStrength":0,"coastLevels":5,"hue":0,"sat":100,"bright":110,"hour":52,"sunAzOff":0,"sunMaxEl":58,"sunAz":245,"sunEl":22,"relief":0,"biolum":0,"shadowStr":0,"shadowLen":80,"shadowH":28,"shadowSoft":6,"shadowMaxEl":28,"shadowStretch":1.35,"whaleDepth":-1,"whaleSpeed":100,"whaleRadius":75,"specGain":0,"specOpacity":100,"roughTight":0.09,"roughBroad":0.38,"viewTilt":0.45,"peakBias":0,"specTilt":0,"specCut":25,"specDrift":0,"specStretch":1,"specSpread":1,"specRadius":1.5,"skyGain":0,"skyOpacity":0,"fresnelF0":0.02,"fresnelPow":4,"clouds":0,"skyNormal":100,"skyCel":0,"skyDir":0,"sunBloom":0,"shore":16,"shelf":26,"wave":2.5,"foam":0.25,"win":0.58,"wout":0.82,"fetchW":0,"shoalG":0,"flow":3.7,"cycle":7,"deflect":1,"deflectReach":50,"par":0.78,"pom":5,"spec":0.035,"specPow":14.5,"specSize":0.76,"specInvert":0.02,"specFloor":0.3,"murkCol":"#5f8791"},"TOG":{"snap":1,"flowMode":1,"clamp":0,"pirate":0,"tiles":1,"specMode":2,"soilRes":"off","timeMode":"off","debugMode":0,"pomFloor":1,"surfMode":0,"skyOn":0,"specModel":1,"surfPattern":0,"macroZoomMode":1,"hemi":"S","whaleOn":1,"whalePause":0,"texelFbo":1,"specGizmo":0,"skyBlend":0,"specBlend":0},"defines":{"HAS_PARALLAX":1,"HAS_WARP":1,"NOISE_LAYERS":2,"FLOW_LOD":1,"HAS_LIGHTING":0,"HAS_SHADOWS":0,"SHADOW_STEPS":14,"HAS_SOIL":0,"HAS_MURK":0,"HAS_SKY_MATCAP":0,"HAS_GGX":0,"HAS_SURF_OCT":1,"HAS_SHOAL_BREAKERS":0,"HAS_BIOLUM":0,"HAS_WHALE":1,"USE_NOISE_LUT":0,"USE_HALF_SHADOW":0,"USE_POM_FAST":0},"KF":{"dawn":{"key":"#f52314","amb":"#e1a166","skyZ":"#415f90","skyH":"#ff5447","skyD":"#1c2a48","lightI":1,"skyI":1,"specI":1},"day":{"key":"#ffffff","amb":"#6e8ba8","skyZ":"#2d649e","skyH":"#9ec6e0","skyD":"#4c7ba3","lightI":1.15,"skyI":1,"specI":1.2},"dusk":{"key":"#ff8438","amb":"#666c9c","skyZ":"#341a5b","skyH":"#d35c3c","skyD":"#161e37","lightI":1,"skyI":1.3,"specI":3},"night":{"key":"#b8d3ff","amb":"#243452","skyZ":"#08111f","skyH":"#1b2d47","skyD":"#060c18","lightI":0.6,"skyI":0.55,"specI":2.4}},"curves":{"pc":[0,0.187,0.339,0.578,1],"sc":[0,0.057,0.274,0.492,0.926],"wc":[0,0.187,0.426,0.594,1]}}},"meshVersion":"4"};
+const seaConsts = {"version":"0.7.0-pre.84","assetVersion":"2026-11-17a","whaleVersion":"2","assetBase":"https://raw.githubusercontent.com/rich0664/sea-zag/pre-release/dist","map":{"id":64,"stamp":"2026-11-01T22-21-31Z","w":7749,"h":5254},"pipelineStamp":"ff44d7477525","distMax":600,"alongScale":1.03,"heightLo":0.1606,"heightHi":1,"auxScale":2,"soilScale":4,"palette":{"stops":[0.001,0.03,0.07,0.12,0.2,0.32,0.46,0.66,1],"cols":[[74,126,156],[58,104,134],[45,86,116],[35,70,98],[28,57,82],[22,46,67],[17,36,53],[12,25,37],[7,13,18]]},"coast":{"levels":5,"strength":0.15,"r":138,"g":199,"b":234},"flowCell":16,"speedCell":4,"pad":0,"backingCap":2560,"baseline":{"shore":16,"shelf":26,"flow":3.7,"wave":2.5,"spec":0.035,"specPow":14.5,"specMode":2,"specSize":0.76,"specInvert":0.02,"specFloor":0.3,"grain":0.04,"foam":0.25,"deep":0.6,"swell":0.008,"adir":254,"aspeed":1.42,"ascale":0.156,"bdir":45,"bspeed":1.16,"bscale":0.046,"par":0.78,"pom":5,"dslow":0.91,"win":0.58,"wout":0.82,"cycle":7,"warp":2.1,"wbias":1,"deflect":1,"deflectReach":50},"curves":{"pc":[0,0.187,0.339,0.578,1],"sc":[0,0.057,0.274,0.492,0.926],"wc":[0,0.187,0.426,0.594,1]},"presets":{"default":{"label":"default","dayNight":true,"S":{"tileBright":42,"surfStrength":118,"chopAmp":112,"crossAmp":122,"swellAmp":0,"macroAmp":29,"bandLimit":0,"swellDir":251,"macroAlign":0,"choppy":1,"painterly":75,"ridgeMix":100,"macroZoom":1.15,"surfMinPx":12,"chopScale":9.5,"crossScale":10,"swellScale":212,"macroScale":30,"warp":10,"wbias":1,"dslow":0.86,"grain":0.015,"adir":254,"bdir":45,"waveSpd":100,"flowSpd":100,"depthGamma":0.65,"depthContrast":1.8,"waterClarity":1.27,"bedVis":100,"kR":2.9,"kG":2.2,"kB":1.8,"soilMix":0,"soilLumLock":100,"soilDark":150,"soilSat":46,"murkGain":67,"murkAbsorb":129,"murkScatter":40,"murkDepthFade":0,"reliefFade":1.8,"deepVeil":13,"veilStart":0.52,"coastStrength":0.135,"coastLevels":14,"hue":7,"sat":95,"bright":135,"hour":88.29160000007323,"sunAzOff":-7,"sunMaxEl":85,"sunAz":191,"sunEl":41,"relief":31,"biolum":31,"shadowStr":49,"shadowLen":200,"shadowH":80,"shadowSoft":9,"shadowMaxEl":10,"shadowStretch":3.5,"whaleDepth":-1,"whaleSpeed":100,"whaleRadius":75,"specGain":29,"specOpacity":50,"roughTight":0.08,"roughBroad":0.33,"viewTilt":1.2,"peakBias":55,"specTilt":0.64,"specCut":14,"specDrift":0,"specStretch":1,"specSpread":1.5,"specRadius":0.98,"skyGain":69,"skyOpacity":49,"fresnelF0":0.075,"fresnelPow":2,"clouds":52,"skyNormal":15,"skyCel":11,"skyDir":0,"sunBloom":150,"shore":15.6,"shelf":65,"wave":1.95,"foam":0.39,"win":0.58,"wout":0.82,"fetchW":0,"shoalG":43,"flow":3.7,"cycle":7,"deflect":1,"deflectReach":50,"par":0.608,"pom":6,"spec":0.035,"specPow":14.5,"specSize":0.76,"specInvert":0.02,"specFloor":0.3,"murkCol":"#40776e"},"TOG":{"snap":1,"flowMode":1,"clamp":0,"pirate":0,"tiles":1,"specMode":2,"soilRes":"1x","timeMode":"custom","debugMode":0,"pomFloor":1,"surfMode":1,"skyOn":1,"specModel":0,"surfPattern":4,"macroZoomMode":1,"hemi":"S","whaleOn":1,"whalePause":0,"texelFbo":1,"specGizmo":0,"skyBlend":0,"specBlend":0},"defines":{"HAS_PARALLAX":1,"HAS_WARP":1,"NOISE_LAYERS":2,"FLOW_LOD":1,"HAS_LIGHTING":1,"HAS_SHADOWS":1,"SHADOW_STEPS":14,"HAS_SOIL":0,"HAS_MURK":1,"HAS_SKY_MATCAP":1,"HAS_GGX":2,"HAS_SURF_OCT":4,"HAS_SHOAL_BREAKERS":1,"HAS_BIOLUM":1,"HAS_WHALE":1,"USE_NOISE_LUT":0,"USE_HALF_SHADOW":1,"USE_POM_FAST":1},"KF":{"dawn":{"key":"#f52314","amb":"#e1a166","skyZ":"#415f90","skyH":"#ff5447","skyD":"#1c2a48","lightI":1,"skyI":1,"specI":1},"day":{"key":"#ffffff","amb":"#6e8ba8","skyZ":"#2d649e","skyH":"#9ec6e0","skyD":"#4c7ba3","lightI":1.15,"skyI":1,"specI":1.2},"dusk":{"key":"#ff8438","amb":"#666c9c","skyZ":"#341a5b","skyH":"#d35c3c","skyD":"#161e37","lightI":1,"skyI":1.3,"specI":3},"night":{"key":"#b8d3ff","amb":"#243452","skyZ":"#08111f","skyH":"#1b2d47","skyD":"#060c18","lightI":0.6,"skyI":0.55,"specI":2.4}},"curves":{"pc":[0,0.187,0.339,0.578,1],"sc":[0,0.057,0.274,0.492,0.926],"wc":[0,0.187,0.426,0.594,1]}},"classic":{"label":"classic","dayNight":false,"S":{"tileBright":42,"surfStrength":100,"chopAmp":100,"crossAmp":100,"swellAmp":0,"macroAmp":0,"bandLimit":60,"swellDir":250,"macroAlign":0,"choppy":2.5,"painterly":0,"ridgeMix":0,"macroZoom":0.95,"surfMinPx":0,"chopScale":8,"crossScale":22,"swellScale":55,"macroScale":110,"warp":2.1,"wbias":1,"dslow":0.91,"grain":0.04,"adir":254,"bdir":45,"waveSpd":100,"flowSpd":100,"depthGamma":1,"depthContrast":1,"waterClarity":1,"bedVis":0,"kR":0,"kG":0,"kB":0,"soilMix":0,"soilLumLock":100,"soilDark":100,"soilSat":100,"murkGain":0,"murkAbsorb":65,"murkScatter":55,"murkDepthFade":1,"reliefFade":1.8,"deepVeil":0,"veilStart":0.25,"coastStrength":0,"coastLevels":5,"hue":0,"sat":100,"bright":110,"hour":52,"sunAzOff":0,"sunMaxEl":58,"sunAz":245,"sunEl":22,"relief":0,"biolum":0,"shadowStr":0,"shadowLen":80,"shadowH":28,"shadowSoft":6,"shadowMaxEl":28,"shadowStretch":1.35,"whaleDepth":-1,"whaleSpeed":100,"whaleRadius":75,"specGain":0,"specOpacity":100,"roughTight":0.09,"roughBroad":0.38,"viewTilt":0.45,"peakBias":0,"specTilt":0,"specCut":25,"specDrift":0,"specStretch":1,"specSpread":1,"specRadius":1.5,"skyGain":0,"skyOpacity":0,"fresnelF0":0.02,"fresnelPow":4,"clouds":0,"skyNormal":100,"skyCel":0,"skyDir":0,"sunBloom":0,"shore":16,"shelf":26,"wave":2.5,"foam":0.25,"win":0.58,"wout":0.82,"fetchW":0,"shoalG":0,"flow":3.7,"cycle":7,"deflect":1,"deflectReach":50,"par":0.78,"pom":5,"spec":0.035,"specPow":14.5,"specSize":0.76,"specInvert":0.02,"specFloor":0.3,"murkCol":"#5f8791"},"TOG":{"snap":1,"flowMode":1,"clamp":0,"pirate":0,"tiles":1,"specMode":2,"soilRes":"off","timeMode":"off","debugMode":0,"pomFloor":1,"surfMode":0,"skyOn":0,"specModel":1,"surfPattern":0,"macroZoomMode":1,"hemi":"S","whaleOn":1,"whalePause":0,"texelFbo":1,"specGizmo":0,"skyBlend":0,"specBlend":0},"defines":{"HAS_PARALLAX":1,"HAS_WARP":1,"NOISE_LAYERS":2,"FLOW_LOD":1,"HAS_LIGHTING":0,"HAS_SHADOWS":0,"SHADOW_STEPS":14,"HAS_SOIL":0,"HAS_MURK":0,"HAS_SKY_MATCAP":0,"HAS_GGX":0,"HAS_SURF_OCT":1,"HAS_SHOAL_BREAKERS":0,"HAS_BIOLUM":0,"HAS_WHALE":1,"USE_NOISE_LUT":0,"USE_HALF_SHADOW":0,"USE_POM_FAST":0},"KF":{"dawn":{"key":"#f52314","amb":"#e1a166","skyZ":"#415f90","skyH":"#ff5447","skyD":"#1c2a48","lightI":1,"skyI":1,"specI":1},"day":{"key":"#ffffff","amb":"#6e8ba8","skyZ":"#2d649e","skyH":"#9ec6e0","skyD":"#4c7ba3","lightI":1.15,"skyI":1,"specI":1.2},"dusk":{"key":"#ff8438","amb":"#666c9c","skyZ":"#341a5b","skyH":"#d35c3c","skyD":"#161e37","lightI":1,"skyI":1.3,"specI":3},"night":{"key":"#b8d3ff","amb":"#243452","skyZ":"#08111f","skyH":"#1b2d47","skyD":"#060c18","lightI":0.6,"skyI":0.55,"specI":2.4}},"curves":{"pc":[0,0.187,0.339,0.578,1],"sc":[0,0.057,0.274,0.492,0.926],"wc":[0,0.187,0.426,0.594,1]}}},"meshVersion":"4"};
 
 /* ---- sea-core.js ---- */
 const MODE_IDS = ['baseline', 'medium', 'low', 'extra-low', 'static'];
@@ -3206,7 +3206,12 @@ void main() {
   }
 
   // ---- map border ----------------------------------------------------------
-  vec2 overTiles = max(vec2(0.0), max(-p, p - uSize));  // tiles out, >= 0
+  // Each border cell is 1 map texel when zoomed in (>= 1 px/tile), and never
+  // shrinks below 1 CSS/render pixel when zoomed out so the white lines and
+  // 3-cell zig-zag stay crisp and visible at every overview zoom.
+  float borderCell = max(1.0, 1.0 / max(min(uZoomCss, uZoom), 1e-4));
+  vec2 bp = borderCell > 1.001 ? world : p;
+  vec2 overTiles = max(vec2(0.0), max(-bp, bp - uSize));  // cells out, >= 0
   float maxOver = max(overTiles.x, overTiles.y);
   // The maxOver guard keeps interior water out of the band: with uBleed = 0 a
   // padded bake's band starts at the first texel outside, and an unguarded
@@ -3214,7 +3219,8 @@ void main() {
   if (maxOver > 0.0) {
     float outT = floor(maxOver);           // 0-based texel index outside
     if (outT >= uBleed) {
-      float b0 = uBleed;                   // black band starts here
+      float bandCell = floor(max(0.0, maxOver - uBleed) / borderCell);
+      float b0 = 0.0;                      // black band starts here
       float b1 = b0 + BORDER_BLACK_IN;     // inner white line
       float b2 = b1 + BORDER_LINE1;        // black
       float b3 = b2 + BORDER_BLACK1;       // 3-texel zigzag
@@ -3223,19 +3229,19 @@ void main() {
       float b6 = b5 + BORDER_LINE2;        // black
       float b7 = b6 + BORDER_BLACK_OUT;    // end of the band
       // every cell in the band is opaque; only past b7 is the page visible
-      seaA = outT < b7 ? 1.0 : 0.0;
+      seaA = bandCell < b7 ? 1.0 : 0.0;
       col = vec3(0.0);                     // black backing
-      if (outT >= b1 && outT < b2) {       // inner white line
+      if (bandCell >= b1 && bandCell < b2) {       // inner white line
         col = vec3(1.0);
-      } else if (outT >= b3 && outT < b4) { // 3-texel zigzag
-        float along = floor(overTiles.x >= overTiles.y ? p.y : p.x);
-        float across = outT - b3;          // 0..2 within the sub-band
+      } else if (bandCell >= b3 && bandCell < b4) { // 3-texel zigzag
+        float along = floor((overTiles.x >= overTiles.y ? bp.y : bp.x) / borderCell);
+        float across = bandCell - b3;      // 0..2 within the sub-band
         float k = mod(along, 4.0);
         float zigCol = k < 0.5 ? 0.0 : (k < 1.5 ? 1.0 : (k < 2.5 ? 2.0 : 1.0));
         if (abs(across - zigCol) < 0.5) {
           col = vec3(1.0);
         }
-      } else if (outT >= b5 && outT < b6) { // outer white line
+      } else if (bandCell >= b5 && bandCell < b6) { // outer white line
         col = vec3(1.0);
       }
     }
@@ -6648,16 +6654,86 @@ function mountSeaUi(opts) {
 
   const meanOf = a => a.reduce((s, v) => s + v, 0) / a.length;
 
-  function compile(gl, type, src) {
-    const s = gl.createShader(type);
-    gl.shaderSource(s, src);
-    gl.compileShader(s);
-    if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) {
-      const log = gl.getShaderInfoLog(s);
-      gl.deleteShader(s);
-      throw new Error('shader compile: ' + log);
+  
+  
+  
+  
+  
+  
+  function startLink(gl, defs, vertSrc = VERT, fragSrc = FRAG) {
+    const prog = gl.createProgram();
+    let vs = null;
+    let fs = null;
+    try {
+      vs = gl.createShader(gl.VERTEX_SHADER);
+      gl.shaderSource(vs, withDefines(vertSrc, defs));
+      gl.compileShader(vs);
+      fs = gl.createShader(gl.FRAGMENT_SHADER);
+      gl.shaderSource(fs, withDefines(fragSrc, defs));
+      gl.compileShader(fs);
+      gl.attachShader(prog, vs);
+      gl.attachShader(prog, fs);
+      gl.linkProgram(prog);
+    } catch (e) {
+      if (vs) gl.deleteShader(vs);
+      if (fs) gl.deleteShader(fs);
+      gl.deleteProgram(prog);
+      throw e;
     }
-    return s;
+    return { prog, vs, fs, defs, startedAt: performance.now(), polled: false };
+  }
+
+  function isLinkReady(gl, parallelExt, pending) {
+    if (!pending || !pending.prog) return true;
+    if (parallelExt) {
+      try {
+        return !!gl.getProgramParameter(pending.prog, parallelExt.COMPLETION_STATUS_KHR);
+      } catch {
+        return true;                  
+      }
+    }
+    
+    
+    if (!pending.polled) {
+      pending.polled = true;
+      return false;
+    }
+    return true;
+  }
+
+  function finishLink(gl, pending) {
+    const { prog, vs, fs } = pending;
+    if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) {
+      const log = [
+        vs ? gl.getShaderInfoLog(vs) : '',
+        fs ? gl.getShaderInfoLog(fs) : '',
+        gl.getProgramInfoLog(prog),
+      ].filter(Boolean).join('\n');
+      if (vs) gl.deleteShader(vs);
+      if (fs) gl.deleteShader(fs);
+      gl.deleteProgram(prog);
+      pending.vs = null;
+      pending.fs = null;
+      pending.prog = null;
+      throw new Error('shader link: ' + log);
+    }
+    if (vs) gl.deleteShader(vs);
+    if (fs) gl.deleteShader(fs);
+    pending.vs = null;
+    pending.fs = null;
+    return prog;
+  }
+
+  
+  
+  function discardLink(gl, pending) {
+    if (!pending) return;
+    if (pending.vs) { try { gl.deleteShader(pending.vs); } catch {} }
+    if (pending.fs) { try { gl.deleteShader(pending.fs); } catch {} }
+    if (pending.prog) { try { gl.deleteProgram(pending.prog); } catch {} }
+    pending.vs = null;
+    pending.fs = null;
+    pending.prog = null;
   }
 
   
@@ -6673,30 +6749,6 @@ function mountSeaUi(opts) {
   const definesKey = defs => (defs
     ? Object.keys(defs).sort().map(k => `${k}=${defs[k]}`).join(';')
     : '');
-
-  function link(gl, defs, vertSrc = VERT, fragSrc = FRAG) {
-    const prog = gl.createProgram();
-    let vs = null;
-    let fs = null;
-    try {
-      vs = compile(gl, gl.VERTEX_SHADER, withDefines(vertSrc, defs));
-      fs = compile(gl, gl.FRAGMENT_SHADER, withDefines(fragSrc, defs));
-      gl.attachShader(prog, vs);
-      gl.attachShader(prog, fs);
-      gl.linkProgram(prog);
-      if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) {
-        throw new Error('shader link: ' + gl.getProgramInfoLog(prog));
-      }
-      gl.deleteShader(vs);
-      gl.deleteShader(fs);
-      return prog;
-    } catch (e) {
-      if (vs) gl.deleteShader(vs);
-      if (fs) gl.deleteShader(fs);
-      gl.deleteProgram(prog);
-      throw e;
-    }
-  }
 
   const UNIFORM_NAMES = [
     'uHeight', 'uAux', 'uDist', 'uFlow', 'uSpeedTex', 'uNormal', 'uSoilTex',
@@ -6745,8 +6797,7 @@ function mountSeaUi(opts) {
   
   
   
-  function buildProgram(gl, defs) {
-    const prog = link(gl, defs);
+  function initMainProgram(gl, prog) {
     const uni = {};
     for (const name of UNIFORM_NAMES) uni[name] = gl.getUniformLocation(prog, name);
     gl.useProgram(prog);
@@ -6783,55 +6834,128 @@ function mountSeaUi(opts) {
     return { prog, uni };
   }
 
+  function initShadowProgram(gl, prog) {
+    const uni = {};
+    for (const name of SHADOW_UNIFORMS) uni[name] = gl.getUniformLocation(prog, name);
+    gl.useProgram(prog);
+    gl.uniform1i(uni.uAux, 1);
+    gl.uniform1i(uni.uCurve, 8);
+    return { prog, uni };
+  }
+
+  function initBlitProgram(gl, prog) {
+    const uni = {};
+    for (const name of BLIT_UNIFORMS) uni[name] = gl.getUniformLocation(prog, name);
+    gl.useProgram(prog);
+    
+    
+    gl.uniform1i(uni.uTexelFbo, 13);
+    return { prog, uni };
+  }
+
+  
+  
+  
+  function activateProgram(c, key, pending) {
+    c.pendingProgs.delete(key);
+    try {
+      const built = initMainProgram(c.gl, finishLink(c.gl, pending));
+      c.progs.set(key, built);
+      c.prog = built.prog;
+      c.uni = built.uni;
+      c.progKey = key;
+      return true;
+    } catch {
+      c.failedProgs.add(key);
+      return !!c.prog;
+    }
+  }
+
   
   
   
   function selectProgram(c, settings) {
     const defs = settings.defines;
     const key = definesKey(defs);
-    let p = c.progs.get(key);
-    if (!p) {
+    const p = c.progs.get(key);
+    if (p) {
+      c.prog = p.prog;
+      c.uni = p.uni;
+      c.progKey = key;
+      return true;
+    }
+    if (c.failedProgs.has(key)) return !!c.prog;
+    let pending = c.pendingProgs.get(key);
+    if (!pending) {
       try {
-        p = buildProgram(c.gl, defs);
-      } catch (e) {
-        p = c.progs.values().next().value;
-        if (!p) throw e;
+        pending = startLink(c.gl, defs);
+      } catch {
+        return !!c.prog;
       }
-      c.progs.set(key, p);
+      c.pendingProgs.set(key, pending);
     }
-    c.prog = p.prog;
-    c.uni = p.uni;
+    if (!isLinkReady(c.gl, c.parallelExt, pending)) return false;
+    return activateProgram(c, key, pending);
   }
 
+  function shadowSteps(defs) {
+    return (defs && defs.SHADOW_STEPS) || 14;
+  }
+
+  
+  
   function getShadowProgram(c, defs) {
-    const steps = (defs && defs.SHADOW_STEPS) || 14;
-    let p = c.shadowProgs.get(steps);
-    if (!p) {
-      const prog = link(c.gl, { SHADOW_STEPS: steps }, VERT, FRAG_SHADOW);
-      const uni = {};
-      for (const name of SHADOW_UNIFORMS) uni[name] = c.gl.getUniformLocation(prog, name);
-      c.gl.useProgram(prog);
-      c.gl.uniform1i(uni.uAux, 1);
-      c.gl.uniform1i(uni.uCurve, 8);
-      p = { prog, uni };
-      c.shadowProgs.set(steps, p);
+    const steps = shadowSteps(defs);
+    const built = c.shadowProgs.get(steps);
+    if (built) return built;
+    if (c.failedShadowProgs.has(steps)) return null;
+    let pending = c.pendingShadowProgs.get(steps);
+    if (!pending) {
+      try {
+        pending = startLink(c.gl, { SHADOW_STEPS: steps }, VERT, FRAG_SHADOW);
+      } catch {
+        c.failedShadowProgs.add(steps);
+        return null;
+      }
+      c.pendingShadowProgs.set(steps, pending);
     }
-    return p;
+    if (!isLinkReady(c.gl, c.parallelExt, pending)) return null;
+    c.pendingShadowProgs.delete(steps);
+    try {
+      const p = initShadowProgram(c.gl, finishLink(c.gl, pending));
+      c.shadowProgs.set(steps, p);
+      return p;
+    } catch {
+      c.failedShadowProgs.add(steps);
+      return null;
+    }
   }
 
+  
+  
   function getBlitProgram(c) {
-    if (!c.blitProg) {
-      const prog = link(c.gl, null, VERT, FRAG_BLIT);
-      const uni = {};
-      for (const name of BLIT_UNIFORMS) uni[name] = c.gl.getUniformLocation(prog, name);
-      c.gl.useProgram(prog);
-      
-      
-      c.gl.uniform1i(uni.uTexelFbo, 13);
-      c.blitProg = prog;
-      c.blitUni = uni;
+    if (c.blitProg) return { prog: c.blitProg, uni: c.blitUni };
+    if (c.blitFailed) return null;
+    if (!c.pendingBlitProg) {
+      try {
+        c.pendingBlitProg = startLink(c.gl, null, VERT, FRAG_BLIT);
+      } catch {
+        c.blitFailed = true;
+        return null;
+      }
     }
-    return { prog: c.blitProg, uni: c.blitUni };
+    if (!isLinkReady(c.gl, c.parallelExt, c.pendingBlitProg)) return null;
+    const pending = c.pendingBlitProg;
+    c.pendingBlitProg = null;
+    try {
+      const p = initBlitProgram(c.gl, finishLink(c.gl, pending));
+      c.blitProg = p.prog;
+      c.blitUni = p.uni;
+      return p;
+    } catch {
+      c.blitFailed = true;
+      return null;
+    }
   }
 
   
@@ -6960,16 +7084,23 @@ function mountSeaUi(opts) {
   
   
   
+  
+  
+  
+  
+  
+  
   function decodeTexture(name, kind = activeMapKind) {
     const sources = assetSources(name, undefined, kind);
     const load = src => {
       if (typeof createImageBitmap === 'function') {
-        return fetch(src, { mode: 'cors' })
+        return fetch(src, { mode: 'cors', priority: 'low' })
           .then(r => {
             if (!r.ok) throw new Error(`texture: ${src} HTTP ${r.status}`);
             return r.blob();
           })
-          .then(b => createImageBitmap(b));
+          .then(b => createImageBitmap(b, { colorSpaceConversion: 'none' })
+            .catch(() => createImageBitmap(b)));
       }
       return new Promise((resolve, reject) => {
         const img = new Image();
@@ -6982,6 +7113,48 @@ function mountSeaUi(opts) {
     return sources.length > 1
       ? load(sources[0]).catch(() => load(sources[1]))
       : load(sources[0]);
+  }
+
+  
+  
+  const MAX_DECODE_CONCURRENCY = 2;
+
+  function decodeAll(specs, kind) {
+    const out = new Array(specs.length);
+    let next = 0;
+    let active = 0;
+    let failed = false;
+    return new Promise((resolve, reject) => {
+      const fail = e => {
+        if (failed) return;
+        failed = true;
+        for (const source of out) {
+          if (source && typeof source.close === 'function') source.close();
+        }
+        reject(e);
+      };
+      const pump = () => {
+        if (failed) return;
+        if (next >= specs.length && active === 0) { resolve(out); return; }
+        while (active < MAX_DECODE_CONCURRENCY && next < specs.length) {
+          const i = next++;
+          active++;
+          decodeTexture(specs[i][1], kind)
+            .then(source => {
+              
+              
+              if (failed) {
+                if (source && typeof source.close === 'function') source.close();
+                return;
+              }
+              out[i] = source;
+            })
+            .catch(fail)
+            .finally(() => { active--; pump(); });
+        }
+      };
+      pump();
+    });
   }
 
   
@@ -7000,7 +7173,12 @@ function mountSeaUi(opts) {
     soil: ['RGBA8', 'RGBA'],        
   };
 
-  function uploadTexture(gl, source, nearest, key) {
+  
+  
+  
+  
+  
+  function uploadTexture(gl, source, nearest, key, { checkError = false } = {}) {
     const [internal, format] = TEX_FORMAT[key];
     const tex = gl.createTexture();
     const f = nearest ? gl.NEAREST : gl.LINEAR;
@@ -7012,9 +7190,7 @@ function mountSeaUi(opts) {
     gl.pixelStorei(gl.UNPACK_ALIGNMENT, 1);   
     gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, false);
     gl.texImage2D(gl.TEXTURE_2D, 0, gl[internal], gl[format], gl.UNSIGNED_BYTE, source);
-    
-    
-    const err = gl.getError();
+    const err = checkError ? gl.getError() : gl.NO_ERROR;
     const w = source.width;
     const h = source.height;
     if (typeof source.close === 'function') source.close();
@@ -7023,6 +7199,59 @@ function mountSeaUi(opts) {
       throw new Error(`texture: ${key} upload GL error 0x${err.toString(16)}`);
     }
     return { tex, w, h };
+  }
+
+  
+  
+  
+  
+  
+  
+  function enqueueUpload(c, job) {
+    const q = c.uploads;
+    const done = new Promise((resolve, reject) => {
+      q.jobs.push({ run: job.run, cancel: job.cancel, done: resolve, fail: reject });
+    });
+    if (q.pump) return done;
+    const step = () => {
+      q.pump = 0;
+      const next = q.jobs.shift();
+      if (next) {
+        if (c.epoch === routeEpoch && glc === c && !c.lost) {
+          try { next.run(); next.done(); } catch (e) { next.fail(e); }
+        } else {
+          try { next.cancel(); } catch {}
+          next.done();
+        }
+      }
+      if (q.jobs.length) pump();
+    };
+    const pump = () => {
+      if (q.pump || c.lost) return;
+      
+      
+      q.pumpHidden = !!document.hidden;
+      q.pump = q.pumpHidden ? setTimeout(step, 0) : requestAnimationFrame(step);
+    };
+    pump();
+    return done;
+  }
+
+  
+  
+  function cancelUploads(c) {
+    const q = c && c.uploads;
+    if (!q) return;
+    if (q.pump) {
+      if (q.pumpHidden) clearTimeout(q.pump);
+      else cancelAnimationFrame(q.pump);
+      q.pump = 0;
+    }
+    for (const job of q.jobs) {
+      try { job.cancel(); } catch {}
+      job.done();
+    }
+    q.jobs.length = 0;
   }
 
   
@@ -7312,7 +7541,11 @@ function mountSeaUi(opts) {
   
   
   
+  
   function ensureOptionalTextures(c, settings, kind, epoch) {
+    const closeSource = source => {
+      if (source && typeof source.close === 'function') source.close();
+    };
     const defs = settings.defines || {};
     if (defs.HAS_LIGHTING && !c.tex.normal && !c.optional.normal) {
       c.optional.normal = true;
@@ -7320,13 +7553,15 @@ function mountSeaUi(opts) {
       decodeTexture((activePointer && activePointer.bakes && activePointer.bakes.normal)
         || 'sea-zag-normal.webp', kind)
         .then(source => {
-          if (epoch !== routeEpoch || glc !== c || c.lost) {
-            if (source && typeof source.close === 'function') source.close();
-            return;
-          }
-          const up = uploadTexture(c.gl, source, false, 'normal');
-          c.tex.normal = up.tex;
-          c.size.normal = [up.w, up.h];
+          if (epoch !== routeEpoch || glc !== c || c.lost) { closeSource(source); return; }
+          return enqueueUpload(c, {
+            run: () => {
+              const up = uploadTexture(c.gl, source, false, 'normal');
+              c.tex.normal = up.tex;
+              c.size.normal = [up.w, up.h];
+            },
+            cancel: () => closeSource(source),
+          });
         })
         .catch(() => {});
     }
@@ -7338,13 +7573,15 @@ function mountSeaUi(opts) {
         ? activePointer.bakes.soil : 'sea-zag-soil.webp';
       decodeTexture(name, kind)
         .then(source => {
-          if (epoch !== routeEpoch || glc !== c || c.lost) {
-            if (source && typeof source.close === 'function') source.close();
-            return;
-          }
-          const up = uploadTexture(c.gl, source, false, 'soil');
-          c.tex.soil = up.tex;
-          c.size.soil = [up.w, up.h];
+          if (epoch !== routeEpoch || glc !== c || c.lost) { closeSource(source); return; }
+          return enqueueUpload(c, {
+            run: () => {
+              const up = uploadTexture(c.gl, source, false, 'soil');
+              c.tex.soil = up.tex;
+              c.size.soil = [up.w, up.h];
+            },
+            cancel: () => closeSource(source),
+          });
         })
         .catch(() => {});
     }
@@ -7432,16 +7669,22 @@ function mountSeaUi(opts) {
     
     let timerExt = null;
     try { timerExt = gl.getExtension('EXT_disjoint_timer_query_webgl2'); } catch {}
+    
+    
+    let parallelExt = null;
+    try { parallelExt = gl.getExtension('KHR_parallel_shader_compile'); } catch {}
 
+    
+    
     const settings0 = currentSettings();
-    let first;
+    const progKey = definesKey(settings0.defines);
+    let firstPending;
     try {
-      first = buildProgram(gl, settings0.defines);
+      firstPending = startLink(gl, settings0.defines);
     } catch (e) {
       canvas.remove();
       throw e;
     }
-    const { prog, uni } = first;
     const curves = settings0.curves || seaConsts.curves;
 
     const skyTex = gl.createTexture();
@@ -7454,10 +7697,19 @@ function mountSeaUi(opts) {
       gl.UNSIGNED_BYTE, null);
 
     const c = {
-      canvas, gl, prog, uni,
-      progs: new Map([[definesKey(settings0.defines), first]]),
+      
+      
+      canvas, gl, prog: null, uni: null, progKey,
+      parallelExt,
+      progs: new Map(),
+      pendingProgs: new Map([[progKey, firstPending]]),
       shadowProgs: new Map(),
+      pendingShadowProgs: new Map(),
+      failedProgs: new Set(),
+      failedShadowProgs: new Set(),
       blitProg: null, blitUni: null,
+      pendingBlitProg: null, blitFailed: false,
+      uploads: { jobs: [], pump: 0, pumpHidden: false },
       tex: {
         curve: curveTexture(gl, curves.pc),
         slice: curveTexture(gl, curves.sc),
@@ -7493,11 +7745,6 @@ function mountSeaUi(opts) {
     
     
     
-    if (kind === 'exploration') { loadWhale(); loadWhaleMesh(); }
-
-    
-    
-    
     
     const noisy = (firstLoad || retryPending) && showNoise();
     retryPending = false;
@@ -7506,23 +7753,65 @@ function mountSeaUi(opts) {
     
     
     
+    
     const specs = [
-      ['height', activePointer.bakes.height, true],
-      ['dist', 'sea-zag-dist.webp', true],
-      ['aux', 'sea-zag-aux.webp', false],
       ['flow', 'sea-zag-flow.webp', false],
       ['speed', 'sea-zag-speed.webp', false],
+      ['aux', 'sea-zag-aux.webp', false],
+      ['dist', 'sea-zag-dist.webp', true],
+      ['height', activePointer.bakes.height, true],
     ];
-    Promise.all(specs.map(([key, name, nearest]) => decodeTexture(name, kind)
-      .then(source => {
+    const uploaded = decodeAll(specs, kind).then(sources => Promise.all(
+      sources.map((source, i) => {
+        const [key, , nearest] = specs[i];
         if (epoch !== routeEpoch || glc !== c || c.lost) {
           if (source && typeof source.close === 'function') source.close();
+          return null;
+        }
+        return enqueueUpload(c, {
+          run: () => {
+            const up = uploadTexture(c.gl, source, nearest, key);
+            c.tex[key] = up.tex;
+            c.size[key] = [up.w, up.h];
+          },
+          cancel: () => {
+            if (source && typeof source.close === 'function') source.close();
+          },
+        });
+      })));
+
+    
+    
+    
+    const compiled = new Promise((resolve, reject) => {
+      const check = () => {
+        if (epoch !== routeEpoch || glc !== c || c.lost) {
+          reject(new Error('build cancelled'));
           return;
         }
-        const up = uploadTexture(gl, source, nearest, key);
-        c.tex[key] = up.tex;
-        c.size[key] = [up.w, up.h];
-      }))).then(() => {
+        const pending = c.pendingProgs.get(progKey);
+        if (!pending) { resolve(); return; }
+        if (!isLinkReady(gl, c.parallelExt, pending)) {
+          
+          if (document.hidden) setTimeout(check, 50);
+          else requestAnimationFrame(check);
+          return;
+        }
+        c.pendingProgs.delete(progKey);
+        try {
+          const built = initMainProgram(gl, finishLink(gl, pending));
+          c.progs.set(progKey, built);
+          c.prog = built.prog;
+          c.uni = built.uni;
+          resolve();
+        } catch (e) {
+          reject(e);
+        }
+      };
+      check();
+    });
+
+    Promise.all([uploaded, compiled]).then(() => {
       if (epoch !== routeEpoch || glc !== c || c.lost) return;
       
       
@@ -7547,6 +7836,11 @@ function mountSeaUi(opts) {
       if (noisy) startIntro();
       startGL();
       refreshUi();
+      
+      
+      
+      
+      if (kind === 'exploration') { loadWhale(); loadWhaleMesh(); }
     }).catch(e => {
       state.loading = false;
       if (epoch !== routeEpoch) return;         
@@ -7632,6 +7926,14 @@ function mountSeaUi(opts) {
     if (c.shadowProgs) for (const p of c.shadowProgs.values()) progs.add(p.prog);
     for (const p of progs) { try { c.gl.deleteProgram(p); } catch {} }
     if (c.blitProg) { try { c.gl.deleteProgram(c.blitProg); } catch {} }
+    
+    
+    cancelUploads(c);
+    if (c.pendingProgs) for (const p of c.pendingProgs.values()) discardLink(c.gl, p);
+    if (c.pendingShadowProgs) {
+      for (const p of c.pendingShadowProgs.values()) discardLink(c.gl, p);
+    }
+    discardLink(c.gl, c.pendingBlitProg);
     for (const slot of Object.keys(c.targets || {})) {
       const target = c.targets[slot];
       if (!target) continue;
@@ -7824,18 +8126,24 @@ function mountSeaUi(opts) {
     
     
     
+    
+    
     const tog = presetTog(settings);
     let texel = null;
+    let blit = null;
     if (tog.texelFbo !== 0 && u.snap && cam.zoom > 1.05 &&
         (ramps || NEUTRAL_RAMPS).reveal >= 1) {
-      const tx0 = Math.floor(targetX - w * 0.5 / cam.zoom) - 1;
-      const ty0 = Math.floor(targetY - h * 0.5 / cam.zoom) - 1;
-      const tx1 = Math.ceil(targetX + w * 0.5 / cam.zoom) + 1;
-      const ty1 = Math.ceil(targetY + h * 0.5 / cam.zoom) + 1;
-      const fw = Math.max(1, tx1 - tx0);
-      const fh = Math.max(1, ty1 - ty0);
-      if (fw * fh < w * h * 0.85 && fw <= 4096 && fh <= 4096) {
-        texel = { tx0, ty0, fw, fh };
+      blit = getBlitProgram(c);
+      if (blit) {
+        const tx0 = Math.floor(targetX - w * 0.5 / cam.zoom) - 1;
+        const ty0 = Math.floor(targetY - h * 0.5 / cam.zoom) - 1;
+        const tx1 = Math.ceil(targetX + w * 0.5 / cam.zoom) + 1;
+        const ty1 = Math.ceil(targetY + h * 0.5 / cam.zoom) + 1;
+        const fw = Math.max(1, tx1 - tx0);
+        const fh = Math.max(1, ty1 - ty0);
+        if (fw * fh < w * h * 0.85 && fw <= 4096 && fh <= 4096) {
+          texel = { tx0, ty0, fw, fh };
+        }
       }
     }
     const texelTarget = texel
@@ -7845,20 +8153,22 @@ function mountSeaUi(opts) {
     if (texelTarget) c.size.texel = [texelTarget.w, texelTarget.h];
 
     
+    
+    
     const shadowOn = dayNight && defs.HAS_SHADOWS && defs.USE_HALF_SHADOW &&
       shadowEff > 0.001;
     const sw = Math.max(1, Math.round(w * 0.5));
     const sh = Math.max(1, Math.round(h * 0.5));
+    const sp = shadowOn ? getShadowProgram(c, defs) : null;
     let shTarget = null;
-    if (shadowOn) {
+    if (sp) {
       try {
         shTarget = shadowTarget(c, sw, sh);
         if (shTarget) c.size.shadow = [shTarget.w, shTarget.h];
       } catch { shTarget = null; }
     }
-    if (shadowOn && shTarget) {
+    if (sp && shTarget) {
       try {
-        const sp = getShadowProgram(c, defs);
         const su = sp.uni;
         
         gl.activeTexture(gl.TEXTURE13);
@@ -7927,7 +8237,7 @@ function mountSeaUi(opts) {
     bind(12, 'uWhaleTex', c.whaleTex);
     bind(13, 'uShadowTex', shTarget ? shTarget.tex : c.shadowFallback);
 
-    if (texel && texelTarget) {
+    if (texel && texelTarget && blit) {
       gl.bindFramebuffer(gl.FRAMEBUFFER, texelTarget.fb);
       gl.viewport(0, 0, texel.fw, texel.fh);
       gl.uniform1f(uni.uTexelPass, 1.0);
@@ -7935,7 +8245,7 @@ function mountSeaUi(opts) {
       gl.drawArrays(gl.TRIANGLES, 0, 3);
       gl.bindFramebuffer(gl.FRAMEBUFFER, null);
       gl.viewport(0, 0, w, h);
-      const bp = getBlitProgram(c);
+      const bp = blit;
       gl.useProgram(bp.prog);
       gl.activeTexture(gl.TEXTURE13);
       gl.bindTexture(gl.TEXTURE_2D, texelTarget.tex);
@@ -7990,7 +8300,9 @@ function mountSeaUi(opts) {
     if (state.mapOutdated) { paintOutdatedPlaceholder(); return; }
     
     if (!initialGateSettled()) { showNoise(); return; }
-    if (!glc || !glc.ready || glc.lost || !mapGateOpen) return;
+    
+    
+    if (!glc || !glc.ready || glc.lost || !glc.prog || !mapGateOpen) return;
     const deck = deckCanvas();
     if (!deck) return;
     const vs = viewState(deck);
@@ -8546,6 +8858,25 @@ function mountSeaUi(opts) {
 
   
   
+  
+  
+  async function benchWaitForPrograms(ctx, settings, signal) {
+    const defs = settings.defines || {};
+    const steps = shadowSteps(defs);
+    const shadowOn = !!(defs.HAS_SHADOWS && defs.USE_HALF_SHADOW);
+    for (;;) {
+      if (signal && signal.aborted) throw benchAbortError();
+      if (glc !== ctx || ctx.lost) throw new Error('benchmark context lost');
+      const main = selectProgram(ctx, settings);
+      const shadow = !shadowOn || !!getShadowProgram(ctx, defs) ||
+        ctx.failedShadowProgs.has(steps);
+      if (main && shadow) return;
+      await benchFrame();
+    }
+  }
+
+  
+  
   function benchDraw(ctx, pending) {
     const gl = ctx.gl;
     const ext = ctx.timerExt;
@@ -8628,6 +8959,10 @@ function mountSeaUi(opts) {
           }
           
           
+          
+          
+          const cellSettings = currentSettings();
+          await benchWaitForPrograms(ctx, cellSettings, signal);
           for (let i = 0; i < BENCH_WARMUP_FRAMES; i++) {
             if (signal && signal.aborted) throw benchAbortError();
             await benchFrame();
