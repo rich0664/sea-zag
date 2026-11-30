@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         sea-zag
 // @namespace    sea-zag
-// @version      0.7.0-pre.84
+// @version      0.7.0-pre.85
 // @description  Draws a bathymetric sea between the zig-zag.fm archipelagos: depth = distance from land, terrain = layered noise, rendered tile-aligned behind the map.
 // @match        https://www.zig-zag.fm/*
 // @grant        none
@@ -11,7 +11,7 @@
 // ==/UserScript==
 
 (() => {
-const seaConsts = {"version":"0.7.0-pre.84","assetVersion":"2026-11-17a","whaleVersion":"2","assetBase":"https://raw.githubusercontent.com/rich0664/sea-zag/pre-release/dist","map":{"id":64,"stamp":"2026-11-01T22-21-31Z","w":7749,"h":5254},"pipelineStamp":"ff44d7477525","distMax":600,"alongScale":1.03,"heightLo":0.1606,"heightHi":1,"auxScale":2,"soilScale":4,"palette":{"stops":[0.001,0.03,0.07,0.12,0.2,0.32,0.46,0.66,1],"cols":[[74,126,156],[58,104,134],[45,86,116],[35,70,98],[28,57,82],[22,46,67],[17,36,53],[12,25,37],[7,13,18]]},"coast":{"levels":5,"strength":0.15,"r":138,"g":199,"b":234},"flowCell":16,"speedCell":4,"pad":0,"backingCap":2560,"baseline":{"shore":16,"shelf":26,"flow":3.7,"wave":2.5,"spec":0.035,"specPow":14.5,"specMode":2,"specSize":0.76,"specInvert":0.02,"specFloor":0.3,"grain":0.04,"foam":0.25,"deep":0.6,"swell":0.008,"adir":254,"aspeed":1.42,"ascale":0.156,"bdir":45,"bspeed":1.16,"bscale":0.046,"par":0.78,"pom":5,"dslow":0.91,"win":0.58,"wout":0.82,"cycle":7,"warp":2.1,"wbias":1,"deflect":1,"deflectReach":50},"curves":{"pc":[0,0.187,0.339,0.578,1],"sc":[0,0.057,0.274,0.492,0.926],"wc":[0,0.187,0.426,0.594,1]},"presets":{"default":{"label":"default","dayNight":true,"S":{"tileBright":42,"surfStrength":118,"chopAmp":112,"crossAmp":122,"swellAmp":0,"macroAmp":29,"bandLimit":0,"swellDir":251,"macroAlign":0,"choppy":1,"painterly":75,"ridgeMix":100,"macroZoom":1.15,"surfMinPx":12,"chopScale":9.5,"crossScale":10,"swellScale":212,"macroScale":30,"warp":10,"wbias":1,"dslow":0.86,"grain":0.015,"adir":254,"bdir":45,"waveSpd":100,"flowSpd":100,"depthGamma":0.65,"depthContrast":1.8,"waterClarity":1.27,"bedVis":100,"kR":2.9,"kG":2.2,"kB":1.8,"soilMix":0,"soilLumLock":100,"soilDark":150,"soilSat":46,"murkGain":67,"murkAbsorb":129,"murkScatter":40,"murkDepthFade":0,"reliefFade":1.8,"deepVeil":13,"veilStart":0.52,"coastStrength":0.135,"coastLevels":14,"hue":7,"sat":95,"bright":135,"hour":88.29160000007323,"sunAzOff":-7,"sunMaxEl":85,"sunAz":191,"sunEl":41,"relief":31,"biolum":31,"shadowStr":49,"shadowLen":200,"shadowH":80,"shadowSoft":9,"shadowMaxEl":10,"shadowStretch":3.5,"whaleDepth":-1,"whaleSpeed":100,"whaleRadius":75,"specGain":29,"specOpacity":50,"roughTight":0.08,"roughBroad":0.33,"viewTilt":1.2,"peakBias":55,"specTilt":0.64,"specCut":14,"specDrift":0,"specStretch":1,"specSpread":1.5,"specRadius":0.98,"skyGain":69,"skyOpacity":49,"fresnelF0":0.075,"fresnelPow":2,"clouds":52,"skyNormal":15,"skyCel":11,"skyDir":0,"sunBloom":150,"shore":15.6,"shelf":65,"wave":1.95,"foam":0.39,"win":0.58,"wout":0.82,"fetchW":0,"shoalG":43,"flow":3.7,"cycle":7,"deflect":1,"deflectReach":50,"par":0.608,"pom":6,"spec":0.035,"specPow":14.5,"specSize":0.76,"specInvert":0.02,"specFloor":0.3,"murkCol":"#40776e"},"TOG":{"snap":1,"flowMode":1,"clamp":0,"pirate":0,"tiles":1,"specMode":2,"soilRes":"1x","timeMode":"custom","debugMode":0,"pomFloor":1,"surfMode":1,"skyOn":1,"specModel":0,"surfPattern":4,"macroZoomMode":1,"hemi":"S","whaleOn":1,"whalePause":0,"texelFbo":1,"specGizmo":0,"skyBlend":0,"specBlend":0},"defines":{"HAS_PARALLAX":1,"HAS_WARP":1,"NOISE_LAYERS":2,"FLOW_LOD":1,"HAS_LIGHTING":1,"HAS_SHADOWS":1,"SHADOW_STEPS":14,"HAS_SOIL":0,"HAS_MURK":1,"HAS_SKY_MATCAP":1,"HAS_GGX":2,"HAS_SURF_OCT":4,"HAS_SHOAL_BREAKERS":1,"HAS_BIOLUM":1,"HAS_WHALE":1,"USE_NOISE_LUT":0,"USE_HALF_SHADOW":1,"USE_POM_FAST":1},"KF":{"dawn":{"key":"#f52314","amb":"#e1a166","skyZ":"#415f90","skyH":"#ff5447","skyD":"#1c2a48","lightI":1,"skyI":1,"specI":1},"day":{"key":"#ffffff","amb":"#6e8ba8","skyZ":"#2d649e","skyH":"#9ec6e0","skyD":"#4c7ba3","lightI":1.15,"skyI":1,"specI":1.2},"dusk":{"key":"#ff8438","amb":"#666c9c","skyZ":"#341a5b","skyH":"#d35c3c","skyD":"#161e37","lightI":1,"skyI":1.3,"specI":3},"night":{"key":"#b8d3ff","amb":"#243452","skyZ":"#08111f","skyH":"#1b2d47","skyD":"#060c18","lightI":0.6,"skyI":0.55,"specI":2.4}},"curves":{"pc":[0,0.187,0.339,0.578,1],"sc":[0,0.057,0.274,0.492,0.926],"wc":[0,0.187,0.426,0.594,1]}},"classic":{"label":"classic","dayNight":false,"S":{"tileBright":42,"surfStrength":100,"chopAmp":100,"crossAmp":100,"swellAmp":0,"macroAmp":0,"bandLimit":60,"swellDir":250,"macroAlign":0,"choppy":2.5,"painterly":0,"ridgeMix":0,"macroZoom":0.95,"surfMinPx":0,"chopScale":8,"crossScale":22,"swellScale":55,"macroScale":110,"warp":2.1,"wbias":1,"dslow":0.91,"grain":0.04,"adir":254,"bdir":45,"waveSpd":100,"flowSpd":100,"depthGamma":1,"depthContrast":1,"waterClarity":1,"bedVis":0,"kR":0,"kG":0,"kB":0,"soilMix":0,"soilLumLock":100,"soilDark":100,"soilSat":100,"murkGain":0,"murkAbsorb":65,"murkScatter":55,"murkDepthFade":1,"reliefFade":1.8,"deepVeil":0,"veilStart":0.25,"coastStrength":0,"coastLevels":5,"hue":0,"sat":100,"bright":110,"hour":52,"sunAzOff":0,"sunMaxEl":58,"sunAz":245,"sunEl":22,"relief":0,"biolum":0,"shadowStr":0,"shadowLen":80,"shadowH":28,"shadowSoft":6,"shadowMaxEl":28,"shadowStretch":1.35,"whaleDepth":-1,"whaleSpeed":100,"whaleRadius":75,"specGain":0,"specOpacity":100,"roughTight":0.09,"roughBroad":0.38,"viewTilt":0.45,"peakBias":0,"specTilt":0,"specCut":25,"specDrift":0,"specStretch":1,"specSpread":1,"specRadius":1.5,"skyGain":0,"skyOpacity":0,"fresnelF0":0.02,"fresnelPow":4,"clouds":0,"skyNormal":100,"skyCel":0,"skyDir":0,"sunBloom":0,"shore":16,"shelf":26,"wave":2.5,"foam":0.25,"win":0.58,"wout":0.82,"fetchW":0,"shoalG":0,"flow":3.7,"cycle":7,"deflect":1,"deflectReach":50,"par":0.78,"pom":5,"spec":0.035,"specPow":14.5,"specSize":0.76,"specInvert":0.02,"specFloor":0.3,"murkCol":"#5f8791"},"TOG":{"snap":1,"flowMode":1,"clamp":0,"pirate":0,"tiles":1,"specMode":2,"soilRes":"off","timeMode":"off","debugMode":0,"pomFloor":1,"surfMode":0,"skyOn":0,"specModel":1,"surfPattern":0,"macroZoomMode":1,"hemi":"S","whaleOn":1,"whalePause":0,"texelFbo":1,"specGizmo":0,"skyBlend":0,"specBlend":0},"defines":{"HAS_PARALLAX":1,"HAS_WARP":1,"NOISE_LAYERS":2,"FLOW_LOD":1,"HAS_LIGHTING":0,"HAS_SHADOWS":0,"SHADOW_STEPS":14,"HAS_SOIL":0,"HAS_MURK":0,"HAS_SKY_MATCAP":0,"HAS_GGX":0,"HAS_SURF_OCT":1,"HAS_SHOAL_BREAKERS":0,"HAS_BIOLUM":0,"HAS_WHALE":1,"USE_NOISE_LUT":0,"USE_HALF_SHADOW":0,"USE_POM_FAST":0},"KF":{"dawn":{"key":"#f52314","amb":"#e1a166","skyZ":"#415f90","skyH":"#ff5447","skyD":"#1c2a48","lightI":1,"skyI":1,"specI":1},"day":{"key":"#ffffff","amb":"#6e8ba8","skyZ":"#2d649e","skyH":"#9ec6e0","skyD":"#4c7ba3","lightI":1.15,"skyI":1,"specI":1.2},"dusk":{"key":"#ff8438","amb":"#666c9c","skyZ":"#341a5b","skyH":"#d35c3c","skyD":"#161e37","lightI":1,"skyI":1.3,"specI":3},"night":{"key":"#b8d3ff","amb":"#243452","skyZ":"#08111f","skyH":"#1b2d47","skyD":"#060c18","lightI":0.6,"skyI":0.55,"specI":2.4}},"curves":{"pc":[0,0.187,0.339,0.578,1],"sc":[0,0.057,0.274,0.492,0.926],"wc":[0,0.187,0.426,0.594,1]}}},"meshVersion":"4"};
+const seaConsts = {"version":"0.7.0-pre.85","assetVersion":"2026-11-17a","whaleVersion":"2","assetBase":"https://raw.githubusercontent.com/rich0664/sea-zag/pre-release/dist","map":{"id":64,"stamp":"2026-11-01T22-21-31Z","w":7749,"h":5254},"pipelineStamp":"ff44d7477525","distMax":600,"alongScale":1.03,"heightLo":0.1606,"heightHi":1,"auxScale":2,"soilScale":4,"palette":{"stops":[0.001,0.03,0.07,0.12,0.2,0.32,0.46,0.66,1],"cols":[[74,126,156],[58,104,134],[45,86,116],[35,70,98],[28,57,82],[22,46,67],[17,36,53],[12,25,37],[7,13,18]]},"coast":{"levels":5,"strength":0.15,"r":138,"g":199,"b":234},"flowCell":16,"speedCell":4,"pad":0,"backingCap":2560,"baseline":{"shore":16,"shelf":26,"flow":3.7,"wave":2.5,"spec":0.035,"specPow":14.5,"specMode":2,"specSize":0.76,"specInvert":0.02,"specFloor":0.3,"grain":0.04,"foam":0.25,"deep":0.6,"swell":0.008,"adir":254,"aspeed":1.42,"ascale":0.156,"bdir":45,"bspeed":1.16,"bscale":0.046,"par":0.78,"pom":5,"dslow":0.91,"win":0.58,"wout":0.82,"cycle":7,"warp":2.1,"wbias":1,"deflect":1,"deflectReach":50},"curves":{"pc":[0,0.187,0.339,0.578,1],"sc":[0,0.057,0.274,0.492,0.926],"wc":[0,0.187,0.426,0.594,1]},"presets":{"default":{"label":"default","dayNight":true,"S":{"tileBright":42,"surfStrength":118,"chopAmp":112,"crossAmp":122,"swellAmp":0,"macroAmp":29,"bandLimit":0,"swellDir":251,"macroAlign":0,"choppy":1,"painterly":75,"ridgeMix":100,"macroZoom":1.15,"surfMinPx":12,"chopScale":9.5,"crossScale":10,"swellScale":212,"macroScale":30,"warp":10,"wbias":1,"dslow":0.86,"grain":0.015,"adir":254,"bdir":45,"waveSpd":100,"flowSpd":100,"depthGamma":0.65,"depthContrast":1.8,"waterClarity":1.27,"bedVis":100,"kR":2.9,"kG":2.2,"kB":1.8,"soilMix":0,"soilLumLock":100,"soilDark":150,"soilSat":46,"murkGain":67,"murkAbsorb":129,"murkScatter":40,"murkDepthFade":0,"reliefFade":1.8,"deepVeil":13,"veilStart":0.52,"coastStrength":0.135,"coastLevels":14,"hue":7,"sat":95,"bright":135,"hour":88.29160000007323,"sunAzOff":-7,"sunMaxEl":85,"sunAz":191,"sunEl":41,"relief":31,"biolum":31,"shadowStr":49,"shadowLen":200,"shadowH":80,"shadowSoft":9,"shadowMaxEl":10,"shadowStretch":3.5,"whaleDepth":-1,"whaleSpeed":100,"whaleRadius":75,"specGain":29,"specOpacity":50,"roughTight":0.08,"roughBroad":0.33,"viewTilt":1.2,"peakBias":55,"specTilt":0.64,"specCut":14,"specDrift":0,"specStretch":1,"specSpread":1.5,"specRadius":0.98,"skyGain":69,"skyOpacity":49,"fresnelF0":0.075,"fresnelPow":2,"clouds":52,"skyNormal":15,"skyCel":11,"skyDir":0,"sunBloom":150,"shore":15.6,"shelf":65,"wave":1.95,"foam":0.39,"win":0.58,"wout":0.82,"fetchW":0,"shoalG":43,"flow":3.7,"cycle":7,"deflect":1,"deflectReach":50,"par":0.608,"pom":6,"spec":0.035,"specPow":14.5,"specSize":0.76,"specInvert":0.02,"specFloor":0.3,"murkCol":"#40776e"},"TOG":{"snap":1,"flowMode":1,"clamp":0,"pirate":0,"tiles":1,"specMode":2,"soilRes":"1x","timeMode":"custom","debugMode":0,"pomFloor":1,"surfMode":1,"skyOn":1,"specModel":0,"surfPattern":4,"macroZoomMode":1,"hemi":"S","whaleOn":1,"whalePause":0,"texelFbo":1,"specGizmo":0,"skyBlend":0,"specBlend":0},"defines":{"HAS_PARALLAX":1,"HAS_WARP":1,"NOISE_LAYERS":2,"FLOW_LOD":1,"HAS_LIGHTING":1,"HAS_SHADOWS":1,"SHADOW_STEPS":14,"HAS_SOIL":0,"HAS_MURK":1,"HAS_SKY_MATCAP":1,"HAS_GGX":2,"HAS_SURF_OCT":4,"HAS_SHOAL_BREAKERS":1,"HAS_BIOLUM":1,"HAS_WHALE":1,"USE_NOISE_LUT":0,"USE_HALF_SHADOW":1,"USE_POM_FAST":1},"KF":{"dawn":{"key":"#f52314","amb":"#e1a166","skyZ":"#415f90","skyH":"#ff5447","skyD":"#1c2a48","lightI":1,"skyI":1,"specI":1},"day":{"key":"#ffffff","amb":"#6e8ba8","skyZ":"#2d649e","skyH":"#9ec6e0","skyD":"#4c7ba3","lightI":1.15,"skyI":1,"specI":1.2},"dusk":{"key":"#ff8438","amb":"#666c9c","skyZ":"#341a5b","skyH":"#d35c3c","skyD":"#161e37","lightI":1,"skyI":1.3,"specI":3},"night":{"key":"#b8d3ff","amb":"#243452","skyZ":"#08111f","skyH":"#1b2d47","skyD":"#060c18","lightI":0.6,"skyI":0.55,"specI":2.4}},"curves":{"pc":[0,0.187,0.339,0.578,1],"sc":[0,0.057,0.274,0.492,0.926],"wc":[0,0.187,0.426,0.594,1]}},"classic":{"label":"classic","dayNight":false,"S":{"tileBright":42,"surfStrength":100,"chopAmp":100,"crossAmp":100,"swellAmp":0,"macroAmp":0,"bandLimit":60,"swellDir":250,"macroAlign":0,"choppy":2.5,"painterly":0,"ridgeMix":0,"macroZoom":0.95,"surfMinPx":0,"chopScale":8,"crossScale":22,"swellScale":55,"macroScale":110,"warp":2.1,"wbias":1,"dslow":0.91,"grain":0.04,"adir":254,"bdir":45,"waveSpd":100,"flowSpd":100,"depthGamma":1,"depthContrast":1,"waterClarity":1,"bedVis":0,"kR":0,"kG":0,"kB":0,"soilMix":0,"soilLumLock":100,"soilDark":100,"soilSat":100,"murkGain":0,"murkAbsorb":65,"murkScatter":55,"murkDepthFade":1,"reliefFade":1.8,"deepVeil":0,"veilStart":0.25,"coastStrength":0,"coastLevels":5,"hue":0,"sat":100,"bright":110,"hour":52,"sunAzOff":0,"sunMaxEl":58,"sunAz":245,"sunEl":22,"relief":0,"biolum":0,"shadowStr":0,"shadowLen":80,"shadowH":28,"shadowSoft":6,"shadowMaxEl":28,"shadowStretch":1.35,"whaleDepth":-1,"whaleSpeed":100,"whaleRadius":75,"specGain":0,"specOpacity":100,"roughTight":0.09,"roughBroad":0.38,"viewTilt":0.45,"peakBias":0,"specTilt":0,"specCut":25,"specDrift":0,"specStretch":1,"specSpread":1,"specRadius":1.5,"skyGain":0,"skyOpacity":0,"fresnelF0":0.02,"fresnelPow":4,"clouds":0,"skyNormal":100,"skyCel":0,"skyDir":0,"sunBloom":0,"shore":16,"shelf":26,"wave":2.5,"foam":0.25,"win":0.58,"wout":0.82,"fetchW":0,"shoalG":0,"flow":3.7,"cycle":7,"deflect":1,"deflectReach":50,"par":0.78,"pom":5,"spec":0.035,"specPow":14.5,"specSize":0.76,"specInvert":0.02,"specFloor":0.3,"murkCol":"#5f8791"},"TOG":{"snap":1,"flowMode":1,"clamp":0,"pirate":0,"tiles":1,"specMode":2,"soilRes":"off","timeMode":"off","debugMode":0,"pomFloor":1,"surfMode":0,"skyOn":0,"specModel":1,"surfPattern":0,"macroZoomMode":1,"hemi":"S","whaleOn":1,"whalePause":0,"texelFbo":1,"specGizmo":0,"skyBlend":0,"specBlend":0},"defines":{"HAS_PARALLAX":1,"HAS_WARP":1,"NOISE_LAYERS":2,"FLOW_LOD":1,"HAS_LIGHTING":0,"HAS_SHADOWS":0,"SHADOW_STEPS":14,"HAS_SOIL":0,"HAS_MURK":0,"HAS_SKY_MATCAP":0,"HAS_GGX":0,"HAS_SURF_OCT":1,"HAS_SHOAL_BREAKERS":0,"HAS_BIOLUM":0,"HAS_WHALE":1,"USE_NOISE_LUT":0,"USE_HALF_SHADOW":0,"USE_POM_FAST":0},"KF":{"dawn":{"key":"#f52314","amb":"#e1a166","skyZ":"#415f90","skyH":"#ff5447","skyD":"#1c2a48","lightI":1,"skyI":1,"specI":1},"day":{"key":"#ffffff","amb":"#6e8ba8","skyZ":"#2d649e","skyH":"#9ec6e0","skyD":"#4c7ba3","lightI":1.15,"skyI":1,"specI":1.2},"dusk":{"key":"#ff8438","amb":"#666c9c","skyZ":"#341a5b","skyH":"#d35c3c","skyD":"#161e37","lightI":1,"skyI":1.3,"specI":3},"night":{"key":"#b8d3ff","amb":"#243452","skyZ":"#08111f","skyH":"#1b2d47","skyD":"#060c18","lightI":0.6,"skyI":0.55,"specI":2.4}},"curves":{"pc":[0,0.187,0.339,0.578,1],"sc":[0,0.057,0.274,0.492,0.926],"wc":[0,0.187,0.426,0.594,1]}}},"meshVersion":"4"};
 
 /* ---- sea-core.js ---- */
 const MODE_IDS = ['baseline', 'medium', 'low', 'extra-low', 'static'];
@@ -239,6 +239,13 @@ function modeSettings(id, presetId = 'default', resScale = 1) {
   
   const defines = intersectDefines(preset.defines || {}, TIER_DEFINES[id] || {});
   defines.USE_NOISE_LUT = 0;
+  
+  
+  
+  defines.SURF_MODE = tog.surfMode ? 1 : 0;
+  defines.SURF_PATTERN = Math.round(Number(tog.surfPattern) || 0);
+  const src = preset.S || seaConsts.baseline;
+  defines.HAS_SWELL = Number(src.swellAmp) > 0.001 ? 1 : 0;
   const uniforms = {
     ...(preset.S || seaConsts.baseline),
     flowMode: tog.flowMode === undefined ? 1 : (tog.flowMode ? 1 : 0),
@@ -574,6 +581,24 @@ function backgroundDue(awaySince, now, threshold = BACKGROUND_MS) {
 function advancePhase(phase, dtSec, speed, maxDt = 0.25) {
   const dt = clamp(Number(dtSec) || 0, 0, maxDt);
   return (Number(phase) || 0) + dt * Math.max(0, Number(speed) || 0);
+}
+
+
+
+
+
+
+
+function stepDisplayHour(currentHour, targetHour, dtSec, rate = 5.0) {
+  if (currentHour == null || !isFinite(currentHour)) {
+    return ((targetHour % 24) + 24) % 24;
+  }
+  const cur = ((currentHour % 24) + 24) % 24;
+  const tgt = ((targetHour % 24) + 24) % 24;
+  const delta = ((tgt - cur + 36) % 24) - 12;
+  if (Math.abs(delta) <= 0.002) return tgt;
+  const alpha = 1 - Math.exp(-Math.max(0, dtSec) * rate);
+  return ((cur + delta * alpha) % 24 + 24) % 24;
 }
 
 
@@ -1748,6 +1773,19 @@ const FRAG = `#version 300 es
 #ifndef HAS_MURK
 #define HAS_MURK 1
 #endif
+// Compile-time wave-engine pruning: the runtime derives these from the active
+// preset, so a preset that never runs an engine does not compile it. The
+// defaults keep the A/B reference (every engine, runtime switch) for any
+// caller that supplies none.
+#ifndef SURF_MODE
+#define SURF_MODE 1
+#endif
+#ifndef SURF_PATTERN
+#define SURF_PATTERN -1
+#endif
+#ifndef HAS_SWELL
+#define HAS_SWELL 1
+#endif
 precision highp float;
 precision highp sampler2D;
 out vec4 outColor;
@@ -1998,6 +2036,7 @@ float fbm(vec2 p) {
 // toward a shared slope energy so one slope weight serves all four.
 const mat2 ROT1 = mat2(0.8, 0.6, -0.6, 0.8);   // ~36.9 deg, irrational-ish twist
 
+#if SURF_MODE && (SURF_PATTERN == -1 || SURF_PATTERN == 0)
 // TDM Seascape: wide, quiet concave troughs meeting at crisp diamond crests.
 float seaOctaveH(vec2 uv, float choppy) {
   uv += snoise(uv * 0.55) * 0.85;
@@ -2016,7 +2055,9 @@ vec3 seaOctaveD(vec2 q, float choppy) {
   // back into per-q units, tuned toward snoiseD's slope energy
   return vec3(h * 2.0 - 1.0, (vec2(hx - h, hy - h) / e) * (3.14159 * 3.0));
 }
+#endif
 
+#if SURF_MODE && (SURF_PATTERN == -1 || SURF_PATTERN == 1)
 // Painterly cellular facets: wide concave bowls inside cells, crisp polygonal
 // ridges along the cell seams. grad(F1) is exact and costs zero extra taps.
 vec3 voronoiD(vec2 q, float choppy) {
@@ -2043,7 +2084,9 @@ vec3 voronoiD(vec2 q, float choppy) {
   vec2 grad = pwr * pow(max(F1, 0.05), pwr - 1.0) * (-v1 / max(F1, 0.05));
   return vec3(h * 2.0 - 1.0, grad * 15.0);
 }
+#endif
 
+#if SURF_MODE && (SURF_PATTERN == -1 || SURF_PATTERN == 2)
 // Sharp ridged brushstrokes: analytic chain rule on snoiseD, zero extra noise.
 vec3 ridgedD(vec2 q, float choppy) {
   vec3 d = snoiseD(q);
@@ -2054,7 +2097,9 @@ vec3 ridgedD(vec2 q, float choppy) {
   vec2 grad = d.yz * (-sgn * pwr * pow(max(r, 1e-4), pwr - 1.0));
   return vec3(h * 2.0 - 1.0, grad);
 }
+#endif
 
+#if SURF_MODE && (SURF_PATTERN == -1 || SURF_PATTERN == 4 || HAS_SWELL)
 // Continuous simplex <-> ridged blend on the SAME snoiseD sample: the ridged
 // height and its analytic gradient are derived from d, so the hybrid costs
 // zero extra noise evaluations.
@@ -2067,23 +2112,40 @@ vec3 hybridD(vec2 q, float choppy, float ridgeMix) {
   vec2 rg = d.yz * (-sgn * pwr * pow(max(r, 1e-4), pwr - 1.0));
   return vec3(mix(d.x, rh, ridgeMix), mix(d.yz, rg, ridgeMix));
 }
+#endif
 
+#if SURF_MODE
+// With a fixed pattern the runtime switch disappears: surfPat inlines exactly
+// the engine that pattern needs, and nothing else is compiled.
 vec3 surfPat(vec2 q, float choppy, int pat) {
+#if SURF_PATTERN == 0
+  return seaOctaveD(q, choppy);
+#elif SURF_PATTERN == 1
+  return voronoiD(q, choppy);
+#elif SURF_PATTERN == 2
+  return ridgedD(q, choppy);
+#elif SURF_PATTERN == 4
+  return hybridD(q, choppy, uRidgeMix);
+#elif SURF_PATTERN >= 0
+  return snoiseD(q);
+#else
   if (pat == 0) return seaOctaveD(q, choppy);
   if (pat == 1) return voronoiD(q, choppy);
   if (pat == 2) return ridgedD(q, choppy);
   if (pat == 4) return hybridD(q, choppy, uRidgeMix);
   return snoiseD(q);
+#endif
 }
 
 // Octave 1 is twisted so seascape/voronoi interfere into organic diamond
 // facets instead of an axis-aligned grid; the gradient follows the rotation.
 vec3 surfPatRot(vec2 q, float choppy, int pat) {
-  if (pat == 0 || pat == 1) {
-    vec3 d = surfPat(ROT1 * q, choppy, pat);
-    return vec3(d.x, transpose(ROT1) * d.yz);
-  }
+#if SURF_PATTERN == -1 || SURF_PATTERN == 0 || SURF_PATTERN == 1
+  vec3 d = surfPat(ROT1 * q, choppy, pat);
+  return vec3(d.x, transpose(ROT1) * d.yz);
+#else
   return surfPat(q, choppy, pat);
+#endif
 }
 
 // Discrete power-of-2 octave mip-crossfade: keeps wave features at or
@@ -2106,20 +2168,31 @@ vec3 surfPatMip(vec2 p1, vec2 p2, float w1, float w2, float amp,
   float s0 = baseL * exp2(lod0);
   vec3 a = vec3(0.0);
   if (f < 0.999) {
+#if SURF_PATTERN == -1 || SURF_PATTERN == 0 || SURF_PATTERN == 1
     a = (rot
       ? (surfPatRot(p1 / s0, choppy, pat) * w1 + surfPatRot(p2 / s0, choppy, pat) * w2)
       : (surfPat(p1 / s0, choppy, pat) * w1 + surfPat(p2 / s0, choppy, pat) * w2)) * amp;
+#else
+    // No twist applies to this pattern, so the rot fork is not compiled at all.
+    a = (surfPat(p1 / s0, choppy, pat) * w1 + surfPat(p2 / s0, choppy, pat) * w2) * amp;
+#endif
   }
   if (f <= 0.001) return a;
   float s1 = s0 * 2.0;
-  vec3 b = (rot
+  vec3 b;
+#if SURF_PATTERN == -1 || SURF_PATTERN == 0 || SURF_PATTERN == 1
+  b = (rot
     ? (surfPatRot(p1 / s1, choppy, pat) * w1 + surfPatRot(p2 / s1, choppy, pat) * w2)
     : (surfPat(p1 / s1, choppy, pat) * w1 + surfPat(p2 / s1, choppy, pat) * w2)) * amp;
+#else
+  b = (surfPat(p1 / s1, choppy, pat) * w1 + surfPat(p2 / s1, choppy, pat) * w2) * amp;
+#endif
   if (f >= 0.999) return b;
   float wa = 1.0 - f;
   float wb = f;
   return (a * wa + b * wb) * inversesqrt(wa * wa + wb * wb);
 }
+#endif
 
 // Continuous log2-zoom band-pass: a lambda-tile wave spans
 // lambda * zoomCss CSS pixels per cycle, so fading on log2(px) hands every
@@ -2132,6 +2205,7 @@ float bandW(float lambdaTiles, float zoomCss, float pxMin, float pxMax) {
   return lo * hi;
 }
 
+#if SURF_MODE && HAS_SWELL
 // Swell is directional noise, not a sine train: the sample grid is stretched
 // ANISO times wider across the travel direction than along it, so the crests
 // arrive as long rolling bands instead of a regular diamond lattice. Pattern 4
@@ -2179,6 +2253,7 @@ vec3 swellNoiseMip(vec2 p1, vec2 p2, float w1, float w2, float amp,
   float wb = f;
   return (a * wa + b * wb) * inversesqrt(wa * wa + wb * wb);
 }
+#endif
 
 // Painterly quantisation: push mid-tones into flat paint dabs with soft
 // bevels at low amt, tightening to a razor-crisp cel edge at amt = 1.
@@ -2339,7 +2414,8 @@ void main() {
   float macroZoomGate = uMacroZoomMode > 0.5
     ? (1.0 - smoothstep(uMacroZoom * 0.55, uMacroZoom * 1.45, uZoomCss))
     : 1.0;
-  if (uSurfMode > 0.5) {
+#if SURF_MODE
+  {
     int pat = int(uSurfPattern + 0.5);
     // Octave 0 — capillary chop, two-phase flow-advected.
     float chopL = max(uChopScale, 1.0);
@@ -2373,6 +2449,7 @@ void main() {
     // the crests, both phases advected by the same flow map as chop and
     // cross-sea so the swell bends with them. Gated on uSwellAmp so a calm
     // preset (swellAmp == 0) pays nothing for it.
+#if HAS_SWELL
     float swellL = max(uSwellScale, 4.0);
     float bw2 = mix(1.0, bandW(swellL, uZoomCss, 4.0, 420.0), uBandLimit);
     fullW += uSwellAmp;
@@ -2392,6 +2469,7 @@ void main() {
       surfGrad += swell.yz * (0.14 * uSwellAmp * bw2);
       surfH += swellH * 0.85 * uSwellAmp * bw2;
     }
+#endif
 
     // Octave 3 — current-aligned macro lanes. Two-phase flow advection plus a
     // local 2-tap tangent average: the average is a short local step in noise
@@ -2482,7 +2560,9 @@ void main() {
     surfH *= waveMask;
     Nsurf = normalize(vec3(-surfGrad * (uSurfStrength * 0.55), 1.0));
     n = surfH * 0.9;
-  } else {
+  }
+#else
+  {
     // Classic scalar grain path, kept for a clean A/B against the unified field.
     nA = snoise((s1 - scrollA) * uScaleA) * w1 + snoise((s2 - scrollA) * uScaleA) * w2;
 #if NOISE_LAYERS > 1
@@ -2501,6 +2581,7 @@ void main() {
     surfGrad *= waveMask;
     Nsurf = normalize(vec3(-surfGrad * uSurfStrength, 1.0));
   }
+#endif
   // Positive on raised wave peaks/crests, negative in flat troughs: the
   // gate for peak-biased specular glints.
   float crestMask = smoothstep(-0.15, 0.55, surfH);
@@ -5630,6 +5711,39 @@ function mountSeaUi(opts) {
   
   
   
+  function waitForMapReady(epoch, kind, maxWaitMs = 6000) {
+    if (!firstLoad) return Promise.resolve();
+    const start = Date.now();
+    let nullSince = mapStatus() === null ? start : 0;
+    return new Promise(resolve => {
+      const check = () => {
+        if (epoch !== routeEpoch || kind !== activeMapKind || !state.on || !mapGateOpen) {
+          resolve();
+          return;
+        }
+        const status = mapStatus();
+        if (!firstLoad || status === 'ready') { resolve(); return; }
+        if (status === null) {
+          
+          
+          if (!nullSince) nullSince = Date.now();
+          if (Date.now() - nullSince >= 500) { resolve(); return; }
+        } else {
+          nullSince = 0;
+        }
+        if (Date.now() - start >= maxWaitMs) { resolve(); return; }
+        setTimeout(check, 150);
+      };
+      check();
+    });
+  }
+
+  
+  
+  
+  
+  
+  
   
   
   function mapVariant() {
@@ -7119,7 +7233,15 @@ function mountSeaUi(opts) {
   
   const MAX_DECODE_CONCURRENCY = 2;
 
-  function decodeAll(specs, kind) {
+  const closeSource = source => {
+    if (source && typeof source.close === 'function') source.close();
+  };
+
+  
+  
+  
+  
+  function streamDecodeAndUpload(c, specs, kind, epoch) {
     const out = new Array(specs.length);
     let next = 0;
     let active = 0;
@@ -7128,11 +7250,9 @@ function mountSeaUi(opts) {
       const fail = e => {
         if (failed) return;
         failed = true;
-        for (const source of out) {
-          if (source && typeof source.close === 'function') source.close();
-        }
         reject(e);
       };
+      const dead = () => epoch !== routeEpoch || glc !== c || c.lost;
       const pump = () => {
         if (failed) return;
         if (next >= specs.length && active === 0) { resolve(out); return; }
@@ -7141,13 +7261,14 @@ function mountSeaUi(opts) {
           active++;
           decodeTexture(specs[i][1], kind)
             .then(source => {
-              
-              
-              if (failed) {
-                if (source && typeof source.close === 'function') source.close();
-                return;
-              }
-              out[i] = source;
+              if (failed || dead()) { closeSource(source); return null; }
+              return uploadTextureChunked(c, source, specs[i][2], specs[i][0]);
+            })
+            .then(up => {
+              out[i] = up;
+              if (!up) return;
+              c.tex[specs[i][0]] = up.tex;
+              c.size[specs[i][0]] = [up.w, up.h];
             })
             .catch(fail)
             .finally(() => { active--; pump(); });
@@ -7252,6 +7373,86 @@ function mountSeaUi(opts) {
       job.done();
     }
     q.jobs.length = 0;
+  }
+
+  
+  
+  
+  
+  const UPLOAD_STRIP_ROWS = 512;
+
+  function uploadTextureChunked(c, source, nearest, key) {
+    if (!source) return Promise.resolve(null);
+    const gl = c.gl;
+    const dead = () => c.epoch !== routeEpoch || glc !== c || c.lost;
+    if (dead()) { closeSource(source); return Promise.resolve(null); }
+
+    if (source.height <= UPLOAD_STRIP_ROWS || typeof createImageBitmap !== 'function') {
+      let up = null;
+      return enqueueUpload(c, {
+        run: () => { up = uploadTexture(gl, source, nearest, key); },
+        cancel: () => closeSource(source),
+      }).then(() => up);
+    }
+
+    const [internal, format] = TEX_FORMAT[key];
+    const w = source.width;
+    const h = source.height;
+    let tex = null;
+    return enqueueUpload(c, {
+      run: () => {
+        tex = gl.createTexture();
+        const f = nearest ? gl.NEAREST : gl.LINEAR;
+        gl.bindTexture(gl.TEXTURE_2D, tex);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, f);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, f);
+        gl.pixelStorei(gl.UNPACK_ALIGNMENT, 1);
+        gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, false);
+        gl.texImage2D(gl.TEXTURE_2D, 0, gl[internal], w, h, 0, gl[format],
+          gl.UNSIGNED_BYTE, null);
+      },
+      cancel: () => {},
+    }).then(async () => {
+      if (!tex || dead()) { closeSource(source); return null; }
+      try {
+        for (let y = 0; y < h; y += UPLOAD_STRIP_ROWS) {
+          if (dead()) {
+            closeSource(source);
+            gl.deleteTexture(tex);
+            return null;
+          }
+          const sh = Math.min(UPLOAD_STRIP_ROWS, h - y);
+          const strip = await createImageBitmap(source, 0, y, w, sh,
+            { colorSpaceConversion: 'none' })
+            .catch(() => createImageBitmap(source, 0, y, w, sh));
+          if (dead()) {
+            closeSource(strip);
+            closeSource(source);
+            gl.deleteTexture(tex);
+            return null;
+          }
+          await enqueueUpload(c, {
+            run: () => {
+              gl.bindTexture(gl.TEXTURE_2D, tex);
+              gl.pixelStorei(gl.UNPACK_ALIGNMENT, 1);
+              gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, false);
+              gl.texSubImage2D(gl.TEXTURE_2D, 0, 0, y, gl[format],
+                gl.UNSIGNED_BYTE, strip);
+              closeSource(strip);
+            },
+            cancel: () => closeSource(strip),
+          });
+        }
+      } catch (e) {
+        closeSource(source);
+        gl.deleteTexture(tex);
+        throw e;
+      }
+      closeSource(source);
+      return dead() ? null : { tex, w, h };
+    });
   }
 
   
@@ -7543,9 +7744,6 @@ function mountSeaUi(opts) {
   
   
   function ensureOptionalTextures(c, settings, kind, epoch) {
-    const closeSource = source => {
-      if (source && typeof source.close === 'function') source.close();
-    };
     const defs = settings.defines || {};
     if (defs.HAS_LIGHTING && !c.tex.normal && !c.optional.normal) {
       c.optional.normal = true;
@@ -7553,15 +7751,13 @@ function mountSeaUi(opts) {
       decodeTexture((activePointer && activePointer.bakes && activePointer.bakes.normal)
         || 'sea-zag-normal.webp', kind)
         .then(source => {
-          if (epoch !== routeEpoch || glc !== c || c.lost) { closeSource(source); return; }
-          return enqueueUpload(c, {
-            run: () => {
-              const up = uploadTexture(c.gl, source, false, 'normal');
-              c.tex.normal = up.tex;
-              c.size.normal = [up.w, up.h];
-            },
-            cancel: () => closeSource(source),
-          });
+          if (epoch !== routeEpoch || glc !== c || c.lost) { closeSource(source); return null; }
+          return uploadTextureChunked(c, source, false, 'normal');
+        })
+        .then(up => {
+          if (!up) return;
+          c.tex.normal = up.tex;
+          c.size.normal = [up.w, up.h];
         })
         .catch(() => {});
     }
@@ -7573,15 +7769,13 @@ function mountSeaUi(opts) {
         ? activePointer.bakes.soil : 'sea-zag-soil.webp';
       decodeTexture(name, kind)
         .then(source => {
-          if (epoch !== routeEpoch || glc !== c || c.lost) { closeSource(source); return; }
-          return enqueueUpload(c, {
-            run: () => {
-              const up = uploadTexture(c.gl, source, false, 'soil');
-              c.tex.soil = up.tex;
-              c.size.soil = [up.w, up.h];
-            },
-            cancel: () => closeSource(source),
-          });
+          if (epoch !== routeEpoch || glc !== c || c.lost) { closeSource(source); return null; }
+          return uploadTextureChunked(c, source, false, 'soil');
+        })
+        .then(up => {
+          if (!up) return;
+          c.tex.soil = up.tex;
+          c.size.soil = [up.w, up.h];
         })
         .catch(() => {});
     }
@@ -7599,7 +7793,9 @@ function mountSeaUi(opts) {
     if (!kind || kind !== activeMapKind) return;
     const ks = getKindState(kind);
     const epoch = routeEpoch;
-    loadPointerForKind(kind).then(() => {
+    
+    
+    loadPointerForKind(kind).then(() => waitForMapReady(epoch, kind)).then(() => {
       if (epoch !== routeEpoch || activeMapKind !== kind || !state.on || !mapGateOpen) return;
       if (ks.outdated) { paintOutdatedPlaceholder(); return; }
       if (!ks.pointer || ks.unverified) {
@@ -7676,6 +7872,11 @@ function mountSeaUi(opts) {
 
     
     
+    
+    drainErrors(gl);
+
+    
+    
     const settings0 = currentSettings();
     const progKey = definesKey(settings0.defines);
     let firstPending;
@@ -7738,7 +7939,6 @@ function mountSeaUi(opts) {
     canvas.addEventListener('webglcontextlost', c.onLost);
     canvas.addEventListener('webglcontextrestored', c.onRestored);
 
-    drainErrors(gl);
     state.loading = true;
     refreshUi();
 
@@ -7754,6 +7954,7 @@ function mountSeaUi(opts) {
     
     
     
+    
     const specs = [
       ['flow', 'sea-zag-flow.webp', false],
       ['speed', 'sea-zag-speed.webp', false],
@@ -7761,24 +7962,7 @@ function mountSeaUi(opts) {
       ['dist', 'sea-zag-dist.webp', true],
       ['height', activePointer.bakes.height, true],
     ];
-    const uploaded = decodeAll(specs, kind).then(sources => Promise.all(
-      sources.map((source, i) => {
-        const [key, , nearest] = specs[i];
-        if (epoch !== routeEpoch || glc !== c || c.lost) {
-          if (source && typeof source.close === 'function') source.close();
-          return null;
-        }
-        return enqueueUpload(c, {
-          run: () => {
-            const up = uploadTexture(c.gl, source, nearest, key);
-            c.tex[key] = up.tex;
-            c.size[key] = [up.w, up.h];
-          },
-          cancel: () => {
-            if (source && typeof source.close === 'function') source.close();
-          },
-        });
-      })));
+    const uploaded = streamDecodeAndUpload(c, specs, kind, epoch);
 
     
     
@@ -7808,7 +7992,10 @@ function mountSeaUi(opts) {
           reject(e);
         }
       };
-      check();
+      
+      
+      if (document.hidden) setTimeout(check, 50);
+      else requestAnimationFrame(check);
     });
 
     Promise.all([uploaded, compiled]).then(() => {
@@ -7969,6 +8156,13 @@ function mountSeaUi(opts) {
   
   
   
+  let displayHour = null;
+  let lastHourMs = 0;
+  let benchActive = false;
+
+  
+  
+  
   function flatDayNight(settings) {
     if (!settings || !settings.kf) {
       const one = [1, 1, 1];
@@ -7999,7 +8193,8 @@ function mountSeaUi(opts) {
   function liveDayNight(settings) {
     
     if (!settings.dayNight || state.timeMode === 'off') return flatDayNight(settings);
-    return dayNightState(currentHour(), settings.kf,
+    const hour = displayHour === null ? currentHour() : displayHour;
+    return dayNightState(hour, settings.kf,
       { ...dnOptions(settings), timeMode: state.timeMode });
   }
 
@@ -8365,6 +8560,21 @@ function mountSeaUi(opts) {
     state.wavePhase = advancePhase(state.wavePhase, dt, state.waveSpeed);
     state.flowPhase = advancePhase(state.flowPhase, dt, state.flowSpeed * k);
     const t0 = now;
+    
+    
+    
+    const hourTarget = currentHour();
+    if (!settings.dayNight || state.timeMode === 'off') {
+      displayHour = null;
+      lastHourMs = 0;
+    } else if (benchActive) {
+      displayHour = hourTarget;
+      lastHourMs = now;
+    } else {
+      const hourDt = lastHourMs ? Math.min(0.1, Math.max(0, (now - lastHourMs) / 1000)) : 0.1;
+      displayHour = stepDisplayHour(displayHour, hourTarget, hourDt);
+      lastHourMs = now;
+    }
     
     
     updateWhalePose(now);
@@ -8945,6 +9155,7 @@ function mountSeaUi(opts) {
     let index = 0;
 
     stopGL();
+    benchActive = true;
     state.fps30 = false;
     state.frameCap = 0;
     try {
@@ -9001,6 +9212,7 @@ function mountSeaUi(opts) {
         }
       }
     } finally {
+      benchActive = false;
       for (const q of pending) { try { ctx.gl.deleteQuery(q); } catch {} }
       pending.length = 0;
       state.mode = saved.mode;
