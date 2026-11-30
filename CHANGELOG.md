@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.7.1 — 2026-11-30
+
+- Default style: waves and reflections follow current direction more clearly across zoom levels
+
 ## 0.7.0 — 2026-11-30
 
 - Rebuilt sea: new seabed relief, trenches, seamounts, coastal murk and multi-layer waves
