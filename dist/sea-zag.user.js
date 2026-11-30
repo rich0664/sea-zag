@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         sea-zag
 // @namespace    sea-zag
-// @version      0.7.0-pre.86
+// @version      0.7.0-pre.87
 // @description  Draws a bathymetric sea between the zig-zag.fm archipelagos: depth = distance from land, terrain = layered noise, rendered tile-aligned behind the map.
 // @match        https://www.zig-zag.fm/*
 // @grant        none
@@ -11,7 +11,7 @@
 // ==/UserScript==
 
 (() => {
-const seaConsts = {"version":"0.7.0-pre.86","assetVersion":"2026-11-17a","whaleVersion":"2","assetBase":"https://raw.githubusercontent.com/rich0664/sea-zag/pre-release/dist","map":{"id":64,"stamp":"2026-11-01T22-21-31Z","w":7749,"h":5254},"pipelineStamp":"ff44d7477525","distMax":600,"alongScale":1.03,"heightLo":0.1606,"heightHi":1,"auxScale":2,"soilScale":4,"palette":{"stops":[0.001,0.03,0.07,0.12,0.2,0.32,0.46,0.66,1],"cols":[[74,126,156],[58,104,134],[45,86,116],[35,70,98],[28,57,82],[22,46,67],[17,36,53],[12,25,37],[7,13,18]]},"coast":{"levels":5,"strength":0.15,"r":138,"g":199,"b":234},"flowCell":16,"speedCell":4,"pad":0,"backingCap":2560,"baseline":{"shore":16,"shelf":26,"flow":3.7,"wave":2.5,"spec":0.035,"specPow":14.5,"specMode":2,"specSize":0.76,"specInvert":0.02,"specFloor":0.3,"grain":0.04,"foam":0.25,"deep":0.6,"swell":0.008,"adir":254,"aspeed":1.42,"ascale":0.156,"bdir":45,"bspeed":1.16,"bscale":0.046,"par":0.78,"pom":5,"dslow":0.91,"win":0.58,"wout":0.82,"cycle":7,"warp":2.1,"wbias":1,"deflect":1,"deflectReach":50},"curves":{"pc":[0,0.187,0.339,0.578,1],"sc":[0,0.057,0.274,0.492,0.926],"wc":[0,0.187,0.426,0.594,1]},"presets":{"default":{"label":"default","dayNight":true,"S":{"tileBright":42,"surfStrength":118,"chopAmp":112,"crossAmp":122,"swellAmp":0,"macroAmp":29,"bandLimit":0,"swellDir":251,"macroAlign":0,"choppy":1,"painterly":75,"ridgeMix":100,"macroZoom":1.15,"surfMinPx":12,"chopScale":9.5,"crossScale":10,"swellScale":212,"macroScale":30,"warp":10,"wbias":1,"dslow":0.86,"grain":0.015,"adir":254,"bdir":45,"waveSpd":100,"flowSpd":100,"depthGamma":0.65,"depthContrast":1.8,"waterClarity":1.27,"bedVis":100,"kR":2.9,"kG":2.2,"kB":1.8,"soilMix":0,"soilLumLock":100,"soilDark":150,"soilSat":46,"murkGain":67,"murkAbsorb":129,"murkScatter":40,"murkDepthFade":0,"reliefFade":1.8,"deepVeil":13,"veilStart":0.52,"coastStrength":0.135,"coastLevels":14,"hue":7,"sat":95,"bright":135,"hour":88.29160000007323,"sunAzOff":-7,"sunMaxEl":85,"sunAz":191,"sunEl":41,"relief":31,"biolum":31,"shadowStr":49,"shadowLen":200,"shadowH":80,"shadowSoft":9,"shadowMaxEl":10,"shadowStretch":3.5,"whaleDepth":-1,"whaleSpeed":100,"whaleRadius":75,"specGain":29,"specOpacity":50,"roughTight":0.08,"roughBroad":0.33,"viewTilt":1.2,"peakBias":55,"specTilt":0.64,"specCut":14,"specDrift":0,"specStretch":1,"specSpread":1.5,"specRadius":0.98,"skyGain":69,"skyOpacity":49,"fresnelF0":0.075,"fresnelPow":2,"clouds":52,"skyNormal":15,"skyCel":11,"skyDir":0,"sunBloom":150,"shore":15.6,"shelf":65,"wave":1.95,"foam":0.39,"win":0.58,"wout":0.82,"fetchW":0,"shoalG":43,"flow":3.7,"cycle":7,"deflect":1,"deflectReach":50,"par":0.608,"pom":6,"spec":0.035,"specPow":14.5,"specSize":0.76,"specInvert":0.02,"specFloor":0.3,"murkCol":"#40776e"},"TOG":{"snap":1,"flowMode":1,"clamp":0,"pirate":0,"tiles":1,"specMode":2,"soilRes":"1x","timeMode":"custom","debugMode":0,"pomFloor":1,"surfMode":1,"skyOn":1,"specModel":0,"surfPattern":4,"macroZoomMode":1,"hemi":"S","whaleOn":1,"whalePause":0,"texelFbo":1,"specGizmo":0,"skyBlend":0,"specBlend":0},"defines":{"HAS_PARALLAX":1,"HAS_WARP":1,"NOISE_LAYERS":2,"FLOW_LOD":1,"HAS_LIGHTING":1,"HAS_SHADOWS":1,"SHADOW_STEPS":14,"HAS_SOIL":0,"HAS_MURK":1,"HAS_SKY_MATCAP":1,"HAS_GGX":2,"HAS_SURF_OCT":4,"HAS_SHOAL_BREAKERS":1,"HAS_BIOLUM":1,"HAS_WHALE":1,"USE_NOISE_LUT":0,"USE_HALF_SHADOW":1,"USE_POM_FAST":1},"KF":{"dawn":{"key":"#f52314","amb":"#e1a166","skyZ":"#415f90","skyH":"#ff5447","skyD":"#1c2a48","lightI":1,"skyI":1,"specI":1},"day":{"key":"#ffffff","amb":"#6e8ba8","skyZ":"#2d649e","skyH":"#9ec6e0","skyD":"#4c7ba3","lightI":1.15,"skyI":1,"specI":1.2},"dusk":{"key":"#ff8438","amb":"#666c9c","skyZ":"#341a5b","skyH":"#d35c3c","skyD":"#161e37","lightI":1,"skyI":1.3,"specI":3},"night":{"key":"#b8d3ff","amb":"#243452","skyZ":"#08111f","skyH":"#1b2d47","skyD":"#060c18","lightI":0.6,"skyI":0.55,"specI":2.4}},"curves":{"pc":[0,0.187,0.339,0.578,1],"sc":[0,0.057,0.274,0.492,0.926],"wc":[0,0.187,0.426,0.594,1]}},"classic":{"label":"classic","dayNight":false,"S":{"tileBright":42,"surfStrength":100,"chopAmp":100,"crossAmp":100,"swellAmp":0,"macroAmp":0,"bandLimit":60,"swellDir":250,"macroAlign":0,"choppy":2.5,"painterly":0,"ridgeMix":0,"macroZoom":0.95,"surfMinPx":0,"chopScale":8,"crossScale":22,"swellScale":55,"macroScale":110,"warp":2.1,"wbias":1,"dslow":0.91,"grain":0.04,"adir":254,"bdir":45,"waveSpd":100,"flowSpd":100,"depthGamma":1,"depthContrast":1,"waterClarity":1,"bedVis":0,"kR":0,"kG":0,"kB":0,"soilMix":0,"soilLumLock":100,"soilDark":100,"soilSat":100,"murkGain":0,"murkAbsorb":65,"murkScatter":55,"murkDepthFade":1,"reliefFade":1.8,"deepVeil":0,"veilStart":0.25,"coastStrength":0,"coastLevels":5,"hue":0,"sat":100,"bright":110,"hour":52,"sunAzOff":0,"sunMaxEl":58,"sunAz":245,"sunEl":22,"relief":0,"biolum":0,"shadowStr":0,"shadowLen":80,"shadowH":28,"shadowSoft":6,"shadowMaxEl":28,"shadowStretch":1.35,"whaleDepth":-1,"whaleSpeed":100,"whaleRadius":75,"specGain":0,"specOpacity":100,"roughTight":0.09,"roughBroad":0.38,"viewTilt":0.45,"peakBias":0,"specTilt":0,"specCut":25,"specDrift":0,"specStretch":1,"specSpread":1,"specRadius":1.5,"skyGain":0,"skyOpacity":0,"fresnelF0":0.02,"fresnelPow":4,"clouds":0,"skyNormal":100,"skyCel":0,"skyDir":0,"sunBloom":0,"shore":16,"shelf":26,"wave":2.5,"foam":0.25,"win":0.58,"wout":0.82,"fetchW":0,"shoalG":0,"flow":3.7,"cycle":7,"deflect":1,"deflectReach":50,"par":0.78,"pom":5,"spec":0.035,"specPow":14.5,"specSize":0.76,"specInvert":0.02,"specFloor":0.3,"murkCol":"#5f8791"},"TOG":{"snap":1,"flowMode":1,"clamp":0,"pirate":0,"tiles":1,"specMode":2,"soilRes":"off","timeMode":"off","debugMode":0,"pomFloor":1,"surfMode":0,"skyOn":0,"specModel":1,"surfPattern":0,"macroZoomMode":1,"hemi":"S","whaleOn":1,"whalePause":0,"texelFbo":1,"specGizmo":0,"skyBlend":0,"specBlend":0},"defines":{"HAS_PARALLAX":1,"HAS_WARP":1,"NOISE_LAYERS":2,"FLOW_LOD":1,"HAS_LIGHTING":0,"HAS_SHADOWS":0,"SHADOW_STEPS":14,"HAS_SOIL":0,"HAS_MURK":0,"HAS_SKY_MATCAP":0,"HAS_GGX":0,"HAS_SURF_OCT":1,"HAS_SHOAL_BREAKERS":0,"HAS_BIOLUM":0,"HAS_WHALE":1,"USE_NOISE_LUT":0,"USE_HALF_SHADOW":0,"USE_POM_FAST":0},"KF":{"dawn":{"key":"#f52314","amb":"#e1a166","skyZ":"#415f90","skyH":"#ff5447","skyD":"#1c2a48","lightI":1,"skyI":1,"specI":1},"day":{"key":"#ffffff","amb":"#6e8ba8","skyZ":"#2d649e","skyH":"#9ec6e0","skyD":"#4c7ba3","lightI":1.15,"skyI":1,"specI":1.2},"dusk":{"key":"#ff8438","amb":"#666c9c","skyZ":"#341a5b","skyH":"#d35c3c","skyD":"#161e37","lightI":1,"skyI":1.3,"specI":3},"night":{"key":"#b8d3ff","amb":"#243452","skyZ":"#08111f","skyH":"#1b2d47","skyD":"#060c18","lightI":0.6,"skyI":0.55,"specI":2.4}},"curves":{"pc":[0,0.187,0.339,0.578,1],"sc":[0,0.057,0.274,0.492,0.926],"wc":[0,0.187,0.426,0.594,1]}}},"meshVersion":"4"};
+const seaConsts = {"version":"0.7.0-pre.87","assetVersion":"2026-11-17a","whaleVersion":"2","assetBase":"https://raw.githubusercontent.com/rich0664/sea-zag/pre-release/dist","map":{"id":64,"stamp":"2026-11-01T22-21-31Z","w":7749,"h":5254},"pipelineStamp":"ff44d7477525","distMax":600,"alongScale":1.03,"heightLo":0.1606,"heightHi":1,"auxScale":2,"soilScale":4,"palette":{"stops":[0.001,0.03,0.07,0.12,0.2,0.32,0.46,0.66,1],"cols":[[74,126,156],[58,104,134],[45,86,116],[35,70,98],[28,57,82],[22,46,67],[17,36,53],[12,25,37],[7,13,18]]},"coast":{"levels":5,"strength":0.15,"r":138,"g":199,"b":234},"flowCell":16,"speedCell":4,"pad":0,"backingCap":2560,"baseline":{"shore":16,"shelf":26,"flow":3.7,"wave":2.5,"spec":0.035,"specPow":14.5,"specMode":2,"specSize":0.76,"specInvert":0.02,"specFloor":0.3,"grain":0.04,"foam":0.25,"deep":0.6,"swell":0.008,"adir":254,"aspeed":1.42,"ascale":0.156,"bdir":45,"bspeed":1.16,"bscale":0.046,"par":0.78,"pom":5,"dslow":0.91,"win":0.58,"wout":0.82,"cycle":7,"warp":2.1,"wbias":1,"deflect":1,"deflectReach":50},"curves":{"pc":[0,0.187,0.339,0.578,1],"sc":[0,0.057,0.274,0.492,0.926],"wc":[0,0.187,0.426,0.594,1]},"presets":{"default":{"label":"default","dayNight":true,"S":{"tileBright":42,"surfStrength":118,"chopAmp":112,"crossAmp":122,"swellAmp":0,"macroAmp":29,"bandLimit":0,"swellDir":251,"macroAlign":0,"choppy":1,"painterly":75,"ridgeMix":100,"macroZoom":1.15,"surfMinPx":12,"chopScale":9.5,"crossScale":10,"swellScale":212,"macroScale":30,"warp":10,"wbias":1,"dslow":0.86,"grain":0.015,"adir":254,"bdir":45,"waveSpd":100,"flowSpd":100,"depthGamma":0.65,"depthContrast":1.8,"waterClarity":1.27,"bedVis":100,"kR":2.9,"kG":2.2,"kB":1.8,"soilMix":0,"soilLumLock":100,"soilDark":150,"soilSat":46,"murkGain":67,"murkAbsorb":129,"murkScatter":40,"murkDepthFade":0,"reliefFade":1.8,"deepVeil":13,"veilStart":0.52,"coastStrength":0.135,"coastLevels":14,"hue":7,"sat":95,"bright":135,"hour":88.29160000007323,"sunAzOff":-7,"sunMaxEl":85,"sunAz":191,"sunEl":41,"relief":31,"biolum":31,"shadowStr":49,"shadowLen":200,"shadowH":80,"shadowSoft":9,"shadowMaxEl":10,"shadowStretch":3.5,"whaleDepth":-1,"whaleSpeed":100,"whaleRadius":75,"specGain":29,"specOpacity":50,"roughTight":0.08,"roughBroad":0.33,"viewTilt":1.2,"peakBias":55,"specTilt":0.64,"specCut":14,"specDrift":0,"specStretch":1,"specSpread":1.5,"specRadius":0.98,"skyGain":69,"skyOpacity":49,"fresnelF0":0.075,"fresnelPow":2,"clouds":52,"skyNormal":15,"skyCel":11,"skyDir":0,"sunBloom":150,"shore":15.6,"shelf":65,"wave":1.95,"foam":0.39,"win":0.58,"wout":0.82,"fetchW":0,"shoalG":43,"flow":3.7,"cycle":7,"deflect":1,"deflectReach":50,"par":0.608,"pom":6,"spec":0.035,"specPow":14.5,"specSize":0.76,"specInvert":0.02,"specFloor":0.3,"murkCol":"#40776e"},"TOG":{"snap":1,"flowMode":1,"clamp":0,"pirate":0,"tiles":1,"specMode":2,"soilRes":"1x","timeMode":"custom","debugMode":0,"pomFloor":1,"surfMode":1,"skyOn":1,"specModel":0,"surfPattern":4,"macroZoomMode":1,"hemi":"S","whaleOn":1,"whalePause":0,"texelFbo":1,"specGizmo":0,"skyBlend":0,"specBlend":0},"defines":{"HAS_PARALLAX":1,"HAS_WARP":1,"NOISE_LAYERS":2,"FLOW_LOD":1,"HAS_LIGHTING":1,"HAS_SHADOWS":1,"SHADOW_STEPS":14,"HAS_SOIL":0,"HAS_MURK":1,"HAS_SKY_MATCAP":1,"HAS_GGX":2,"HAS_SURF_OCT":4,"HAS_SHOAL_BREAKERS":1,"HAS_BIOLUM":1,"HAS_WHALE":1,"USE_NOISE_LUT":0,"USE_HALF_SHADOW":1,"USE_POM_FAST":1},"KF":{"dawn":{"key":"#f52314","amb":"#e1a166","skyZ":"#415f90","skyH":"#ff5447","skyD":"#1c2a48","lightI":1,"skyI":1,"specI":1},"day":{"key":"#ffffff","amb":"#6e8ba8","skyZ":"#2d649e","skyH":"#9ec6e0","skyD":"#4c7ba3","lightI":1.15,"skyI":1,"specI":1.2},"dusk":{"key":"#ff8438","amb":"#666c9c","skyZ":"#341a5b","skyH":"#d35c3c","skyD":"#161e37","lightI":1,"skyI":1.3,"specI":3},"night":{"key":"#b8d3ff","amb":"#243452","skyZ":"#08111f","skyH":"#1b2d47","skyD":"#060c18","lightI":0.6,"skyI":0.55,"specI":2.4}},"curves":{"pc":[0,0.187,0.339,0.578,1],"sc":[0,0.057,0.274,0.492,0.926],"wc":[0,0.187,0.426,0.594,1]}},"classic":{"label":"classic","dayNight":false,"S":{"tileBright":42,"surfStrength":100,"chopAmp":100,"crossAmp":100,"swellAmp":0,"macroAmp":0,"bandLimit":60,"swellDir":250,"macroAlign":0,"choppy":2.5,"painterly":0,"ridgeMix":0,"macroZoom":0.95,"surfMinPx":0,"chopScale":8,"crossScale":22,"swellScale":55,"macroScale":110,"warp":2.1,"wbias":1,"dslow":0.91,"grain":0.04,"adir":254,"bdir":45,"waveSpd":100,"flowSpd":100,"depthGamma":1,"depthContrast":1,"waterClarity":1,"bedVis":0,"kR":0,"kG":0,"kB":0,"soilMix":0,"soilLumLock":100,"soilDark":100,"soilSat":100,"murkGain":0,"murkAbsorb":65,"murkScatter":55,"murkDepthFade":1,"reliefFade":1.8,"deepVeil":0,"veilStart":0.25,"coastStrength":0,"coastLevels":5,"hue":0,"sat":100,"bright":110,"hour":52,"sunAzOff":0,"sunMaxEl":58,"sunAz":245,"sunEl":22,"relief":0,"biolum":0,"shadowStr":0,"shadowLen":80,"shadowH":28,"shadowSoft":6,"shadowMaxEl":28,"shadowStretch":1.35,"whaleDepth":-1,"whaleSpeed":100,"whaleRadius":75,"specGain":0,"specOpacity":100,"roughTight":0.09,"roughBroad":0.38,"viewTilt":0.45,"peakBias":0,"specTilt":0,"specCut":25,"specDrift":0,"specStretch":1,"specSpread":1,"specRadius":1.5,"skyGain":0,"skyOpacity":0,"fresnelF0":0.02,"fresnelPow":4,"clouds":0,"skyNormal":100,"skyCel":0,"skyDir":0,"sunBloom":0,"shore":16,"shelf":26,"wave":2.5,"foam":0.25,"win":0.58,"wout":0.82,"fetchW":0,"shoalG":0,"flow":3.7,"cycle":7,"deflect":1,"deflectReach":50,"par":0.78,"pom":5,"spec":0.035,"specPow":14.5,"specSize":0.76,"specInvert":0.02,"specFloor":0.3,"murkCol":"#5f8791"},"TOG":{"snap":1,"flowMode":1,"clamp":0,"pirate":0,"tiles":1,"specMode":2,"soilRes":"off","timeMode":"off","debugMode":0,"pomFloor":1,"surfMode":0,"skyOn":0,"specModel":1,"surfPattern":0,"macroZoomMode":1,"hemi":"S","whaleOn":1,"whalePause":0,"texelFbo":1,"specGizmo":0,"skyBlend":0,"specBlend":0},"defines":{"HAS_PARALLAX":1,"HAS_WARP":1,"NOISE_LAYERS":2,"FLOW_LOD":1,"HAS_LIGHTING":0,"HAS_SHADOWS":0,"SHADOW_STEPS":14,"HAS_SOIL":0,"HAS_MURK":0,"HAS_SKY_MATCAP":0,"HAS_GGX":0,"HAS_SURF_OCT":1,"HAS_SHOAL_BREAKERS":0,"HAS_BIOLUM":0,"HAS_WHALE":1,"USE_NOISE_LUT":0,"USE_HALF_SHADOW":0,"USE_POM_FAST":0},"KF":{"dawn":{"key":"#f52314","amb":"#e1a166","skyZ":"#415f90","skyH":"#ff5447","skyD":"#1c2a48","lightI":1,"skyI":1,"specI":1},"day":{"key":"#ffffff","amb":"#6e8ba8","skyZ":"#2d649e","skyH":"#9ec6e0","skyD":"#4c7ba3","lightI":1.15,"skyI":1,"specI":1.2},"dusk":{"key":"#ff8438","amb":"#666c9c","skyZ":"#341a5b","skyH":"#d35c3c","skyD":"#161e37","lightI":1,"skyI":1.3,"specI":3},"night":{"key":"#b8d3ff","amb":"#243452","skyZ":"#08111f","skyH":"#1b2d47","skyD":"#060c18","lightI":0.6,"skyI":0.55,"specI":2.4}},"curves":{"pc":[0,0.187,0.339,0.578,1],"sc":[0,0.057,0.274,0.492,0.926],"wc":[0,0.187,0.426,0.594,1]}}},"meshVersion":"4"};
 
 /* ---- sea-core.js ---- */
 const MODE_IDS = ['baseline', 'medium', 'low', 'extra-low', 'static'];
@@ -7595,8 +7595,11 @@ function mountSeaUi(opts) {
   
   
   const SKY_N = 128;
-  let skyCanvas = null;
-  let skyCtx = null;
+  const SKY_GLIDE_MS = 45;          
+  let skyLut = null;                
+  let skyPixels = null;             
+  let skyDirExp = -1;               
+  let skyDirPow = null;             
 
   function skyNoise2(x, y) {
     const h = (ix, iy) => {
@@ -7616,15 +7619,67 @@ function mountSeaUi(opts) {
     return (a + (b - a) * sx) + ((c + (d - c) * sx) - (a + (b - a) * sx)) * sy;
   }
 
-  function renderSkyMatcap(dn, clouds, skyDir, sunBloom) {
-    if (!skyCanvas) {
-      skyCanvas = document.createElement('canvas');
-      skyCanvas.width = skyCanvas.height = SKY_N;
-      skyCtx = skyCanvas.getContext('2d');
-    }
+  
+  
+  
+  
+  function buildSkyLut() {
     const N = SKY_N;
-    const img = skyCtx.createImageData(N, N);
-    const px = img.data;
+    const rx = new Float32Array(SKY_N * SKY_N);
+    const ry = new Float32Array(SKY_N * SKY_N);
+    const rz = new Float32Array(SKY_N * SKY_N);
+    const dx = new Float32Array(SKY_N * SKY_N);
+    const dy = new Float32Array(SKY_N * SKY_N);
+    const gm = new Float32Array(SKY_N * SKY_N);
+    const hf = new Float32Array(SKY_N * SKY_N);
+    const cloud = new Float32Array(SKY_N * SKY_N);
+    for (let y = 0; y < N; y++) {
+      const dv = (y + 0.5) / N - 0.5;     
+      const nv = -dv;                     
+      for (let x = 0; x < N; x++) {
+        const du = (x + 0.5) / N - 0.5;
+        const dist = Math.hypot(du, dv);
+        const r = Math.min(1.0, dist * 2.0);   
+        let vx = 0;
+        let vy = 0;
+        let vz = 1;
+        if (dist > 1e-6) {
+          vz = (1 - r * r) / (1 + r * r);
+          const hm = Math.sqrt(Math.max(0, 1 - vz * vz)) / dist;
+          vx = du * hm;
+          vy = nv * hm;
+        }
+        const invR = dist > 1e-6 ? 1 / dist : 0;
+        const i = y * N + x;
+        rx[i] = vx;
+        ry[i] = vy;
+        rz[i] = vz;
+        dx[i] = du * invR;
+        dy[i] = nv * invR;
+        const zc = clamp(vz, 0, 1);
+        gm[i] = Math.pow(1 - zc, 0.62);
+        hf[i] = Math.pow(1 - zc, 0.75);
+        let mask = 0;
+        if (r > 0.18) {
+          const cu = x / N * 3.2 + 11.0;
+          const cv = y / N * 3.2 + 4.0;
+          const n = skyNoise2(cu, cv) * 0.62 + skyNoise2(cu * 2.1, cv * 2.1) * 0.28
+            + skyNoise2(cu * 4.3, cv * 4.3) * 0.10;
+          const band = Math.pow(Math.min(1, r), 0.7);
+          mask = clamp((n - 0.55) * 5.0, 0, 1) * band * 0.34;
+        }
+        cloud[i] = mask;
+      }
+    }
+    skyLut = { rx, ry, rz, dx, dy, gm, hf, cloud };
+  }
+
+  function renderSkyMatcap(dn, clouds, skyDir, sunBloom) {
+    if (!skyLut) buildSkyLut();
+    if (!skyPixels) skyPixels = new Uint8Array(SKY_N * SKY_N * 4);
+    const N = SKY_N;
+    const L = skyLut;
+    const px = skyPixels;
     const zen = dn.skyZ;
     const sunC = dn.skyH;
     const dark = dn.skyD;
@@ -7641,40 +7696,51 @@ function mountSeaUi(opts) {
     const moonHorizon = dn.nightSkyH;
     const moonKey = dn.nightKey;
     const mix = (a, b, t) => a + (b - a) * t;
+    
+    
+    
+    if (dirExp !== skyDirExp) {
+      skyDirExp = dirExp;
+      if (!skyDirPow) skyDirPow = new Float32Array(256);
+      for (let k = 0; k < 256; k++) skyDirPow[k] = Math.pow(k / 255, dirExp);
+    }
+    const dirPow = t => {
+      const p = t * 255;
+      const k = p | 0;
+      if (k >= 255) return skyDirPow[255];
+      return skyDirPow[k] + (skyDirPow[k + 1] - skyDirPow[k]) * (p - k);
+    };
+    const cloudy = cloudAmt > 0.001;
+    const cw = 0.55 + 0.35 * key[0];
+    const cloudR = sunC[0] * 0.55 + cw;
+    const cloudG = sunC[1] * 0.55 + cw;
+    const cloudB = sunC[2] * 0.55 + cw;
     for (let y = 0; y < N; y++) {
-      const dv = (y + 0.5) / N - 0.5;     
-      const nv = -dv;                     
+      
+      
+      const outRow = (SKY_N - 1 - y) * SKY_N;
       for (let x = 0; x < N; x++) {
-        const du = (x + 0.5) / N - 0.5;
-        const dist = Math.hypot(du, dv);
-        const r = Math.min(1.0, dist * 2.0);   
-        let rx = 0;
-        let ry = 0;
-        let rz = 1;
-        if (dist > 1e-6) {
-          rz = (1 - r * r) / (1 + r * r);
-          const hm = Math.sqrt(Math.max(0, 1 - rz * rz)) / dist;
-          rx = du * hm;
-          ry = nv * hm;
-        }
-        const invR = dist > 1e-6 ? 1 / dist : 0;
-        const dx = du * invR;
-        const dy = nv * invR;
-        const rawSun = clamp(0.5 + 0.5 * (dx * sunH[0] + dy * sunH[1]), 0, 1);
-        const rawMoon = clamp(0.5 + 0.5 * (dx * moonH[0] + dy * moonH[1]), 0, 1);
-        const sideSun = Math.pow(rawSun, dirExp) * sunVis;
-        const sideMoon = Math.pow(rawMoon, dirExp) * moonVis;
-        const zc = clamp(rz, 0, 1);
-        const gm = Math.pow(1 - zc, 0.62);
+        const i = y * N + x;
+        const rx = L.rx[i];
+        const ry = L.ry[i];
+        const rz = L.rz[i];
+        const rawSun = clamp(0.5 + 0.5 * (L.dx[i] * sunH[0] + L.dy[i] * sunH[1]), 0, 1);
+        const rawMoon = clamp(0.5 + 0.5 * (L.dx[i] * moonH[0] + L.dy[i] * moonH[1]), 0, 1);
+        const sideSun = dirPow(rawSun) * sunVis;
+        const sideMoon = dirPow(rawMoon) * moonVis;
+        const gm = L.gm[i];
         const hR = mix(mix(dark[0], sunC[0], sideSun), moonHorizon[0], sideMoon);
         const hG = mix(mix(dark[1], sunC[1], sideSun), moonHorizon[1], sideMoon);
         const hB = mix(mix(dark[2], sunC[2], sideSun), moonHorizon[2], sideMoon);
         let cr = mix(zen[0], hR, gm);
         let cg = mix(zen[1], hG, gm);
         let cb = mix(zen[2], hB, gm);
-        const horizonFall = Math.pow(1 - zc, 0.75);
-        const bloomSun = Math.pow(rawSun, 2.5) * horizonFall * bloomAmt * sunVis;
-        const bloomMoon = Math.pow(rawMoon, 2.5) * horizonFall * bloomAmt * 0.55 * moonVis;
+        const horizonFall = L.hf[i];
+        
+        const sunFall = rawSun * rawSun * Math.sqrt(rawSun);
+        const moonFall = rawMoon * rawMoon * Math.sqrt(rawMoon);
+        const bloomSun = sunFall * horizonFall * bloomAmt * sunVis;
+        const bloomMoon = moonFall * horizonFall * bloomAmt * 0.55 * moonVis;
         cr += sunC[0] * bloomSun * 0.85 + moonHorizon[0] * bloomMoon * 0.85;
         cg += sunC[1] * bloomSun * 0.85 + moonHorizon[1] * bloomMoon * 0.85;
         cb += sunC[2] * bloomSun * 0.85 + moonHorizon[2] * bloomMoon * 0.85;
@@ -7694,32 +7760,25 @@ function mountSeaUi(opts) {
           cg += moonKey[1] * (tight + broad);
           cb += moonKey[2] * (tight + broad);
         }
-        if (cloudAmt > 0.001 && r > 0.18) {
-          const cu = x / N * 3.2 + 11.0;
-          const cv = y / N * 3.2 + 4.0;
-          const n = skyNoise2(cu, cv) * 0.62 + skyNoise2(cu * 2.1, cv * 2.1) * 0.28
-            + skyNoise2(cu * 4.3, cv * 4.3) * 0.10;
-          const band = Math.pow(Math.min(1, r), 0.7);
-          const mask = clamp((n - 0.55) * 5.0, 0, 1) * band * cloudAmt;
-          const cw = 0.55 + 0.35 * key[0];
-          const cloudR = sunC[0] * 0.55 + cw;
-          const cloudG = sunC[1] * 0.55 + cw;
-          const cloudB = sunC[2] * 0.55 + cw;
-          cr += (cloudR - cr) * mask * 0.34;
-          cg += (cloudG - cg) * mask * 0.34;
-          cb += (cloudB - cb) * mask * 0.34;
+        if (cloudy) {
+          const mask = L.cloud[i] * cloudAmt;
+          if (mask > 0) {
+            cr += (cloudR - cr) * mask;
+            cg += (cloudG - cg) * mask;
+            cb += (cloudB - cb) * mask;
+          }
         }
-        const i = (y * N + x) * 4;
-        px[i] = Math.min(255, Math.max(0, cr * 255));
-        px[i + 1] = Math.min(255, Math.max(0, cg * 255));
-        px[i + 2] = Math.min(255, Math.max(0, cb * 255));
-        px[i + 3] = 255;
+        
+        const o = (outRow + x) * 4;
+        px[o] = Math.min(255, Math.max(0, Math.round(cr * 255)));
+        px[o + 1] = Math.min(255, Math.max(0, Math.round(cg * 255)));
+        px[o + 2] = Math.min(255, Math.max(0, Math.round(cb * 255)));
+        px[o + 3] = 255;
       }
     }
-    skyCtx.putImageData(img, 0, 0);
   }
 
-  function updateSky(c, dn, settings) {
+  function updateSky(c, dn, settings, gliding = false) {
     if (!c.tex.sky) return;
     const s = settings.uniforms;
     const key = [
@@ -7733,14 +7792,24 @@ function mountSeaUi(opts) {
       s.clouds, s.skyDir, s.sunBloom,
     ].join('|');
     if (key === c.skyKey) return;
-    c.skyKey = key;
+    
+    
+    if (gliding && c.skyKey
+      && (performance.now() - c.lastSkyMs) < SKY_GLIDE_MS) return;
     renderSkyMatcap(dn, s.clouds, s.skyDir, s.sunBloom);
     const gl = c.gl;
     gl.bindTexture(gl.TEXTURE_2D, c.tex.sky);
-    gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, true);   
-    gl.texSubImage2D(gl.TEXTURE_2D, 0, 0, 0, SKY_N, SKY_N, gl.RGBA, gl.UNSIGNED_BYTE,
-      skyCanvas);
+    
+    
     gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, false);
+    gl.pixelStorei(gl.UNPACK_ALIGNMENT, 1);
+    gl.pixelStorei(gl.UNPACK_ROW_LENGTH, 0);
+    gl.pixelStorei(gl.UNPACK_SKIP_PIXELS, 0);
+    gl.pixelStorei(gl.UNPACK_SKIP_ROWS, 0);
+    gl.texSubImage2D(gl.TEXTURE_2D, 0, 0, 0, SKY_N, SKY_N, gl.RGBA, gl.UNSIGNED_BYTE,
+      skyPixels);
+    c.skyKey = key;
+    c.lastSkyMs = performance.now();
   }
 
   
@@ -7938,6 +8007,7 @@ function mountSeaUi(opts) {
       targets: { shadow: null, texel: null },
       shadowFmt: null,
       skyKey: '',
+      lastSkyMs: 0,
       whaleTex: null,
       whaleDirty: true,
       size: { palette: [256, 1], sky: [SKY_N, SKY_N] },
@@ -8170,6 +8240,7 @@ function mountSeaUi(opts) {
   
   
   let displayHour = null;
+  let hourGliding = false;          
   let lastHourMs = 0;
   let benchActive = false;
 
@@ -8239,7 +8310,7 @@ function mountSeaUi(opts) {
       : waveSetEnvelope(wallNow(performance.now()));
     const kind = c.kind || activeMapKind;
     ensureOptionalTextures(c, settings, kind, c.epoch === undefined ? routeEpoch : c.epoch);
-    if (defs.HAS_SKY_MATCAP) updateSky(c, dn, settings);
+    if (defs.HAS_SKY_MATCAP) updateSky(c, dn, settings, hourGliding && !frameOpts);
 
     
     
@@ -8579,14 +8650,20 @@ function mountSeaUi(opts) {
     const hourTarget = currentHour();
     if (!settings.dayNight || state.timeMode === 'off') {
       displayHour = null;
+      hourGliding = false;
       lastHourMs = 0;
     } else if (benchActive) {
       displayHour = hourTarget;
+      hourGliding = false;
       lastHourMs = now;
     } else {
       const hourDt = lastHourMs ? Math.min(0.1, Math.max(0, (now - lastHourMs) / 1000)) : 0.1;
       displayHour = stepDisplayHour(displayHour, hourTarget, hourDt);
       lastHourMs = now;
+      
+      
+      hourGliding = displayHour !== null
+        && Math.abs(hourTarget - displayHour) > 0.002;
     }
     
     
