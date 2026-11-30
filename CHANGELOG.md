@@ -1,5 +1,23 @@
 # Changelog
 
+## 0.7.0 — 2026-11-30
+
+- Rebuilt sea: new seabed relief, trenches, seamounts, coastal murk and multi-layer waves
+- Day-night cycle: local clock, sunrise, day, sunset, night and custom 24h dial, with smooth lighting transitions
+- Cast seabed shadows, directional sun and moon glitter, and sky reflections
+- Style presets: default, shiny and classic
+- Separate render resolution (100% / 75% / 50%) alongside quality settings
+- Inner lakes: calm ripples, coast brightening and light shore waves
+- Whale: larger body, pitches when rising or diving, casts a shadow, splash matches time of day, faster against currents
+- Map border stays visible when zoomed out
+- Non-blocking startup and mode switching; faster lighting updates; lower memory use
+- Brightness slider adjusts water colour only, keeping foam, glitter and the whale clear
+- Menu: compact scrollable panel with slim dark scrollbar, map and sea update dates, GitHub link, performance benchmark
+- Map updates: new sea and whale arrive without a script update
+- Map mismatch: dim "sea out of date" placeholder when the map updates ahead of the sea
+- Sea margin around map edges: real coastal water instead of a stretched edge
+- Sea on the community gems map
+
 ## 0.6.1 — 2026-11-19
 
 - Pirate layout: the map's own water hidden, so the sea shows through

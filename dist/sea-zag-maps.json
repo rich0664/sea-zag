@@ -11,11 +11,5 @@
     "assetVersion": "2026-11-29T23-11-38Z-gems-5dd805af5252",
     "rasterSha256": "0804c1a26563601ce3ffbc0e4c219c2727d2d0fc2445c4f3f21283b25a90fffc"
   },
-  "supporters": {
-    "stamp": "2026-11-30T13-02-29Z",
-    "pipelineStamp": "5dd805af5252",
-    "assetVersion": "2026-11-30T13-02-29Z-supporters-5dd805af5252",
-    "rasterSha256": "ff8bbedecbf1d849fcc54dcf4b1a683632455fbe0a6964bc0b290c5164fb0d75"
-  },
   "schema": 1
 }
