@@ -1,19 +1,19 @@
 {
   "schema": 1,
-  "assetVersion": "2026-11-01T22-21-31Z-exploration-ff44d7477525",
-  "whaleVersion": "2",
+  "assetVersion": "2026-12-01T03-28-10Z-exploration-e22d2e728f6a",
+  "whaleVersion": "3",
   "meshVersion": "4",
   "map": {
     "kind": "exploration",
     "id": 64,
-    "stamp": "2026-11-01T22-21-31Z",
+    "stamp": "2026-12-01T03-28-10Z",
     "w": 7749,
     "h": 5254,
     "ox": 0,
     "oy": 0,
-    "rasterSha256": "64a9e03c4869c82901e4400c22707f0982ff1c49e372e5f17f5821ef7e666ca1"
+    "rasterSha256": "aac7ac918cc7c7a5a4a3da7a2b2bbf914a25e2810d3bca05ba70fe9f0db1b77e"
   },
-  "pipelineStamp": "ff44d7477525",
+  "pipelineStamp": "e22d2e728f6a",
   "distMax": 600,
   "alongScale": 1.03,
   "heightLo": 0.1621,
@@ -95,8 +95,6 @@
     "height": "sea-zag-height.webp",
     "heightEncoding": "sqrt-depth",
     "normal": "sea-zag-normal.webp",
-    "soil": "sea-zag-soil.webp",
-    "soilScale": 4,
     "speedChannels": "speed-fetch-murk"
   }
 }

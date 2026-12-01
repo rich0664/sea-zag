@@ -1,21 +1,15 @@
 {
   "exploration": {
-    "stamp": "2026-11-01T22-21-31Z",
-    "pipelineStamp": "ff44d7477525",
-    "assetVersion": "2026-11-01T22-21-31Z-exploration-ff44d7477525",
-    "rasterSha256": "64a9e03c4869c82901e4400c22707f0982ff1c49e372e5f17f5821ef7e666ca1"
+    "stamp": "2026-12-01T03-28-10Z",
+    "pipelineStamp": "e22d2e728f6a",
+    "assetVersion": "2026-12-01T03-28-10Z-exploration-e22d2e728f6a",
+    "rasterSha256": "aac7ac918cc7c7a5a4a3da7a2b2bbf914a25e2810d3bca05ba70fe9f0db1b77e"
   },
   "gems": {
-    "stamp": "2026-11-22T23-09-55Z",
-    "pipelineStamp": "5dd805af5252",
-    "assetVersion": "2026-11-22T23-09-55Z-gems-5dd805af5252-e3a7b0769b22",
-    "rasterSha256": "e3a7b0769b222c18580c8897f6e9a47a5e6352c9a7dc45ec338f26e641ae2bef"
-  },
-  "supporters": {
-    "stamp": "2026-11-23T02-52-02Z",
-    "pipelineStamp": "5dd805af5252",
-    "assetVersion": "2026-11-23T02-52-02Z-supporters-5dd805af5252-f69ef6e212e2",
-    "rasterSha256": "f69ef6e212e29914e68ff80805798bbc91e3d82259d20036a8de18a3fa034955"
+    "stamp": "2026-11-29T23-11-38Z",
+    "pipelineStamp": "e22d2e728f6a",
+    "assetVersion": "2026-11-29T23-11-38Z-gems-e22d2e728f6a",
+    "rasterSha256": "0804c1a26563601ce3ffbc0e4c219c2727d2d0fc2445c4f3f21283b25a90fffc"
   },
   "schema": 1
 }
