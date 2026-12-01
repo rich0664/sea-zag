@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.7.2 — 2026-12-01
+
+- Style presets: added `default_bigspec`
+- Menu: quality dropdown, horizontal frame cap, reorganized time-of-day buttons, power saving and appearance sections
+- 50% resolution: zoomed-out wave scale matches 75% and 100% more closely
+
 ## 0.7.1 — 2026-11-30
 
 - Default style: waves and reflections follow current direction more clearly across zoom levels
