@@ -8,9 +8,9 @@ Ever looked at the various archipelagoes on zigzag and try to imagine the Seas
 between them? Sea-Zag paints the empty space between the archipelagos with the
 blue abyss.
 
-![The sea between the archipelagos](screenshot-map.jpg)
+![The sea between the archipelagos](screenshot-map.png)
 
-![The sea close to a coast](screenshot-coast.jpg)
+![The day-night cycle over the sea](screenshot-day-night.webp)
 
 ## What it do:
 
