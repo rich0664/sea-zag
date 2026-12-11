@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "assetVersion": "2026-12-01T03-28-10Z-exploration-e22d2e728f6a",
+  "assetVersion": "2026-12-01T03-28-10Z-exploration-0396550b14f7",
   "whaleVersion": "3",
   "meshVersion": "4",
   "map": {
@@ -13,7 +13,7 @@
     "oy": 0,
     "rasterSha256": "aac7ac918cc7c7a5a4a3da7a2b2bbf914a25e2810d3bca05ba70fe9f0db1b77e"
   },
-  "pipelineStamp": "e22d2e728f6a",
+  "pipelineStamp": "0396550b14f7",
   "distMax": 600,
   "alongScale": 1.03,
   "heightLo": 0.1621,
