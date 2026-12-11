@@ -1,0 +1,100 @@
+{
+  "schema": 1,
+  "assetVersion": "2026-12-08T18-57-51Z-theoverload-0396550b14f7",
+  "whaleVersion": "3",
+  "meshVersion": "4",
+  "map": {
+    "kind": "theoverload",
+    "id": 1,
+    "stamp": "2026-12-08T18-57-51Z",
+    "w": 275,
+    "h": 291,
+    "ox": 12,
+    "oy": 12,
+    "rasterSha256": "c53aed73a86df8e5cfaa076088fac6e2a46d2c191e8af429ff15ceecf0e791f7"
+  },
+  "pipelineStamp": "0396550b14f7",
+  "distMax": 600,
+  "alongScale": 1.0,
+  "heightLo": 0.6738,
+  "heightHi": 1.0,
+  "auxScale": 2,
+  "flowCell": 16,
+  "speedCell": 4,
+  "pad": 20,
+  "bakeW": 315,
+  "bakeH": 331,
+  "palette": {
+    "stops": [
+      0.001,
+      0.03,
+      0.07,
+      0.12,
+      0.2,
+      0.32,
+      0.46,
+      0.66,
+      1.0
+    ],
+    "cols": [
+      [
+        74,
+        126,
+        156
+      ],
+      [
+        58,
+        104,
+        134
+      ],
+      [
+        45,
+        86,
+        116
+      ],
+      [
+        35,
+        70,
+        98
+      ],
+      [
+        28,
+        57,
+        82
+      ],
+      [
+        22,
+        46,
+        67
+      ],
+      [
+        17,
+        36,
+        53
+      ],
+      [
+        12,
+        25,
+        37
+      ],
+      [
+        7,
+        13,
+        18
+      ]
+    ]
+  },
+  "coast": {
+    "levels": 5,
+    "strength": 0.15,
+    "r": 138,
+    "g": 199,
+    "b": 234
+  },
+  "bakes": {
+    "height": "sea-zag-height.webp",
+    "heightEncoding": "sqrt-depth",
+    "normal": "sea-zag-normal.webp",
+    "speedChannels": "speed-fetch-murk"
+  }
+}
