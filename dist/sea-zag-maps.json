@@ -11,11 +11,5 @@
     "assetVersion": "2026-12-13T23-11-30Z-gems-0396550b14f7",
     "rasterSha256": "e5d62f7f918b5c88c16860cdabe0fc65b3712790cf8ebfb46b0a81130d48be46"
   },
-  "theoverload": {
-    "stamp": "2026-12-12T18-08-32Z",
-    "pipelineStamp": "0396550b14f7",
-    "assetVersion": "2026-12-12T18-08-32Z-theoverload-0396550b14f7",
-    "rasterSha256": "c53aed73a86df8e5cfaa076088fac6e2a46d2c191e8af429ff15ceecf0e791f7"
-  },
   "schema": 1
 }

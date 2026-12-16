@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.7.4 — 2026-12-16
+
+- Reddit map: updated for the full multi-subreddit world, fixing layout offset and pan glitches
+
 ## 0.7.3 — 2026-12-11
 
 - Sea on the r/TheOverload map
