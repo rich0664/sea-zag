@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         sea-zag
 // @namespace    sea-zag
-// @version      0.7.4
+// @version      0.7.5
 // @description  Draws a bathymetric sea between the zig-zag.fm archipelagos: depth = distance from land, terrain = layered noise, rendered tile-aligned behind the map.
 // @match        https://www.zig-zag.fm/*
 // @grant        none
@@ -11,7 +11,7 @@
 // ==/UserScript==
 
 (() => {
-const seaConsts = {"version":"0.7.4","assetVersion":"2026-11-17a","whaleVersion":"3","assetBase":"https://raw.githubusercontent.com/rich0664/sea-zag/main/dist","map":{"id":64,"stamp":"2026-11-01T22-21-31Z","w":7749,"h":5254},"pipelineStamp":"0396550b14f7","distMax":600,"alongScale":1.03,"heightLo":0.1606,"heightHi":1,"auxScale":2,"soilScale":4,"palette":{"stops":[0.001,0.03,0.07,0.12,0.2,0.32,0.46,0.66,1],"cols":[[74,126,156],[58,104,134],[45,86,116],[35,70,98],[28,57,82],[22,46,67],[17,36,53],[12,25,37],[7,13,18]]},"coast":{"levels":5,"strength":0.15,"r":138,"g":199,"b":234},"flowCell":16,"speedCell":4,"pad":0,"backingCap":2560,"baseline":{"shore":16,"shelf":26,"flow":3.7,"wave":2.5,"spec":0.035,"specPow":14.5,"specMode":2,"specSize":0.76,"specInvert":0.02,"specFloor":0.3,"grain":0.04,"foam":0.25,"deep":0.6,"swell":0.008,"adir":254,"aspeed":1.42,"ascale":0.156,"bdir":45,"bspeed":1.16,"bscale":0.046,"par":0.78,"pom":5,"dslow":0.91,"win":0.58,"wout":0.82,"cycle":7,"warp":2.1,"wbias":1,"deflect":1,"deflectReach":50},"curves":{"pc":[0,0.187,0.339,0.578,1],"sc":[0,0.057,0.274,0.492,0.926],"wc":[0,0.187,0.426,0.594,1]},"presets":{"default":{"label":"default","dayNight":true,"S":{"tileBright":42,"surfStrength":59,"chopAmp":112,"crossAmp":122,"swellAmp":27,"macroAmp":39,"bandLimit":0,"swellDir":152,"macroAlign":100,"choppy":1,"painterly":66,"ridgeMix":75,"macroZoom":0.7,"surfMinPx":12,"chopScale":9,"crossScale":9,"swellScale":43,"macroScale":30,"warp":8.14,"wbias":1,"dslow":0.86,"grain":0.02,"adir":254,"bdir":45,"waveSpd":100,"flowSpd":100,"surfFlow":270,"zoomFlow":100,"windDrift":85,"flowWeave":40,"depthGamma":0.65,"depthContrast":1.8,"waterClarity":1.27,"bedVis":100,"kR":2.9,"kG":2.2,"kB":1.8,"soilMix":0,"soilLumLock":100,"soilDark":150,"soilSat":46,"murkGain":67,"murkAbsorb":129,"murkScatter":40,"murkDepthFade":0,"reliefFade":1.8,"deepVeil":54,"veilStart":0.24,"coastStrength":0.15,"coastLevels":5,"hue":7,"sat":95,"bright":135,"hour":88.29160000007323,"sunAzOff":-7,"sunMaxEl":85,"sunAz":191,"sunEl":41,"relief":31,"biolum":0,"shadowStr":49,"shadowLen":200,"shadowH":80,"shadowSoft":9,"shadowMaxEl":10,"shadowStretch":3.5,"whaleDepth":-1,"whaleSpeed":100,"whaleRadius":75,"specGain":29,"specOpacity":55,"roughTight":0.08,"roughBroad":0.33,"viewTilt":1.2,"peakBias":55,"specTilt":0.64,"specCut":14,"specDrift":0,"specStretch":1,"specSpread":1.5,"specRadius":0.98,"skyGain":69,"skyOpacity":49,"fresnelF0":0.08,"fresnelPow":1.9,"clouds":52,"skyNormal":7,"skyCel":11,"skyDir":0,"sunBloom":150,"shore":17.6,"shelf":13,"wave":1.95,"foam":0.23,"win":0.58,"wout":0.82,"fetchW":0,"shoalG":46,"flow":3.7,"cycle":7,"deflect":1,"deflectReach":50,"par":0.49,"pom":6,"spec":0.035,"specPow":14.5,"specSize":0.76,"specInvert":0.02,"specFloor":0.3,"murkCol":"#5f8791"},"TOG":{"snap":1,"flowMode":1,"clamp":1,"pirate":0,"tiles":1,"specMode":2,"soilRes":"1x","timeMode":"auto","debugMode":0,"pomFloor":1,"surfMode":1,"skyOn":1,"specModel":0,"surfPattern":4,"macroZoomMode":1,"hemi":"S","whaleOn":1,"whalePause":0,"texelFbo":1,"specGizmo":0,"skyBlend":0,"specBlend":0},"defines":{"HAS_PARALLAX":1,"HAS_WARP":1,"NOISE_LAYERS":2,"FLOW_LOD":1,"HAS_LIGHTING":1,"HAS_SHADOWS":1,"SHADOW_STEPS":14,"HAS_SOIL":0,"HAS_MURK":1,"HAS_SKY_MATCAP":1,"HAS_GGX":2,"HAS_SURF_OCT":4,"HAS_SHOAL_BREAKERS":1,"HAS_BIOLUM":0,"HAS_WHALE":1,"USE_NOISE_LUT":0,"USE_HALF_SHADOW":1,"USE_POM_FAST":1},"KF":{"dawn":{"key":"#f52314","amb":"#e1a166","skyZ":"#415f90","skyH":"#ff5447","skyD":"#1c2a48","lightI":1,"skyI":1,"specI":1},"day":{"key":"#ffffff","amb":"#6e8ba8","skyZ":"#2d649e","skyH":"#9ec6e0","skyD":"#4c7ba3","lightI":1.15,"skyI":1,"specI":1.2},"dusk":{"key":"#ff8438","amb":"#666c9c","skyZ":"#341a5b","skyH":"#d35c3c","skyD":"#161e37","lightI":1,"skyI":1.3,"specI":3},"night":{"key":"#b8d3ff","amb":"#243452","skyZ":"#08111f","skyH":"#1b2d47","skyD":"#060c18","lightI":0.6,"skyI":0.55,"specI":2.4}},"curves":{"pc":[0,0.187,0.339,0.578,1],"sc":[0,0.057,0.274,0.492,0.926],"wc":[0,0.187,0.426,0.594,1]}},"default_bigspec":{"label":"default_bigspec","dayNight":true,"S":{"tileBright":42,"surfStrength":51,"chopAmp":112,"crossAmp":122,"swellAmp":27,"macroAmp":39,"bandLimit":0,"swellDir":152,"macroAlign":100,"choppy":1,"painterly":66,"ridgeMix":75,"macroZoom":0.7,"surfMinPx":12,"chopScale":9,"crossScale":9,"swellScale":43,"macroScale":30,"warp":8.14,"wbias":1,"dslow":0.86,"grain":0.02,"adir":254,"bdir":45,"waveSpd":100,"flowSpd":100,"surfFlow":270,"zoomFlow":100,"windDrift":85,"flowWeave":40,"depthGamma":0.65,"depthContrast":1.8,"waterClarity":1.27,"bedVis":100,"kR":2.9,"kG":2.2,"kB":1.8,"soilMix":0,"soilLumLock":100,"soilDark":150,"soilSat":46,"murkGain":67,"murkAbsorb":129,"murkScatter":40,"murkDepthFade":0,"reliefFade":1.8,"deepVeil":54,"veilStart":0.24,"coastStrength":0.15,"coastLevels":5,"hue":7,"sat":95,"bright":135,"hour":88.29160000007323,"sunAzOff":-7,"sunMaxEl":85,"sunAz":191,"sunEl":41,"relief":31,"biolum":0,"shadowStr":49,"shadowLen":200,"shadowH":80,"shadowSoft":9,"shadowMaxEl":10,"shadowStretch":3.5,"whaleDepth":-1,"whaleSpeed":100,"whaleRadius":75,"specGain":26,"specOpacity":55,"roughTight":0.08,"roughBroad":0.33,"viewTilt":1.2,"peakBias":57,"specTilt":0.23,"specCut":14,"specDrift":0,"specStretch":1,"specSpread":0.4,"specRadius":2.5,"skyGain":69,"skyOpacity":49,"fresnelF0":0.08,"fresnelPow":1.9,"clouds":52,"skyNormal":7,"skyCel":11,"skyDir":0,"sunBloom":150,"shore":17.6,"shelf":13,"wave":1.95,"foam":0.23,"win":0.58,"wout":0.82,"fetchW":0,"shoalG":46,"flow":3.7,"cycle":7,"deflect":1,"deflectReach":50,"par":0.49,"pom":6,"spec":0.035,"specPow":14.5,"specSize":0.76,"specInvert":0.02,"specFloor":0.3,"murkCol":"#5f8791"},"TOG":{"snap":1,"flowMode":1,"clamp":1,"pirate":0,"tiles":1,"specMode":2,"soilRes":"1x","timeMode":"auto","debugMode":0,"pomFloor":1,"surfMode":1,"skyOn":1,"specModel":0,"surfPattern":4,"macroZoomMode":1,"hemi":"S","whaleOn":1,"whalePause":0,"texelFbo":1,"specGizmo":0,"skyBlend":0,"specBlend":0},"defines":{"HAS_PARALLAX":1,"HAS_WARP":1,"NOISE_LAYERS":2,"FLOW_LOD":1,"HAS_LIGHTING":1,"HAS_SHADOWS":1,"SHADOW_STEPS":14,"HAS_SOIL":0,"HAS_MURK":1,"HAS_SKY_MATCAP":1,"HAS_GGX":2,"HAS_SURF_OCT":4,"HAS_SHOAL_BREAKERS":1,"HAS_BIOLUM":0,"HAS_WHALE":1,"USE_NOISE_LUT":0,"USE_HALF_SHADOW":1,"USE_POM_FAST":1},"KF":{"dawn":{"key":"#f52314","amb":"#e1a166","skyZ":"#415f90","skyH":"#ff5447","skyD":"#1c2a48","lightI":1,"skyI":1,"specI":1},"day":{"key":"#ffffff","amb":"#6e8ba8","skyZ":"#2d649e","skyH":"#9ec6e0","skyD":"#4c7ba3","lightI":1.15,"skyI":1,"specI":1.2},"dusk":{"key":"#ff8438","amb":"#666c9c","skyZ":"#341a5b","skyH":"#d35c3c","skyD":"#161e37","lightI":1,"skyI":1.3,"specI":3},"night":{"key":"#b8d3ff","amb":"#243452","skyZ":"#08111f","skyH":"#1b2d47","skyD":"#060c18","lightI":0.6,"skyI":0.55,"specI":2.4}},"curves":{"pc":[0,0.187,0.339,0.578,1],"sc":[0,0.057,0.274,0.492,0.926],"wc":[0,0.187,0.426,0.594,1]}},"shiny":{"label":"shiny","dayNight":true,"S":{"tileBright":42,"surfStrength":76,"chopAmp":141,"crossAmp":76,"swellAmp":47,"macroAmp":102,"bandLimit":40,"swellDir":162,"macroAlign":67,"surfMinPx":7,"choppy":4.45,"painterly":89,"ridgeMix":36,"macroZoom":0.55,"chopScale":7.5,"crossScale":18,"swellScale":47,"macroScale":30,"warp":6.18,"wbias":1,"dslow":0.86,"grain":0.015,"adir":254,"bdir":45,"waveSpd":100,"flowSpd":100,"depthGamma":1,"depthContrast":1.8,"waterClarity":1.35,"bedVis":100,"kR":2.9,"kG":2.2,"kB":1.8,"soilMix":0,"soilLumLock":100,"soilDark":150,"soilSat":46,"murkGain":0,"murkAbsorb":129,"murkScatter":40,"murkDepthFade":0,"reliefFade":0,"deepVeil":100,"veilStart":0.85,"coastStrength":0.04,"coastLevels":16,"hue":7,"sat":95,"bright":135,"hour":64.36264000007243,"sunAzOff":-7,"sunMaxEl":85,"sunAz":191,"sunEl":41,"relief":82,"biolum":0,"shadowStr":78,"shadowLen":200,"shadowH":80,"shadowSoft":10,"shadowMaxEl":10,"shadowStretch":3.5,"whaleDepth":-1,"whaleSpeed":100,"whaleRadius":75,"specGain":82,"specOpacity":63,"roughTight":0.06,"roughBroad":0.375,"viewTilt":1.2,"peakBias":55,"specTilt":0.59,"specCut":17,"specDrift":0.15,"specStretch":1.65,"specSpread":1.5,"specRadius":0.75,"skyGain":200,"skyOpacity":100,"fresnelF0":0.05,"fresnelPow":2,"clouds":100,"skyNormal":90,"skyCel":2,"skyDir":0,"sunBloom":150,"shore":23.8,"shelf":13,"wave":2.55,"foam":0.34,"win":0.58,"wout":0.82,"fetchW":25,"shoalG":54,"flow":3.88,"cycle":22,"deflect":1,"deflectReach":50,"par":0.726,"pom":6,"spec":0.035,"specPow":14.5,"specSize":0.76,"specInvert":0.02,"specFloor":0.3,"murkCol":"#40776e"},"TOG":{"snap":1,"flowMode":1,"clamp":0,"pirate":0,"tiles":1,"specMode":2,"soilRes":"off","timeMode":"auto","debugMode":0,"pomFloor":1,"surfMode":1,"skyOn":1,"specModel":0,"surfPattern":4,"macroZoomMode":1,"hemi":"S","whaleOn":1,"whalePause":0,"texelFbo":1,"specGizmo":0,"skyBlend":0,"specBlend":2},"defines":{"HAS_PARALLAX":1,"HAS_WARP":1,"NOISE_LAYERS":2,"FLOW_LOD":1,"HAS_LIGHTING":1,"HAS_SHADOWS":1,"SHADOW_STEPS":14,"HAS_SOIL":0,"HAS_MURK":1,"HAS_SKY_MATCAP":1,"HAS_GGX":2,"HAS_SURF_OCT":4,"HAS_SHOAL_BREAKERS":1,"HAS_BIOLUM":0,"HAS_WHALE":1,"USE_NOISE_LUT":0,"USE_HALF_SHADOW":1,"USE_POM_FAST":1},"KF":{"dawn":{"key":"#f52314","amb":"#e1a166","skyZ":"#415f90","skyH":"#ff5447","skyD":"#1c2a48","lightI":1,"skyI":1,"specI":1},"day":{"key":"#ffffff","amb":"#6e8ba8","skyZ":"#2d649e","skyH":"#9ec6e0","skyD":"#4c7ba3","lightI":1.15,"skyI":1,"specI":1.2},"dusk":{"key":"#ff8438","amb":"#666c9c","skyZ":"#341a5b","skyH":"#d35c3c","skyD":"#161e37","lightI":1,"skyI":1.3,"specI":3},"night":{"key":"#b8d3ff","amb":"#243452","skyZ":"#08111f","skyH":"#1b2d47","skyD":"#060c18","lightI":0.6,"skyI":0.55,"specI":2.4}},"curves":{"pc":[0,0.187,0.339,0.578,1],"sc":[0,0.057,0.274,0.492,0.926],"wc":[0,0.187,0.426,0.594,1]}},"classic":{"label":"classic","dayNight":false,"S":{"tileBright":42,"surfStrength":100,"chopAmp":100,"crossAmp":100,"swellAmp":0,"macroAmp":0,"bandLimit":60,"swellDir":250,"macroAlign":0,"choppy":2.5,"painterly":0,"ridgeMix":0,"macroZoom":0.95,"surfMinPx":0,"chopScale":8,"crossScale":22,"swellScale":55,"macroScale":110,"warp":2.1,"wbias":1,"dslow":0.91,"grain":0.04,"adir":254,"bdir":45,"waveSpd":100,"flowSpd":100,"depthGamma":1,"depthContrast":1,"waterClarity":1,"bedVis":0,"kR":0,"kG":0,"kB":0,"soilMix":0,"soilLumLock":100,"soilDark":100,"soilSat":100,"murkGain":0,"murkAbsorb":65,"murkScatter":55,"murkDepthFade":1,"reliefFade":1.8,"deepVeil":0,"veilStart":0.25,"coastStrength":0,"coastLevels":5,"hue":0,"sat":100,"bright":110,"hour":52,"sunAzOff":0,"sunMaxEl":58,"sunAz":245,"sunEl":22,"relief":0,"biolum":0,"shadowStr":0,"shadowLen":80,"shadowH":28,"shadowSoft":6,"shadowMaxEl":28,"shadowStretch":1.35,"whaleDepth":-1,"whaleSpeed":100,"whaleRadius":75,"specGain":0,"specOpacity":100,"roughTight":0.09,"roughBroad":0.38,"viewTilt":0.45,"peakBias":0,"specTilt":0,"specCut":25,"specDrift":0,"specStretch":1,"specSpread":1,"specRadius":1.5,"skyGain":0,"skyOpacity":0,"fresnelF0":0.02,"fresnelPow":4,"clouds":0,"skyNormal":100,"skyCel":0,"skyDir":0,"sunBloom":0,"shore":16,"shelf":26,"wave":2.5,"foam":0.25,"win":0.58,"wout":0.82,"fetchW":0,"shoalG":0,"flow":3.7,"cycle":7,"deflect":1,"deflectReach":50,"par":0.78,"pom":5,"spec":0.035,"specPow":14.5,"specSize":0.76,"specInvert":0.02,"specFloor":0.3,"murkCol":"#5f8791"},"TOG":{"snap":1,"flowMode":1,"clamp":0,"pirate":0,"tiles":1,"specMode":2,"soilRes":"off","timeMode":"off","debugMode":0,"pomFloor":1,"surfMode":0,"skyOn":0,"specModel":1,"surfPattern":0,"macroZoomMode":1,"hemi":"S","whaleOn":1,"whalePause":0,"texelFbo":1,"specGizmo":0,"skyBlend":0,"specBlend":0},"defines":{"HAS_PARALLAX":1,"HAS_WARP":1,"NOISE_LAYERS":2,"FLOW_LOD":1,"HAS_LIGHTING":0,"HAS_SHADOWS":0,"SHADOW_STEPS":14,"HAS_SOIL":0,"HAS_MURK":0,"HAS_SKY_MATCAP":0,"HAS_GGX":0,"HAS_SURF_OCT":1,"HAS_SHOAL_BREAKERS":0,"HAS_BIOLUM":0,"HAS_WHALE":1,"USE_NOISE_LUT":0,"USE_HALF_SHADOW":0,"USE_POM_FAST":0},"KF":{"dawn":{"key":"#f52314","amb":"#e1a166","skyZ":"#415f90","skyH":"#ff5447","skyD":"#1c2a48","lightI":1,"skyI":1,"specI":1},"day":{"key":"#ffffff","amb":"#6e8ba8","skyZ":"#2d649e","skyH":"#9ec6e0","skyD":"#4c7ba3","lightI":1.15,"skyI":1,"specI":1.2},"dusk":{"key":"#ff8438","amb":"#666c9c","skyZ":"#341a5b","skyH":"#d35c3c","skyD":"#161e37","lightI":1,"skyI":1.3,"specI":3},"night":{"key":"#b8d3ff","amb":"#243452","skyZ":"#08111f","skyH":"#1b2d47","skyD":"#060c18","lightI":0.6,"skyI":0.55,"specI":2.4}},"curves":{"pc":[0,0.187,0.339,0.578,1],"sc":[0,0.057,0.274,0.492,0.926],"wc":[0,0.187,0.426,0.594,1]}}},"meshVersion":"4"};
+const seaConsts = {"version":"0.7.5","assetVersion":"2026-11-17a","whaleVersion":"3","assetBase":"https://raw.githubusercontent.com/rich0664/sea-zag/main/dist","map":{"id":64,"stamp":"2026-11-01T22-21-31Z","w":7749,"h":5254},"pipelineStamp":"0396550b14f7","distMax":600,"alongScale":1.03,"heightLo":0.1606,"heightHi":1,"auxScale":2,"soilScale":4,"palette":{"stops":[0.001,0.03,0.07,0.12,0.2,0.32,0.46,0.66,1],"cols":[[74,126,156],[58,104,134],[45,86,116],[35,70,98],[28,57,82],[22,46,67],[17,36,53],[12,25,37],[7,13,18]]},"coast":{"levels":5,"strength":0.15,"r":138,"g":199,"b":234},"flowCell":16,"speedCell":4,"pad":0,"backingCap":2560,"baseline":{"shore":16,"shelf":26,"flow":3.7,"wave":2.5,"spec":0.035,"specPow":14.5,"specMode":2,"specSize":0.76,"specInvert":0.02,"specFloor":0.3,"grain":0.04,"foam":0.25,"deep":0.6,"swell":0.008,"adir":254,"aspeed":1.42,"ascale":0.156,"bdir":45,"bspeed":1.16,"bscale":0.046,"par":0.78,"pom":5,"dslow":0.91,"win":0.58,"wout":0.82,"cycle":7,"warp":2.1,"wbias":1,"deflect":1,"deflectReach":50},"curves":{"pc":[0,0.187,0.339,0.578,1],"sc":[0,0.057,0.274,0.492,0.926],"wc":[0,0.187,0.426,0.594,1]},"presets":{"default":{"label":"default","dayNight":true,"S":{"tileBright":42,"surfStrength":59,"chopAmp":112,"crossAmp":122,"swellAmp":27,"macroAmp":39,"bandLimit":0,"swellDir":152,"macroAlign":100,"choppy":1,"painterly":66,"ridgeMix":75,"macroZoom":0.7,"surfMinPx":12,"chopScale":9,"crossScale":9,"swellScale":43,"macroScale":30,"warp":8.14,"wbias":1,"dslow":0.86,"grain":0.02,"adir":254,"bdir":45,"waveSpd":100,"flowSpd":100,"surfFlow":270,"zoomFlow":100,"windDrift":85,"flowWeave":40,"depthGamma":0.65,"depthContrast":1.8,"waterClarity":1.27,"bedVis":100,"kR":2.9,"kG":2.2,"kB":1.8,"soilMix":0,"soilLumLock":100,"soilDark":150,"soilSat":46,"murkGain":67,"murkAbsorb":129,"murkScatter":40,"murkDepthFade":0,"reliefFade":1.8,"deepVeil":54,"veilStart":0.24,"coastStrength":0.15,"coastLevels":5,"hue":7,"sat":95,"bright":135,"hour":88.29160000007323,"sunAzOff":-7,"sunMaxEl":85,"sunAz":191,"sunEl":41,"relief":31,"biolum":0,"shadowStr":49,"shadowLen":200,"shadowH":80,"shadowSoft":9,"shadowMaxEl":10,"shadowStretch":3.5,"whaleDepth":-1,"whaleSpeed":100,"whaleRadius":75,"specGain":29,"specOpacity":55,"roughTight":0.08,"roughBroad":0.33,"viewTilt":1.2,"peakBias":55,"specTilt":0.64,"specCut":14,"specDrift":0,"specStretch":1,"specSpread":1.5,"specRadius":0.98,"skyGain":69,"skyOpacity":49,"fresnelF0":0.08,"fresnelPow":1.9,"clouds":52,"skyNormal":7,"skyCel":11,"skyDir":0,"sunBloom":150,"shore":17.6,"shelf":13,"wave":1.95,"foam":0.23,"win":0.58,"wout":0.82,"fetchW":0,"shoalG":46,"flow":3.7,"cycle":7,"deflect":1,"deflectReach":50,"par":0.49,"pom":6,"spec":0.035,"specPow":14.5,"specSize":0.76,"specInvert":0.02,"specFloor":0.3,"murkCol":"#5f8791"},"TOG":{"snap":1,"flowMode":1,"clamp":1,"pirate":0,"tiles":1,"specMode":2,"soilRes":"1x","timeMode":"auto","debugMode":0,"pomFloor":1,"surfMode":1,"skyOn":1,"specModel":0,"surfPattern":4,"macroZoomMode":1,"hemi":"S","whaleOn":1,"whalePause":0,"texelFbo":1,"specGizmo":0,"skyBlend":0,"specBlend":0},"defines":{"HAS_PARALLAX":1,"HAS_WARP":1,"NOISE_LAYERS":2,"FLOW_LOD":1,"HAS_LIGHTING":1,"HAS_SHADOWS":1,"SHADOW_STEPS":14,"HAS_SOIL":0,"HAS_MURK":1,"HAS_SKY_MATCAP":1,"HAS_GGX":2,"HAS_SURF_OCT":4,"HAS_SHOAL_BREAKERS":1,"HAS_BIOLUM":0,"HAS_WHALE":1,"USE_NOISE_LUT":0,"USE_HALF_SHADOW":1,"USE_POM_FAST":1},"KF":{"dawn":{"key":"#f52314","amb":"#e1a166","skyZ":"#415f90","skyH":"#ff5447","skyD":"#1c2a48","lightI":1,"skyI":1,"specI":1},"day":{"key":"#ffffff","amb":"#6e8ba8","skyZ":"#2d649e","skyH":"#9ec6e0","skyD":"#4c7ba3","lightI":1.15,"skyI":1,"specI":1.2},"dusk":{"key":"#ff8438","amb":"#666c9c","skyZ":"#341a5b","skyH":"#d35c3c","skyD":"#161e37","lightI":1,"skyI":1.3,"specI":3},"night":{"key":"#b8d3ff","amb":"#243452","skyZ":"#08111f","skyH":"#1b2d47","skyD":"#060c18","lightI":0.6,"skyI":0.55,"specI":2.4}},"curves":{"pc":[0,0.187,0.339,0.578,1],"sc":[0,0.057,0.274,0.492,0.926],"wc":[0,0.187,0.426,0.594,1]}},"default_bigspec":{"label":"default_bigspec","dayNight":true,"S":{"tileBright":42,"surfStrength":51,"chopAmp":112,"crossAmp":122,"swellAmp":27,"macroAmp":39,"bandLimit":0,"swellDir":152,"macroAlign":100,"choppy":1,"painterly":66,"ridgeMix":75,"macroZoom":0.7,"surfMinPx":12,"chopScale":9,"crossScale":9,"swellScale":43,"macroScale":30,"warp":8.14,"wbias":1,"dslow":0.86,"grain":0.02,"adir":254,"bdir":45,"waveSpd":100,"flowSpd":100,"surfFlow":270,"zoomFlow":100,"windDrift":85,"flowWeave":40,"depthGamma":0.65,"depthContrast":1.8,"waterClarity":1.27,"bedVis":100,"kR":2.9,"kG":2.2,"kB":1.8,"soilMix":0,"soilLumLock":100,"soilDark":150,"soilSat":46,"murkGain":67,"murkAbsorb":129,"murkScatter":40,"murkDepthFade":0,"reliefFade":1.8,"deepVeil":54,"veilStart":0.24,"coastStrength":0.15,"coastLevels":5,"hue":7,"sat":95,"bright":135,"hour":88.29160000007323,"sunAzOff":-7,"sunMaxEl":85,"sunAz":191,"sunEl":41,"relief":31,"biolum":0,"shadowStr":49,"shadowLen":200,"shadowH":80,"shadowSoft":9,"shadowMaxEl":10,"shadowStretch":3.5,"whaleDepth":-1,"whaleSpeed":100,"whaleRadius":75,"specGain":26,"specOpacity":55,"roughTight":0.08,"roughBroad":0.33,"viewTilt":1.2,"peakBias":57,"specTilt":0.23,"specCut":14,"specDrift":0,"specStretch":1,"specSpread":0.4,"specRadius":2.5,"skyGain":69,"skyOpacity":49,"fresnelF0":0.08,"fresnelPow":1.9,"clouds":52,"skyNormal":7,"skyCel":11,"skyDir":0,"sunBloom":150,"shore":17.6,"shelf":13,"wave":1.95,"foam":0.23,"win":0.58,"wout":0.82,"fetchW":0,"shoalG":46,"flow":3.7,"cycle":7,"deflect":1,"deflectReach":50,"par":0.49,"pom":6,"spec":0.035,"specPow":14.5,"specSize":0.76,"specInvert":0.02,"specFloor":0.3,"murkCol":"#5f8791"},"TOG":{"snap":1,"flowMode":1,"clamp":1,"pirate":0,"tiles":1,"specMode":2,"soilRes":"1x","timeMode":"auto","debugMode":0,"pomFloor":1,"surfMode":1,"skyOn":1,"specModel":0,"surfPattern":4,"macroZoomMode":1,"hemi":"S","whaleOn":1,"whalePause":0,"texelFbo":1,"specGizmo":0,"skyBlend":0,"specBlend":0},"defines":{"HAS_PARALLAX":1,"HAS_WARP":1,"NOISE_LAYERS":2,"FLOW_LOD":1,"HAS_LIGHTING":1,"HAS_SHADOWS":1,"SHADOW_STEPS":14,"HAS_SOIL":0,"HAS_MURK":1,"HAS_SKY_MATCAP":1,"HAS_GGX":2,"HAS_SURF_OCT":4,"HAS_SHOAL_BREAKERS":1,"HAS_BIOLUM":0,"HAS_WHALE":1,"USE_NOISE_LUT":0,"USE_HALF_SHADOW":1,"USE_POM_FAST":1},"KF":{"dawn":{"key":"#f52314","amb":"#e1a166","skyZ":"#415f90","skyH":"#ff5447","skyD":"#1c2a48","lightI":1,"skyI":1,"specI":1},"day":{"key":"#ffffff","amb":"#6e8ba8","skyZ":"#2d649e","skyH":"#9ec6e0","skyD":"#4c7ba3","lightI":1.15,"skyI":1,"specI":1.2},"dusk":{"key":"#ff8438","amb":"#666c9c","skyZ":"#341a5b","skyH":"#d35c3c","skyD":"#161e37","lightI":1,"skyI":1.3,"specI":3},"night":{"key":"#b8d3ff","amb":"#243452","skyZ":"#08111f","skyH":"#1b2d47","skyD":"#060c18","lightI":0.6,"skyI":0.55,"specI":2.4}},"curves":{"pc":[0,0.187,0.339,0.578,1],"sc":[0,0.057,0.274,0.492,0.926],"wc":[0,0.187,0.426,0.594,1]}},"shiny":{"label":"shiny","dayNight":true,"S":{"tileBright":42,"surfStrength":76,"chopAmp":141,"crossAmp":76,"swellAmp":47,"macroAmp":102,"bandLimit":40,"swellDir":162,"macroAlign":67,"surfMinPx":7,"choppy":4.45,"painterly":89,"ridgeMix":36,"macroZoom":0.55,"chopScale":7.5,"crossScale":18,"swellScale":47,"macroScale":30,"warp":6.18,"wbias":1,"dslow":0.86,"grain":0.015,"adir":254,"bdir":45,"waveSpd":100,"flowSpd":100,"depthGamma":1,"depthContrast":1.8,"waterClarity":1.35,"bedVis":100,"kR":2.9,"kG":2.2,"kB":1.8,"soilMix":0,"soilLumLock":100,"soilDark":150,"soilSat":46,"murkGain":0,"murkAbsorb":129,"murkScatter":40,"murkDepthFade":0,"reliefFade":0,"deepVeil":100,"veilStart":0.85,"coastStrength":0.04,"coastLevels":16,"hue":7,"sat":95,"bright":135,"hour":64.36264000007243,"sunAzOff":-7,"sunMaxEl":85,"sunAz":191,"sunEl":41,"relief":82,"biolum":0,"shadowStr":78,"shadowLen":200,"shadowH":80,"shadowSoft":10,"shadowMaxEl":10,"shadowStretch":3.5,"whaleDepth":-1,"whaleSpeed":100,"whaleRadius":75,"specGain":82,"specOpacity":63,"roughTight":0.06,"roughBroad":0.375,"viewTilt":1.2,"peakBias":55,"specTilt":0.59,"specCut":17,"specDrift":0.15,"specStretch":1.65,"specSpread":1.5,"specRadius":0.75,"skyGain":200,"skyOpacity":100,"fresnelF0":0.05,"fresnelPow":2,"clouds":100,"skyNormal":90,"skyCel":2,"skyDir":0,"sunBloom":150,"shore":23.8,"shelf":13,"wave":2.55,"foam":0.34,"win":0.58,"wout":0.82,"fetchW":25,"shoalG":54,"flow":3.88,"cycle":22,"deflect":1,"deflectReach":50,"par":0.726,"pom":6,"spec":0.035,"specPow":14.5,"specSize":0.76,"specInvert":0.02,"specFloor":0.3,"murkCol":"#40776e"},"TOG":{"snap":1,"flowMode":1,"clamp":0,"pirate":0,"tiles":1,"specMode":2,"soilRes":"off","timeMode":"auto","debugMode":0,"pomFloor":1,"surfMode":1,"skyOn":1,"specModel":0,"surfPattern":4,"macroZoomMode":1,"hemi":"S","whaleOn":1,"whalePause":0,"texelFbo":1,"specGizmo":0,"skyBlend":0,"specBlend":2},"defines":{"HAS_PARALLAX":1,"HAS_WARP":1,"NOISE_LAYERS":2,"FLOW_LOD":1,"HAS_LIGHTING":1,"HAS_SHADOWS":1,"SHADOW_STEPS":14,"HAS_SOIL":0,"HAS_MURK":1,"HAS_SKY_MATCAP":1,"HAS_GGX":2,"HAS_SURF_OCT":4,"HAS_SHOAL_BREAKERS":1,"HAS_BIOLUM":0,"HAS_WHALE":1,"USE_NOISE_LUT":0,"USE_HALF_SHADOW":1,"USE_POM_FAST":1},"KF":{"dawn":{"key":"#f52314","amb":"#e1a166","skyZ":"#415f90","skyH":"#ff5447","skyD":"#1c2a48","lightI":1,"skyI":1,"specI":1},"day":{"key":"#ffffff","amb":"#6e8ba8","skyZ":"#2d649e","skyH":"#9ec6e0","skyD":"#4c7ba3","lightI":1.15,"skyI":1,"specI":1.2},"dusk":{"key":"#ff8438","amb":"#666c9c","skyZ":"#341a5b","skyH":"#d35c3c","skyD":"#161e37","lightI":1,"skyI":1.3,"specI":3},"night":{"key":"#b8d3ff","amb":"#243452","skyZ":"#08111f","skyH":"#1b2d47","skyD":"#060c18","lightI":0.6,"skyI":0.55,"specI":2.4}},"curves":{"pc":[0,0.187,0.339,0.578,1],"sc":[0,0.057,0.274,0.492,0.926],"wc":[0,0.187,0.426,0.594,1]}},"classic":{"label":"classic","dayNight":false,"S":{"tileBright":42,"surfStrength":100,"chopAmp":100,"crossAmp":100,"swellAmp":0,"macroAmp":0,"bandLimit":60,"swellDir":250,"macroAlign":0,"choppy":2.5,"painterly":0,"ridgeMix":0,"macroZoom":0.95,"surfMinPx":0,"chopScale":8,"crossScale":22,"swellScale":55,"macroScale":110,"warp":2.1,"wbias":1,"dslow":0.91,"grain":0.04,"adir":254,"bdir":45,"waveSpd":100,"flowSpd":100,"depthGamma":1,"depthContrast":1,"waterClarity":1,"bedVis":0,"kR":0,"kG":0,"kB":0,"soilMix":0,"soilLumLock":100,"soilDark":100,"soilSat":100,"murkGain":0,"murkAbsorb":65,"murkScatter":55,"murkDepthFade":1,"reliefFade":1.8,"deepVeil":0,"veilStart":0.25,"coastStrength":0,"coastLevels":5,"hue":0,"sat":100,"bright":110,"hour":52,"sunAzOff":0,"sunMaxEl":58,"sunAz":245,"sunEl":22,"relief":0,"biolum":0,"shadowStr":0,"shadowLen":80,"shadowH":28,"shadowSoft":6,"shadowMaxEl":28,"shadowStretch":1.35,"whaleDepth":-1,"whaleSpeed":100,"whaleRadius":75,"specGain":0,"specOpacity":100,"roughTight":0.09,"roughBroad":0.38,"viewTilt":0.45,"peakBias":0,"specTilt":0,"specCut":25,"specDrift":0,"specStretch":1,"specSpread":1,"specRadius":1.5,"skyGain":0,"skyOpacity":0,"fresnelF0":0.02,"fresnelPow":4,"clouds":0,"skyNormal":100,"skyCel":0,"skyDir":0,"sunBloom":0,"shore":16,"shelf":26,"wave":2.5,"foam":0.25,"win":0.58,"wout":0.82,"fetchW":0,"shoalG":0,"flow":3.7,"cycle":7,"deflect":1,"deflectReach":50,"par":0.78,"pom":5,"spec":0.035,"specPow":14.5,"specSize":0.76,"specInvert":0.02,"specFloor":0.3,"murkCol":"#5f8791"},"TOG":{"snap":1,"flowMode":1,"clamp":0,"pirate":0,"tiles":1,"specMode":2,"soilRes":"off","timeMode":"off","debugMode":0,"pomFloor":1,"surfMode":0,"skyOn":0,"specModel":1,"surfPattern":0,"macroZoomMode":1,"hemi":"S","whaleOn":1,"whalePause":0,"texelFbo":1,"specGizmo":0,"skyBlend":0,"specBlend":0},"defines":{"HAS_PARALLAX":1,"HAS_WARP":1,"NOISE_LAYERS":2,"FLOW_LOD":1,"HAS_LIGHTING":0,"HAS_SHADOWS":0,"SHADOW_STEPS":14,"HAS_SOIL":0,"HAS_MURK":0,"HAS_SKY_MATCAP":0,"HAS_GGX":0,"HAS_SURF_OCT":1,"HAS_SHOAL_BREAKERS":0,"HAS_BIOLUM":0,"HAS_WHALE":1,"USE_NOISE_LUT":0,"USE_HALF_SHADOW":0,"USE_POM_FAST":0},"KF":{"dawn":{"key":"#f52314","amb":"#e1a166","skyZ":"#415f90","skyH":"#ff5447","skyD":"#1c2a48","lightI":1,"skyI":1,"specI":1},"day":{"key":"#ffffff","amb":"#6e8ba8","skyZ":"#2d649e","skyH":"#9ec6e0","skyD":"#4c7ba3","lightI":1.15,"skyI":1,"specI":1.2},"dusk":{"key":"#ff8438","amb":"#666c9c","skyZ":"#341a5b","skyH":"#d35c3c","skyD":"#161e37","lightI":1,"skyI":1.3,"specI":3},"night":{"key":"#b8d3ff","amb":"#243452","skyZ":"#08111f","skyH":"#1b2d47","skyD":"#060c18","lightI":0.6,"skyI":0.55,"specI":2.4}},"curves":{"pc":[0,0.187,0.339,0.578,1],"sc":[0,0.057,0.274,0.492,0.926],"wc":[0,0.187,0.426,0.594,1]}}},"ice":{"opacity":67,"waveMin":0,"shore":35,"reach":106,"macro":88,"macroScale":200,"scale":29,"chunk":84,"chip":16,"chipScale":11,"chipSoft":25,"reflNoise":63,"reflNoiseScale":7,"refl":75,"snow":1,"snowScale":43,"snowDist":100,"snowChunk":58,"grain":39,"snowTint":18,"snowNormal":43,"snowRefl":31,"edge":100,"waves":1,"reflWave":1},"meshVersion":"4"};
 
 /* ---- sea-core.js ---- */
 const MODE_IDS = ['baseline', 'medium', 'low', 'extra-low', 'static'];
@@ -217,7 +217,7 @@ function intersectDefines(base, tier) {
 
 
 
-function modeSettings(id, presetId = 'default', resScale = 1) {
+function modeSettings(id, presetId = 'default', resScale = 1, ice = true) {
   if (!MODE_IDS.includes(id)) throw new Error(`unknown sea mode: ${id}`);
   const presets = seaConsts.presets || {};
   const key = presets[presetId] ? presetId : 'default';
@@ -229,6 +229,7 @@ function modeSettings(id, presetId = 'default', resScale = 1) {
       preset: key, kf: preset ? preset.KF || null : null,
       dayNight: !!(preset && preset.dayNight),
       curves: (preset && preset.curves) || seaConsts.curves,
+      ice: !!ice,
     };
   }
   if (!preset) throw new Error(`unknown sea preset: ${presetId}`);
@@ -246,6 +247,7 @@ function modeSettings(id, presetId = 'default', resScale = 1) {
   defines.SURF_PATTERN = Math.round(Number(tog.surfPattern) || 0);
   const src = preset.S || seaConsts.baseline;
   defines.HAS_SWELL = Number(src.swellAmp) > 0.001 ? 1 : 0;
+  defines.HAS_ICE = ice ? 1 : 0;
   const uniforms = {
     ...(preset.S || seaConsts.baseline),
     flowMode: tog.flowMode === undefined ? 1 : (tog.flowMode ? 1 : 0),
@@ -267,6 +269,7 @@ function modeSettings(id, presetId = 'default', resScale = 1) {
     kf: preset.KF || null,
     dayNight: !!preset.dayNight,
     curves: preset.curves || seaConsts.curves,
+    ice: !!ice,
   };
 }
 
@@ -431,7 +434,7 @@ const RESET_PERF = {
 };
 const RESET_COLOUR = { opacity: 1, brightness: 1.1, hue: 0, sat: 100 };
 const RESET_MOTION = { waveSpeed: 1, flowSpeed: 1 };
-const RESET_STYLE = { preset: 'default', timeMode: 'auto', customHour: 13 };
+const RESET_STYLE = { preset: 'default', timeMode: 'auto', customHour: 13, ice: true };
 
 
 
@@ -469,6 +472,8 @@ function parseState(raw) {
     timeMode: TIME_MODES.includes(r.timeMode) ? r.timeMode : 'auto',
     
     customHour: clamp(num(r.customHour, 13), 0, 24),
+    
+    ice: !(r.ice === false || r.ice === '0' || r.ice === 'false'),
   };
 }
 
@@ -1841,6 +1846,9 @@ const FRAG = `#version 300 es
 #ifndef HAS_SWELL
 #define HAS_SWELL 1
 #endif
+#ifndef HAS_ICE
+#define HAS_ICE 0
+#endif
 precision highp float;
 precision highp sampler2D;
 out vec4 outColor;
@@ -1960,6 +1968,16 @@ uniform vec4 uWhaleWake;        // x, y, strength, radius: the ring left behind
 uniform sampler2D uWhaleTex;     // body target: RGB colour, A height
 uniform vec2 uWhaleHalf;         // body half extents in tiles (x, y)
 uniform float uWhaleHeight;      // body height in tiles (A = 0..1 of this)
+#if HAS_ICE
+// Winter sea-ice overlay (static on texel grid, compiled out when HAS_ICE == 0)
+uniform float uIceWaves, uIceWaveMin, uIceOpacity;
+uniform float uIceShore, uIceReach, uIceMacro, uIceMacroScale;
+uniform float uIceScale, uIceChunk;
+uniform float uIceChip, uIceChipScale, uIceChipSoft;
+uniform float uIceReflNoise, uIceReflNoiseScale, uIceReflWave, uIceRefl;
+uniform float uIceSnow, uIceSnowScale, uIceSnowDist, uIceSnowChunk;
+uniform float uIceGrain, uIceSnowTint, uIceSnowNormal, uIceSnowRefl, uIceEdge;
+#endif
 
 // ---- whale constants (exact production values, src/sea-glsl.js) -----------
 const float WHALE_MAX_DEPTH = 14.0;
@@ -2031,6 +2049,31 @@ float hash(vec2 p) {
   p += dot(p, p + 45.32);
   return fract(p.x * p.y);
 }
+#if HAS_ICE
+// Non-repeating hash value noise for macro ice variation & crisp snow drifts.
+float iceVNoise(vec2 p) {
+  vec2 i = floor(p), f = fract(p);
+  f = f * f * (3.0 - 2.0 * f);
+  return mix(
+    mix(hash(i), hash(i + vec2(1.0, 0.0)), f.x),
+    mix(hash(i + vec2(0.0, 1.0)), hash(i + vec2(1.0, 1.0)), f.x),
+    f.y
+  );
+}
+float iceFbm(vec2 p) {
+  return 0.55 * iceVNoise(p)
+       + 0.30 * iceVNoise(p * 2.07 + vec2(13.1, 7.3))
+       + 0.15 * iceVNoise(p * 4.13 + vec2(29.7, 19.4));
+}
+vec2 iceNoiseGrad(vec2 p, float sc) {
+  vec2 q = p / max(sc, 2.0);
+  const float e = 0.25;
+  float h0 = 0.65 * iceVNoise(q) + 0.35 * iceVNoise(q * 2.17 + vec2(17.3, 9.1));
+  float hx = 0.65 * iceVNoise(q + vec2(e, 0.0)) + 0.35 * iceVNoise((q + vec2(e, 0.0)) * 2.17 + vec2(17.3, 9.1));
+  float hy = 0.65 * iceVNoise(q + vec2(0.0, e)) + 0.35 * iceVNoise((q + vec2(0.0, e)) * 2.17 + vec2(17.3, 9.1));
+  return vec2(hx - h0, hy - h0) / e;
+}
+#endif
 #if USE_NOISE_LUT
 // One L1-cached hardware fetch each, instead of 4 hashes (vnoise) or the whole
 // simplex kernel (snoise / snoiseD). Same lattice size and calibrated to the
@@ -2186,7 +2229,7 @@ vec3 ridgedD(vec2 q, float choppy) {
 }
 #endif
 
-#if SURF_MODE && (SURF_PATTERN == -1 || SURF_PATTERN == 4 || HAS_SWELL)
+#if (SURF_MODE && (SURF_PATTERN == -1 || SURF_PATTERN == 4 || HAS_SWELL)) || HAS_ICE
 // Continuous simplex <-> ridged blend on the SAME snoiseD sample: the ridged
 // height and its analytic gradient are derived from d, so the hybrid costs
 // zero extra noise evaluations.
@@ -2281,6 +2324,37 @@ vec3 surfPatMip(vec2 p, vec2 adv, vec2 scr, float ph1, float ph2,
 #else
   b = (surfPat(q1 / s1, choppy, pat) * w1 + surfPat(q2 / s1, choppy, pat) * w2) * amp;
 #endif
+  if (f >= 0.999) return b;
+  float wa = 1.0 - f;
+  float wb = f;
+  return (a * wa + b * wb) * inversesqrt(wa * wa + wb * wb);
+}
+#endif
+#if HAS_ICE
+// Single-phase static wave primitive for ice surface reflection noise: matches
+// the sea's painterly wave look and zoom-adaptive mip crossfade at half cost.
+vec3 iceSurfPatStatic(vec2 q, float choppy, int pat) {
+#if SURF_MODE
+#if SURF_PATTERN == 1
+  return hybridD(q, choppy, uRidgeMix);
+#else
+  return pat == 1 ? hybridD(q, choppy, uRidgeMix) : surfPat(q, choppy, pat);
+#endif
+#else
+  return hybridD(q, max(choppy, 1.0), 0.75);
+#endif
+}
+vec3 surfPatMipStatic(vec2 p, float baseL, float choppy, int pat) {
+  float effZoom = max(min(uZoomCss, uZoom), 0.02);
+  float lod = uSurfMinPx > 0.5
+    ? max(0.0, log2(uSurfMinPx / max(baseL * effZoom, 0.01)))
+    : 0.0;
+  float lod0 = floor(lod);
+  float f = smoothstep(0.10, 0.90, fract(lod));
+  float s0 = baseL * exp2(lod0);
+  vec3 a = f < 0.999 ? iceSurfPatStatic(p / s0, choppy, pat) : vec3(0.0);
+  if (f <= 0.001) return a;
+  vec3 b = iceSurfPatStatic(p / (s0 * 2.0), choppy, pat);
   if (f >= 0.999) return b;
   float wa = 1.0 - f;
   float wb = f;
@@ -2515,7 +2589,198 @@ void main() {
   vec3 colLight = vec3(1.0);
   vec3 col = vec3(0.0);
   vec2 warp = vec2(0.0);
+  float castShadow = 1.0;
+  float maxBand = max(uShoreW, uShelf) + 2.0;
+#if HAS_ICE
+  float iceMask = 0.0, iceSigned = -1.0, iceRim = 0.0, iceContact = 0.0, fastCrack = 0.0;
+  float iceEdgeDist = 1.0, iceShoreT = 0.0, iceOceanT = 0.0, iceLocalChunk = 0.0;
+  float iceRegN = 0.5, iceRegSigned = 0.0, iceMacroAmt = 0.0, icePix1 = 0.5, icePix2 = 0.5;
+  vec2 iceBestCell = vec2(0.0), iceBestCell2 = vec2(0.0);
+  float dIce = 1e4;
+  bool iceActive = uIceOpacity > 0.001 && isWater > 0.5;
+#endif
+  float openWater = 1.0;
   if (isWater > 0.5) {
+#if HAS_ICE
+  if (iceActive) {
+    float scale = max(uIceScale, 6.0);
+    float macroSc = max(uIceMacroScale, 80.0);
+    iceMacroAmt = clamp(uIceMacro, 0.0, 2.0);
+
+    float regRaw = iceFbm(p / macroSc + vec2(3.7, 11.2));
+    iceRegN = smoothstep(0.28, 0.72, regRaw);
+    iceRegSigned = iceRegN * 2.0 - 1.0;
+    float regBreak = smoothstep(0.22, 0.78, iceVNoise(p / (macroSc * 0.62) + vec2(41.3, 19.8)));
+
+    float shoreScale = clamp(1.0 + iceRegSigned * 1.15 * iceMacroAmt, 0.0, 2.6);
+    float reachScale = clamp(1.0 + iceRegSigned * 1.10 * iceMacroAmt, 0.06, 2.6);
+    float effShore = max(uIceShore, 0.0) * shoreScale;
+    float baseReach = max(uIceReach, uIceShore + 4.0);
+    float effReach = max(baseReach * reachScale, effShore + 4.0);
+    iceShoreT = isLake > 0.5 ? 1.0
+      : (effShore > 0.01 ? (1.0 - smoothstep(0.0, effShore, d)) : 0.0);
+    iceOceanT = isLake > 0.5 ? 1.0 : (1.0 - smoothstep(effShore * 0.45, effReach, d));
+    iceLocalChunk = clamp(uIceChunk + (regBreak - 0.5) * 0.45 * min(iceMacroAmt, 1.2), 0.0, 1.0);
+    float localCrackBias = clamp((0.5 - regBreak) * 0.10 * min(iceMacroAmt, 1.2), -0.06, 0.08);
+
+    vec2 jWarp = (vec2(
+      iceVNoise(p / (scale * 0.75) + vec2(4.2, 9.1)) - 0.5,
+      iceVNoise(p / (scale * 0.75) + vec2(17.8, 3.4)) - 0.5
+    ) * 0.22 + vec2(
+      iceVNoise(p / max(scale * 0.18, 2.5) + vec2(31.1, 7.6)) - 0.5,
+      iceVNoise(p / max(scale * 0.18, 2.5) + vec2(9.4, 27.2)) - 0.5
+    ) * 0.07);
+    vec2 q = p / scale + jWarp;
+    vec2 fi = floor(q);
+    vec2 fr = q - fi;
+    float d1 = 9.0, d2 = 9.0;
+    vec2 vPts[9];
+    vec2 vCids[9];
+    int vi = 0;
+    for (int y = -1; y <= 1; y++) {
+      for (int x = -1; x <= 1; x++) {
+        vec2 g = vec2(float(x), float(y));
+        vec2 cid = fi + g;
+        vec2 rnd = vec2(hash(cid + vec2(1.7, 9.2)), hash(cid + vec2(8.3, 2.8)));
+        vec2 pt = g + 0.14 + 0.72 * rnd - fr;
+        vPts[vi] = pt;
+        vCids[vi] = cid;
+        vi++;
+        float dd = dot(pt, pt);
+        if (dd < d1) {
+          d2 = d1;
+          iceBestCell2 = iceBestCell;
+          d1 = dd;
+          iceBestCell = cid;
+        } else if (dd < d2) {
+          d2 = dd;
+          iceBestCell2 = cid;
+        }
+      }
+    }
+    iceEdgeDist = sqrt(d2) - sqrt(d1);
+    float cellRnd = hash(iceBestCell + vec2(31.4, 57.1));
+
+    icePix1 = hash(floor(p) + vec2(12.3, 45.6));
+    icePix2 = hash(floor(p * 0.5) + vec2(71.9, 3.1));
+
+    float packN = iceFbm(p / (scale * 2.2) + vec2(21.3, 13.7));
+    float patchN = 0.58 * iceFbm(p / (scale * 0.85) + vec2(5.1, 14.3))
+                 + 0.28 * iceVNoise(p / max(scale * 0.24, 3.0) + vec2(29.0, 11.2))
+                 + 0.14 * icePix2;
+
+    float crackW = clamp(mix(0.19, 0.03, clamp(iceOceanT, 0.0, 1.0)) + localCrackBias, 0.0, 0.22)
+                 - iceShoreT * 0.15;
+    float cellScore = iceOceanT * 1.25 + (packN - 0.5) * 0.55
+                    + (cellRnd - 0.5) * 0.65 + iceShoreT * 0.90
+                    + iceRegSigned * 0.34 * iceMacroAmt
+                    + (regBreak - 0.5) * 0.22 * min(iceMacroAmt, 1.5);
+    float floeSigned = min(iceEdgeDist - crackW, (cellScore - 0.56) * 0.85);
+    float fbmSigned = (iceOceanT * 1.15 + (patchN - 0.5) * 0.85 + iceShoreT * 0.85
+                    + iceRegSigned * 0.30 * iceMacroAmt - 0.52) * 0.65;
+    iceSigned = mix(fbmSigned, floeSigned, iceLocalChunk) + (icePix2 - 0.5) * 0.02;
+
+    iceMask = smoothstep(-0.008, 0.008, iceSigned);
+    iceRim = (1.0 - smoothstep(0.0, 0.050, max(iceSigned, 0.0))) * iceMask;
+    iceContact = (1.0 - smoothstep(0.0, 0.040, max(-iceSigned, 0.0))) * (1.0 - iceMask);
+    fastCrack = (1.0 - smoothstep(0.0, 0.042, iceEdgeDist))
+              * smoothstep(0.25, 0.75, iceShoreT) * iceLocalChunk;
+
+    if (uIceWaves > 0.5 && wet > 0.5 && iceMask < 0.99 && d < effReach + maxBand + scale) {
+      float waveMin = clamp(uIceWaveMin, 0.0, 1.0);
+      float waveScoreThr = 0.60 + waveMin * 0.95;
+      float visGate = 0.015 + waveMin * 0.14;
+      bool cWaveSolid[9];
+      float cCrackW[9];
+      bool anyWaveSolid = false;
+      for (int k = 0; k < 9; k++) {
+        vec2 cWorld = clamp(p + vPts[k] * (scale * 0.65), vec2(0.0), uSize);
+        float cdRaw = texture(uDist, cWorld / uSize).r;
+        float cD = cdRaw * cdRaw * uDistMax;
+        float cShoreT = effShore > 0.01 ? (1.0 - smoothstep(0.0, effShore, cD)) : 0.0;
+        float cOceanT = 1.0 - smoothstep(effShore * 0.45, effReach, cD);
+        float cRnd = hash(vCids[k] + vec2(31.4, 57.1));
+        float cScore = cOceanT * 1.25 + (packN - 0.5) * 0.55
+                     + (cRnd - 0.5) * 0.65 + cShoreT * 0.90
+                     + iceRegSigned * 0.34 * iceMacroAmt
+                     + (regBreak - 0.5) * 0.22 * min(iceMacroAmt, 1.5);
+        float cFbm = (cOceanT * 1.15 + (patchN - 0.5) * 0.85 + cShoreT * 0.85
+                   + iceRegSigned * 0.30 * iceMacroAmt - 0.52) * 0.65;
+        float cVis = mix(cFbm, (cScore - 0.56) * 0.85, iceLocalChunk);
+        cWaveSolid[k] = (cScore > waveScoreThr && cVis > visGate);
+        cCrackW[k] = clamp(mix(0.19, 0.03, clamp(cOceanT, 0.0, 1.0)) + localCrackBias, 0.0, 0.22)
+                   - cShoreT * 0.15;
+        if (cWaveSolid[k]) anyWaveSolid = true;
+      }
+
+      float dIceVor = 1e4;
+      if (anyWaveSolid) {
+        float searchMax = min(maxBand, 32.0);
+        float ringFrac[6] = float[6](0.06, 0.16, 0.30, 0.48, 0.72, 1.00);
+        vec2 dirs[12] = vec2[12](
+          vec2( 1.0000,  0.0000), vec2( 0.8660,  0.5000), vec2( 0.5000,  0.8660),
+          vec2( 0.0000,  1.0000), vec2(-0.5000,  0.8660), vec2(-0.8660,  0.5000),
+          vec2(-1.0000,  0.0000), vec2(-0.8660, -0.5000), vec2(-0.5000, -0.8660),
+          vec2( 0.0000, -1.0000), vec2( 0.5000, -0.8660), vec2( 0.8660, -0.5000)
+        );
+        float hitR = 1e4;
+        float prevR = 0.0;
+        vec2 hitDir = vec2(1.0, 0.0);
+        for (int ri = 0; ri < 6; ri++) {
+          float r = ringFrac[ri] * searchMax;
+          float rStep = r / scale;
+          float bestPen = -1.0;
+          for (int di = 0; di < 12; di++) {
+            vec2 oq = dirs[di] * rStep;
+            float pd1 = 9.0, pd2 = 9.0;
+            int pk = 0;
+            for (int k = 0; k < 9; k++) {
+              vec2 dp = vPts[k] - oq;
+              float pdd = dot(dp, dp);
+              if (pdd < pd1) { pd2 = pd1; pd1 = pdd; pk = k; }
+              else if (pdd < pd2) { pd2 = pdd; }
+            }
+            float pEdge = sqrt(pd2) - sqrt(pd1);
+            if (cWaveSolid[pk] && pEdge > cCrackW[pk]) {
+              float pen = pEdge - cCrackW[pk];
+              if (pen > bestPen) {
+                bestPen = pen;
+                hitDir = dirs[di];
+              }
+            }
+          }
+          if (bestPen >= 0.0) {
+            hitR = r;
+            break;
+          }
+          prevR = r;
+        }
+        if (hitR < 1e3) {
+          float lo = prevR, hi = hitR;
+          for (int bi = 0; bi < 3; bi++) {
+            float mid = 0.5 * (lo + hi);
+            vec2 oq = hitDir * (mid / scale);
+            float pd1 = 9.0, pd2 = 9.0;
+            int pk = 0;
+            for (int k = 0; k < 9; k++) {
+              vec2 dp = vPts[k] - oq;
+              float pdd = dot(dp, dp);
+              if (pdd < pd1) { pd2 = pd1; pd1 = pdd; pk = k; }
+              else if (pdd < pd2) { pd2 = pdd; }
+            }
+            float pEdge = sqrt(pd2) - sqrt(pd1);
+            if (cWaveSolid[pk] && pEdge > cCrackW[pk]) hi = mid; else lo = mid;
+          }
+          dIceVor = hi;
+        }
+      }
+      float fbmWeight = smoothstep(0.55, 0.15, iceLocalChunk);
+      float dIceFbm = max(0.0, -(iceSigned - waveMin * 0.22)) * scale * 1.2;
+      dIce = fbmWeight > 0.001 ? min(dIceVor, mix(1e4, dIceFbm, fbmWeight)) : dIceVor;
+    }
+    openWater = 1.0 - iceMask;
+  }
+#endif
 
   // Flow + speed + fetch + murk
   vec4 fcoarse = texture(uFlow, p / (uFlowCell * uFlowSize));
@@ -2584,6 +2849,9 @@ void main() {
   float macroZoomGate = uMacroZoomMode > 0.5
     ? (1.0 - smoothstep(uMacroZoom * 0.55, uMacroZoom * 1.45, uZoomCss))
     : 1.0;
+#if HAS_ICE
+  if (openWater > 0.01) {
+#endif
 #if SURF_MODE
   {
     int pat = int(uSurfPattern + 0.5);
@@ -2726,6 +2994,9 @@ void main() {
     Nsurf = normalize(vec3(-surfGrad * uSurfStrength, 1.0));
   }
 #endif
+#if HAS_ICE
+  }
+#endif
   // Positive on raised wave peaks/crests, negative in flat troughs: the
   // gate for peak-biased specular glints. Normalise by waveMask so a lake's
   // own (smaller) crests still open the gate.
@@ -2738,9 +3009,9 @@ void main() {
   // Snell refraction bends the seabed perpendicular to wave crests. A mild
   // zoom compensation keeps macro slopes visibly refracting at overview zoom.
   float zoomRefr = mix(1.0, clamp(1.0 / sqrt(max(uZoomCss, 0.15)), 1.0, 2.6), 0.55);
-  warp = uSurfMode > 0.5
+  warp = (uSurfMode > 0.5
     ? -Nsurf.xy * (uWarp * wdep * zoomRefr) / max(Nsurf.z, 0.35)
-    : vec2(nA, nB) * (uWarp * wdep);
+    : vec2(nA, nB) * (uWarp * wdep)) * openWater;
 #else
   warp = vec2(0.0);
 #endif
@@ -2840,7 +3111,7 @@ void main() {
 
   // ---- 3B: Day-night directional seabed lighting + cast terrain shadows ----
   vec3 bedLight = vec3(1.0);
-  float castShadow = 1.0;
+  castShadow = 1.0;
   if (uDayNightOn > 0.5) {
     // The sun direction is shared by the shadow march and the relief lighting.
     vec3 L = normalize(uSunDir);
@@ -3060,30 +3331,35 @@ void main() {
   // ---- 3C: Shore waves (GATED on d - skips 24 vnoise calls in open ocean!) ----
   float shore = 0.0;
   float shoreCrest = 0.0;
-  float maxBand = max(uShoreW, uShelf) + 2.0;
-  if (d < maxBand && wet > 0.5) {
-    ShoreWaves coast = shoreWaves(p, flow, cycleTravel, ph1, ph2, w1, w2, d, uShoreW, uShelf, wet, 1.0);
+#if HAS_ICE
+  float iceWaveOn = (iceActive && uIceWaves > 0.5) ? smoothstep(0.0, 0.25, uIceOpacity) : 0.0;
+  float dWave = iceWaveOn > 0.001 ? mix(d, min(d, dIce), iceWaveOn) : d;
+#else
+  float dWave = d;
+#endif
+  if (dWave < maxBand && wet > 0.5 && openWater > 0.01) {
+    ShoreWaves coast = shoreWaves(p, flow, cycleTravel, ph1, ph2, w1, w2, dWave, uShoreW, uShelf, wet * openWater, 1.0);
     float fetchGain = mix(1.0, 0.45 + 0.95 * fetchVal, uFetchWeight);
-    float waveEnv = fetchGain * uWaveSet;
-    shore = coast.shore * wet;
+    float waveEnv = fetchGain * uWaveSet * openWater;
+    shore = coast.shore * wet * openWater;
     shoreCrest = coast.crest * shore * waveEnv;
     col += vec3(0.58, 0.80, 0.94) * foamLight * shoreCrest * uFoam;
     col += vec3(0.62, 0.84, 0.98) * foamLight * coast.edge * coast.lap * uFoam * 0.8 * waveEnv;
     col *= 1.0 + coast.shelf * uFoam * 1.1;
-  } else if (isLake > 0.5) {
+  } else if (isLake > 0.5 && openWater > 0.01) {
     // A lake gets its own short, light shore band: the coast is only a few
     // tiles away and the same ocean surf would read as a breaking sea.
     float lakeShoreW = max(3.0, uShoreW * 0.50);
     float lakeShelfW = clamp(uShelf * 0.50, 3.0, 8.0);
     if (dLake < max(lakeShoreW, lakeShelfW) + 1.5) {
       ShoreWaves coast = shoreWaves(p, flow, cycleTravel, ph1, ph2, w1, w2,
-        dLake, lakeShoreW, lakeShelfW, 1.0, 1.0);
+        dLake, lakeShoreW, lakeShelfW, openWater, 1.0);
       const float lakeWaveGain = 0.50;
-      shore = coast.shore * lakeWaveGain;
+      shore = coast.shore * lakeWaveGain * openWater;
       shoreCrest = coast.crest * shore;
       col += vec3(0.58, 0.80, 0.94) * foamLight * shoreCrest * uFoam * lakeWaveGain;
       col += vec3(0.62, 0.84, 0.98) * foamLight * coast.edge * coast.lap
-           * uFoam * 0.8 * lakeWaveGain;
+           * uFoam * 0.8 * lakeWaveGain * openWater;
       col *= 1.0 + coast.shelf * uFoam * 1.1 * lakeWaveGain;
     }
   }
@@ -3091,17 +3367,17 @@ void main() {
   // ---- 3C: Contour-band offshore shoal breakers ----
   float shoalFoam = 0.0;
 #if HAS_SHOAL_BREAKERS && FLOW_LOD
-  if (uShoalGain > 0.001 && d > uShoreW * 0.45 && rawDepth < 0.14 && wet > 0.5) {
+  if (uShoalGain > 0.001 && d > uShoreW * 0.45 && rawDepth < 0.14 && wet > 0.5 && openWater > 0.01) {
     float breakD = 0.015 + 0.055 * fetchVal;
     float band = exp(-pow((rawDepth - breakD) / 0.018, 2.0));
     float bNoise = smoothstep(0.15, 0.65, n) * smoothstep(0.35, 0.75, fbm(p * 0.08 + 19.0));
-    shoalFoam = band * bNoise * smoothstep(0.25, 0.85, fetchVal) * uWaveSet * uShoalGain;
+    shoalFoam = band * bNoise * smoothstep(0.25, 0.85, fetchVal) * uWaveSet * uShoalGain * openWater;
     col += vec3(0.64, 0.84, 0.96) * foamLight * shoalFoam * uFoam;
   }
 #endif
 
   // ---- Surface grain: scalar modulation on top of the N_surf optics ----
-  float onWater = isWater * (1.0 - shore * 0.85) * mix(1.0, LAKE_WAVE, isLake);
+  float onWater = isWater * openWater * (1.0 - shore * 0.85) * mix(1.0, LAKE_WAVE, isLake);
   float grainFade = mix(1.0, 0.62, macroWt);
   float grainN = fbm(p * 0.1 + 7.0) - 0.5;
   float dither = hash(floor(p)) - 0.5;
@@ -3317,7 +3593,7 @@ void main() {
   // reflection into depth contours.
   float Fsky = clamp(uFresnelF0 + (1.0 - uFresnelF0) * pow(1.0 - ndotvSky, uFresnelPow), 0.0, 1.0);
   // Surface reflection is never occluded by underwater seabed cast shadows.
-  float reflMix = clamp(Fsky * uSkyGain * isWater, 0.0, 1.0);
+  float reflMix = clamp(Fsky * uSkyGain * isWater * openWater, 0.0, 1.0);
   // The dry back of a breaching whale keeps its own body colour: the water's
   // sky mirror paints over submerged body and open water, never over it.
   reflMix *= (1.0 - whaleDry);
@@ -3359,7 +3635,7 @@ void main() {
   // sun blob: the ripple field is uniform, so the gain is too. Keep the full
   // water weight here so painterly's cut still sees a real crest; the 50%
   // lake factor is applied after the cel quantisation, below.
-  float specWater = isWater;
+  float specWater = isWater * openWater;
 #if HAS_GGX > 0
   vec3 L = normalize(uSunDir);
   // ---- Screen-anchored drifting specular pool -----------------------------
@@ -3481,6 +3757,159 @@ void main() {
       col += specAdd;
     }
   }
+
+#if HAS_ICE
+  // ---- Winter sea-ice shading (Pass 2: chipped/frozen-wave refl + snow) ---
+  if (iceActive && (iceMask > 0.001 || iceContact > 0.001)) {
+    float chipSc = max(uIceChipScale, 3.0);
+    vec2 chipWarp = vec2(
+      iceVNoise(p / max(chipSc * 0.65, 2.5) + vec2(11.4, 3.8)) - 0.5,
+      iceVNoise(p / max(chipSc * 0.65, 2.5) + vec2(27.9, 14.2)) - 0.5
+    ) * (0.14 + 0.22 * clamp(uIceChipSoft, 0.0, 1.0));
+    vec2 qc = p / chipSc + chipWarp + vec2(7.3, 15.1);
+    vec2 cfi = floor(qc);
+    vec2 cfr = qc - cfi;
+    float cd1 = 9.0, cd2 = 9.0;
+    vec2 chipCell1 = vec2(0.0), chipCell2 = vec2(0.0);
+    for (int y = -1; y <= 1; y++) {
+      for (int x = -1; x <= 1; x++) {
+        vec2 g = vec2(float(x), float(y));
+        vec2 cid = cfi + g;
+        vec2 rnd = vec2(hash(cid + vec2(5.1, 13.7)), hash(cid + vec2(19.4, 2.9)));
+        vec2 pt = g + 0.12 + 0.76 * rnd - cfr;
+        float dd = dot(pt, pt);
+        if (dd < cd1) {
+          cd2 = cd1;
+          chipCell2 = chipCell1;
+          cd1 = dd;
+          chipCell1 = cid;
+        } else if (dd < cd2) {
+          cd2 = dd;
+          chipCell2 = cid;
+        }
+      }
+    }
+    float chipEdge = sqrt(cd2) - sqrt(cd1);
+    float chipSoft = clamp(uIceChipSoft, 0.0, 1.0);
+    float chipSoftW = mix(0.015, 0.34, chipSoft);
+    float chipBlend = 0.5 * (1.0 - smoothstep(0.0, chipSoftW, chipEdge));
+    float chipCrack = (1.0 - smoothstep(0.0, mix(0.045, 0.11, chipSoft), chipEdge))
+                    * clamp(uIceChip, 0.0, 1.0) * (1.0 - 0.45 * chipSoft);
+
+    vec2 floeTilt = (vec2(hash(iceBestCell + vec2(71.3, 19.1)),
+                          hash(iceBestCell + vec2(43.9, 88.7))) - 0.5) * 0.24 * iceLocalChunk;
+    vec2 cTilt1 = (vec2(hash(chipCell1 + vec2(11.7, 61.3)),
+                        hash(chipCell1 + vec2(83.1, 27.9))) - 0.5) * 0.40;
+    vec2 cTilt2 = (vec2(hash(chipCell2 + vec2(11.7, 61.3)),
+                        hash(chipCell2 + vec2(83.1, 27.9))) - 0.5) * 0.40;
+    vec2 chipTilt = mix(cTilt1, cTilt2, chipBlend);
+
+    vec2 flatSlope = (floeTilt * 0.45 + chipTilt * 0.85) * clamp(uIceChip, 0.0, 1.5);
+    vec2 noiseSlope = vec2(0.0);
+    if (uIceReflNoise > 0.001) {
+      if (uIceReflWave > 0.5) {
+        int icePat = int(uSurfPattern + 0.5);
+        float iwSc = max(uIceReflNoiseScale, 2.0);
+        vec3 iw0 = surfPatMipStatic(p, iwSc, uChoppy, icePat);
+        vec3 iw1 = surfPatMipStatic(ROT1 * p + vec2(37.1, 19.4), iwSc * 1.85, uChoppy, icePat);
+        vec2 waveGrad = iw0.yz * 0.055 + (transpose(ROT1) * iw1.yz) * 0.045;
+        noiseSlope = waveGrad * (max(uSurfStrength, 0.35) * 0.55 * clamp(uIceReflNoise, 0.0, 1.5));
+      } else {
+        noiseSlope = iceNoiseGrad(p + vec2(53.1, 17.9), uIceReflNoiseScale)
+                   * (0.32 * clamp(uIceReflNoise, 0.0, 1.5));
+      }
+    }
+    vec3 Nice = normalize(vec3(-(flatSlope + noiseSlope), 1.0));
+    vec3 Rice = reflect(-V, Nice);
+    float rzi = max(Rice.z, 0.0);
+    vec3 iceSky;
+#if HAS_SKY_MATCAP
+    vec2 iceSkyUv = (Rice.xy / (1.0 + rzi)) * 0.5 + 0.5;
+    iceSky = texture(uSkyMatcap, iceSkyUv).rgb;
+#else
+    iceSky = mix(uSkyHorizon, uSkyZenith, clamp(rzi, 0.0, 1.0));
+#endif
+    iceSky *= max(uSkyInt, 0.0);
+
+    float cTone1 = hash(chipCell1 + vec2(3.3, 91.7)) - 0.5;
+    float cTone2 = hash(chipCell2 + vec2(3.3, 91.7)) - 0.5;
+    float chipTone = 1.0 + mix(cTone1, cTone2, chipBlend) * 0.14 * clamp(uIceChip, 0.0, 1.5);
+    vec3 iceL = normalize(uSunDir);
+    vec3 iceTint = mix(col * 0.55 + vec3(0.18, 0.28, 0.36) * colLight,
+                       vec3(0.62, 0.78, 0.90) * colLight, 0.35);
+    vec3 bareIce = mix(iceTint, iceSky * vec3(0.94, 0.98, 1.04) * chipTone, clamp(uIceRefl, 0.0, 1.0));
+    vec3 iceH = normalize(iceL + V);
+    float iceSpec = pow(clamp(dot(Nice, iceH), 0.0, 1.0), 36.0) * 0.34
+                  * clamp(uKeyVis, 0.0, 1.0) * clamp(uIceRefl, 0.0, 1.0);
+    vec3 iceGlintCol = uDayNightOn > 0.5 ? mix(vec3(1.0), uSpecTint, 0.5) : vec3(0.90, 0.96, 1.0);
+    bareIce += iceGlintCol * iceSpec;
+    bareIce += vec3(0.10, 0.14, 0.18) * colLight * (chipCrack * 0.30 + fastCrack * 0.55 * uIceEdge);
+
+    float snowSc = max(uIceSnowScale, 3.0);
+    float grainAmt = clamp(uIceGrain, 0.0, 1.0);
+    float snMacro = iceFbm(p / (snowSc * 2.2) + vec2(13.7, 29.4));
+    float snMid = iceVNoise(p / (snowSc * 0.85) + vec2(47.1, 8.3));
+    float snFine = iceVNoise(p / max(snowSc * 0.22, 2.0) + vec2(61.2, 17.5));
+    float fineGrain = mix(snFine, icePix1 * 0.55 + icePix2 * 0.45, 0.65);
+    float interiorBias = smoothstep(0.0, 0.14, max(iceSigned, 0.0)) * 0.12;
+    float distSnowBias = ((iceOceanT - 0.55) * 0.44 + iceShoreT * 0.28) * clamp(uIceSnowDist, 0.0, 1.0);
+    float fSnow1 = hash(iceBestCell + vec2(97.3, 14.9)) - 0.5;
+    float fSnow2 = hash(iceBestCell2 + vec2(97.3, 14.9)) - 0.5;
+    float fSnowBlend = 0.5 * (1.0 - smoothstep(0.0, 0.015 + 0.16 * iceShoreT, iceEdgeDist));
+    float chunkSnowBias = mix(fSnow1, fSnow2, fSnowBlend) * 0.58 * clamp(uIceSnowChunk, 0.0, 1.0);
+
+    float driftCore = snMacro * 0.62 + snMid * 0.38 + interiorBias
+                    + distSnowBias + chunkSnowBias
+                    + iceRegSigned * 0.05 * min(iceMacroAmt, 1.0);
+    float snVal = driftCore + (fineGrain - 0.5) * (0.18 + 0.42 * grainAmt);
+    float snThr = 0.96 - clamp(uIceSnow, 0.0, 1.0) * 0.80;
+    float snEdgeW = mix(0.045, 0.008, grainAmt);
+    float snowMask = smoothstep(snThr - snEdgeW, snThr + snEdgeW, snVal) * step(0.005, uIceSnow);
+
+    vec3 snowLight = vec3(1.0);
+    if (uDayNightOn > 0.5) {
+      float sLit = clamp(iceL.z * 0.85 + 0.25, 0.0, 1.0) * clamp(uKeyVis, 0.0, 1.0);
+      float sSh = mix(1.0, castShadow, clamp(uShadowStrength, 0.0, 1.0) * 0.45);
+      vec3 rawSnowLight = mix(uAmbientCol * 1.15, uLightCol, sLit * sSh);
+      float sLum = dot(rawSnowLight, vec3(0.2126, 0.7152, 0.0722));
+      float whiteFloor = mix(0.92, sLum, uNightMix);
+      vec3 whiteLight = vec3(mix(sLum, max(sLum, whiteFloor), 0.55));
+      snowLight = mix(whiteLight, rawSnowLight, clamp(uIceSnowTint, 0.0, 1.0));
+    }
+    float driftTone = 0.90 + 0.09 * smoothstep(snThr, snThr + 0.25, driftCore)
+                    + (icePix1 - 0.5) * (0.13 * grainAmt);
+    float snNormAmt = clamp(uIceSnowNormal, 0.0, 1.0);
+    vec3 Nsnow = normalize(vec3(Nice.xy * snNormAmt, Nice.z));
+    float snSlope = clamp(1.0 + (dot(Nsnow, iceL) - iceL.z) * 1.45 * (0.35 + 0.65 * snNormAmt),
+                          0.66, 1.30);
+    vec3 snowCol = vec3(0.95, 0.97, 1.0) * snowLight * driftTone * mix(1.0, snSlope, step(0.001, snNormAmt));
+    if (uIceSnowRefl > 0.001) {
+      vec3 Rsnow = reflect(-V, Nsnow);
+      float rzs = max(Rsnow.z, 0.0);
+      vec3 snowSky;
+#if HAS_SKY_MATCAP
+      vec2 snowSkyUv = (Rsnow.xy / (1.0 + rzs)) * 0.5 + 0.5;
+      snowSky = texture(uSkyMatcap, snowSkyUv).rgb;
+#else
+      snowSky = mix(uSkyHorizon, uSkyZenith, clamp(rzs, 0.0, 1.0));
+#endif
+      snowSky *= max(uSkyInt, 0.0);
+      float snowSpec = pow(clamp(dot(Nsnow, iceH), 0.0, 1.0), 24.0) * 0.28
+                     * clamp(uKeyVis, 0.0, 1.0);
+      vec3 snowReflCol = snowSky * vec3(0.96, 0.98, 1.03) + iceGlintCol * snowSpec;
+      snowCol = mix(snowCol, snowReflCol, clamp(uIceSnowRefl, 0.0, 1.0));
+    }
+
+    vec3 iceCol = mix(bareIce, snowCol, snowMask);
+    vec3 rimCol = mix(vec3(0.78, 0.90, 0.98), vec3(0.95, 0.98, 1.0), snowMask) * snowLight;
+    iceCol = mix(iceCol, rimCol, iceRim * 0.65 * uIceEdge);
+
+    float iceOp = clamp(uIceOpacity, 0.0, 1.0);
+    float effIce = iceMask * (1.0 - whaleDry) * iceOp;
+    col *= 1.0 - iceContact * 0.22 * uIceEdge * iceOp * (1.0 - whaleDry);
+    col = mix(col, iceCol, effIce);
+  }
+#endif
   }
 
   // ---- intro: depth-ordered reveal + loading grain (production) -----------
@@ -4194,7 +4623,7 @@ function mountSeaUi(opts) {
     const motionResetBtn = resetButton('zz-sea-reset-motion',
       'waves 100, flow 100');
     const styleResetBtn = resetButton('zz-sea-reset-style',
-      'preset default, time of day auto');
+      'preset default, time of day auto, ice on');
 
     
     
@@ -4236,6 +4665,14 @@ function mountSeaUi(opts) {
     }
     const hour = rangeRow('time', 0, 96, 'zz-sea-hour', '38px');
     time.append(timeTitle, timeGrid, hour.el);
+
+    const iceBox = document.createElement('input');
+    iceBox.type = 'checkbox';
+    iceBox.id = 'zz-sea-ice';
+    iceBox.style.margin = '0';
+    iceBox.style.fontFamily = 'inherit';
+    const iceRow = row(iceBox, 'ice');
+    iceRow.style.margin = '6px 0 8px';
 
     const motion = seaUiEl('fieldset', groupCss);
     const motionTitle = seaUiEl('legend', titleCss);
@@ -4773,7 +5210,7 @@ function mountSeaUi(opts) {
     
     menu.append(
       onRow, quality, resolution, cap, powerSaving, perfResetBtn, divider(),
-      style, time, styleResetBtn, divider(),
+      style, time, iceRow, styleResetBtn, divider(),
       appearance, motion, divider(),
       updateLine, dates, diagnostics, divider(), benchBtn, repo,
     );
@@ -4854,6 +5291,9 @@ function mountSeaUi(opts) {
       const showHour = timeValue === 'custom';
       hour.el.hidden = !showHour;
       hour.el.style.display = showHour ? 'flex' : 'none';
+      iceBox.checked = s.ice !== false;
+      iceBox.disabled = resOff;
+      iceRow.style.opacity = resOff ? '.35' : '';
       const op = Math.round((Number.isFinite(s.opacity) ? s.opacity : 1) * 100);
       opacity.input.value = String(op);
       opacity.out.textContent = String(op);
@@ -5006,6 +5446,7 @@ function mountSeaUi(opts) {
       });
     }
     presetSelect.addEventListener('change', () => emit({ preset: presetSelect.value }));
+    iceBox.addEventListener('change', () => emit({ ice: iceBox.checked }));
     for (const input of timeRadios) {
       input.addEventListener('change', () => {
         if (input.checked) emit({ timeMode: input.value });
@@ -5457,6 +5898,7 @@ function mountSeaUi(opts) {
     preset: localStorage.getItem('zz-sea-preset'),
     timeMode: localStorage.getItem('zz-sea-time-mode'),
     customHour: localStorage.getItem('zz-sea-custom-hour'),
+    ice: localStorage.getItem('zz-sea-ice'),
   });
 
   const env = {
@@ -5484,6 +5926,7 @@ function mountSeaUi(opts) {
     
     resScale: saved.resScale, preset: saved.preset,
     timeMode: saved.timeMode, customHour: saved.customHour,
+    ice: saved.ice,
     isPirate: false,                
     glReady: false, error: null, loading: false, moving: false,
     colourFormat: null,            
@@ -5504,7 +5947,7 @@ function mountSeaUi(opts) {
 
   
   
-  const currentSettings = () => modeSettings(state.mode, state.preset, state.resScale);
+  const currentSettings = () => modeSettings(state.mode, state.preset, state.resScale, state.ice);
 
   
   
@@ -7250,6 +7693,12 @@ function mountSeaUi(opts) {
     'uWhalePose', 'uWhaleShape', 'uWhaleWake', 'uWhaleTex', 'uWhaleHalf',
     'uWhaleHeight', 'uBleed', 'uReveal', 'uViewSize', 'uTileOrigin',
     'uTexelPass', 'uNoiseLut', 'uShadowTex',
+    'uIceWaves', 'uIceWaveMin', 'uIceOpacity',
+    'uIceShore', 'uIceReach', 'uIceMacro', 'uIceMacroScale',
+    'uIceScale', 'uIceChunk', 'uIceChip', 'uIceChipScale', 'uIceChipSoft',
+    'uIceReflNoise', 'uIceReflNoiseScale', 'uIceReflWave', 'uIceRefl',
+    'uIceSnow', 'uIceSnowScale', 'uIceSnowDist', 'uIceSnowChunk',
+    'uIceGrain', 'uIceSnowTint', 'uIceSnowNormal', 'uIceSnowRefl', 'uIceEdge',
   ];
 
   const SHADOW_UNIFORMS = [
@@ -7556,6 +8005,36 @@ function mountSeaUi(opts) {
     gl.uniform1f(uni.uSpecModel, tog.specModel ? 1 : 0);
     gl.uniform1f(uni.uSpecMode, Number(tog.specMode) || 0);
     gl.uniform1f(uni.uWaveSet, frame.waveSet);
+
+    
+    if (defs.HAS_ICE && seaConsts.ice) {
+      const ic = seaConsts.ice;
+      gl.uniform1f(uni.uIceWaves, ic.waves ? 1 : 0);
+      gl.uniform1f(uni.uIceWaveMin, Number(ic.waveMin) / 100);
+      gl.uniform1f(uni.uIceOpacity, Number(ic.opacity) / 100);
+      gl.uniform1f(uni.uIceShore, Number(ic.shore));
+      gl.uniform1f(uni.uIceReach, Number(ic.reach));
+      gl.uniform1f(uni.uIceMacro, Number(ic.macro) / 100);
+      gl.uniform1f(uni.uIceMacroScale, Number(ic.macroScale));
+      gl.uniform1f(uni.uIceScale, Number(ic.scale));
+      gl.uniform1f(uni.uIceChunk, Number(ic.chunk) / 100);
+      gl.uniform1f(uni.uIceChip, Number(ic.chip) / 100);
+      gl.uniform1f(uni.uIceChipScale, Number(ic.chipScale));
+      gl.uniform1f(uni.uIceChipSoft, Number(ic.chipSoft) / 100);
+      gl.uniform1f(uni.uIceReflNoise, Number(ic.reflNoise) / 100);
+      gl.uniform1f(uni.uIceReflNoiseScale, Number(ic.reflNoiseScale));
+      gl.uniform1f(uni.uIceReflWave, ic.reflWave ? 1 : 0);
+      gl.uniform1f(uni.uIceRefl, Number(ic.refl) / 100);
+      gl.uniform1f(uni.uIceSnow, Number(ic.snow) / 100);
+      gl.uniform1f(uni.uIceSnowScale, Number(ic.snowScale));
+      gl.uniform1f(uni.uIceSnowDist, Number(ic.snowDist) / 100);
+      gl.uniform1f(uni.uIceSnowChunk, Number(ic.snowChunk) / 100);
+      gl.uniform1f(uni.uIceGrain, Number(ic.grain) / 100);
+      gl.uniform1f(uni.uIceSnowTint, Number(ic.snowTint) / 100);
+      gl.uniform1f(uni.uIceSnowNormal, Number(ic.snowNormal) / 100);
+      gl.uniform1f(uni.uIceSnowRefl, Number(ic.snowRefl) / 100);
+      gl.uniform1f(uni.uIceEdge, Number(ic.edge) / 100);
+    }
   }
 
   
@@ -10129,6 +10608,13 @@ function mountSeaUi(opts) {
     return state.customHour;
   }
 
+  function setIce(on) {
+    state.ice = !!on;
+    nextAt = 0;
+    refreshUi();
+    return state.ice;
+  }
+
   
   
   
@@ -10202,6 +10688,7 @@ function mountSeaUi(opts) {
   state.setResScale = setResScale;
   state.setPreset = setPreset;
   state.setTimeMode = setTimeMode;
+  state.setIce = setIce;
   state.setCustomHour = setCustomHour;
   state.setOn = setOn;
   state.setWhalePose = setWhalePose;
@@ -10329,9 +10816,11 @@ function mountSeaUi(opts) {
     setPreset(RESET_STYLE.preset);
     setTimeMode(RESET_STYLE.timeMode);
     setCustomHour(RESET_STYLE.customHour);
+    setIce(RESET_STYLE.ice);
     localStorage.setItem('zz-sea-preset', RESET_STYLE.preset);
     localStorage.setItem('zz-sea-time-mode', RESET_STYLE.timeMode);
     localStorage.setItem('zz-sea-custom-hour', String(RESET_STYLE.customHour));
+    localStorage.setItem('zz-sea-ice', RESET_STYLE.ice ? '1' : '0');
   }
 
   function uiState() {
@@ -10343,10 +10832,11 @@ function mountSeaUi(opts) {
       frameCap: state.frameCap, staticWhenHidden: state.staticWhenHidden,
       resScale: state.resScale, preset: state.preset,
       timeMode: state.timeMode, customHour: state.customHour,
+      ice: state.ice,
       
       
       presetDayNight:
-        modeSettings(state.mode, state.preset, state.resScale).dayNight,
+        modeSettings(state.mode, state.preset, state.resScale, state.ice).dayNight,
       canUseShader: state.canUseShader, maxTextureSize: state.maxTextureSize,
       loading: state.loading, error: state.error,
       glReady: state.glReady,
@@ -10378,6 +10868,9 @@ function mountSeaUi(opts) {
     }
     if ('customHour' in patch) {
       localStorage.setItem('zz-sea-custom-hour', String(setCustomHour(patch.customHour)));
+    }
+    if ('ice' in patch) {
+      localStorage.setItem('zz-sea-ice', setIce(patch.ice) ? '1' : '0');
     }
     if ('resetStyle' in patch && patch.resetStyle) {
       resetStyle();

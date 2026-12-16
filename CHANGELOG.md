@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.7.5 — 2026-12-16
+
+- Winter sea ice: frozen coasts, drifting offshore floes, snow cover and ice-edge waves, with an ice toggle in the menu
+
 ## 0.7.4 — 2026-12-16
 
 - Reddit map: updated for the full multi-subreddit world, fixing layout offset and pan glitches
