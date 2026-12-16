@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.7.5.1 — 2026-12-16
+
+- Winter sea ice: tighter offshore reach, smaller and chunkier floes
+
 ## 0.7.5 — 2026-12-16
 
 - Winter sea ice: frozen coasts, drifting offshore floes, snow cover and ice-edge waves, with an ice toggle in the menu
