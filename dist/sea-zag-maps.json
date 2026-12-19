@@ -12,10 +12,10 @@
     "rasterSha256": "e5d62f7f918b5c88c16860cdabe0fc65b3712790cf8ebfb46b0a81130d48be46"
   },
   "reddit": {
-    "stamp": "2026-12-17T17-10-13Z",
+    "stamp": "2026-12-19T16-35-10Z",
     "pipelineStamp": "0396550b14f7",
-    "assetVersion": "2026-12-17T17-10-13Z-reddit-0396550b14f7",
-    "rasterSha256": "f3db332acfd7d2adb51b075444a2c14536d4ac83f4bef714b276d53964bfb6bd"
+    "assetVersion": "2026-12-19T16-35-10Z-reddit-0396550b14f7",
+    "rasterSha256": "410e338d9dcfc859ba0df28eefe65006cee968ab0e06d6b4a8ffec3a7240b560"
   },
   "schema": 1
 }
