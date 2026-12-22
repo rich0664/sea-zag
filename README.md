@@ -2,7 +2,7 @@
 
 ![Sea-Zag](banner.png)
 
-An unofficial sea for the zig-zag.fm map.
+An unofficial sea for the [zig-zag.fm](https://www.zig-zag.fm/invite/ricarbo) map.
 
 Ever looked at the various archipelagoes on zigzag and try to imagine the Seas
 between them? Sea-Zag paints the empty space between the archipelagos with the
