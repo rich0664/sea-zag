@@ -1,17 +1,17 @@
 {
   "schema": 1,
-  "assetVersion": "2026-12-01T03-28-10Z-exploration-0396550b14f7",
+  "assetVersion": "2027-01-01T03-26-45Z-exploration-0396550b14f7",
   "whaleVersion": "3",
   "meshVersion": "4",
   "map": {
     "kind": "exploration",
     "id": 64,
-    "stamp": "2026-12-01T03-28-10Z",
+    "stamp": "2027-01-01T03-26-45Z",
     "w": 7749,
     "h": 5254,
     "ox": 0,
     "oy": 0,
-    "rasterSha256": "aac7ac918cc7c7a5a4a3da7a2b2bbf914a25e2810d3bca05ba70fe9f0db1b77e"
+    "rasterSha256": "a1c62951017c993cd8c41418447ec4e101d20b374f86ce096611c17f4736ee5d"
   },
   "pipelineStamp": "0396550b14f7",
   "distMax": 600,
